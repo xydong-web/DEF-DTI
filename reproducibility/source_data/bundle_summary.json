@@ -1,0 +1,23 @@
+{
+  "output_dir": "outputs/reports/manuscript_figure_table_bundle_v1",
+  "ready_main_displays": [
+    "table3",
+    "figure4"
+  ],
+  "blocked_main_displays": [
+    "figure1",
+    "table1",
+    "table2",
+    "figure2",
+    "figure3",
+    "figure5"
+  ],
+  "table3": "outputs/reports/manuscript_figure_table_bundle_v1/tables/table3_strict_hetionet.csv",
+  "figure4": [
+    "outputs/reports/manuscript_figure_table_bundle_v1/figures/figure4_strict_hetionet.svg",
+    "outputs/reports/manuscript_figure_table_bundle_v1/figures/figure4_strict_hetionet.pdf",
+    "outputs/reports/manuscript_figure_table_bundle_v1/figures/figure4_strict_hetionet.png",
+    "outputs/reports/manuscript_figure_table_bundle_v1/figures/figure4_strict_hetionet.tiff"
+  ],
+  "qa_status": "PASS"
+}

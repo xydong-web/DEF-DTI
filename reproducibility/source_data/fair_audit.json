@@ -1,0 +1,34 @@
+{
+  "schema": "scrdti_source_data_fair_audit_v1",
+  "target_journal": "Journal of Cheminformatics",
+  "overall_status": "BLOCKED_PUBLIC_DEPOSIT",
+  "checks": [
+    {
+      "principle": "Findable",
+      "status": "BLOCKED",
+      "reason": "No persistent identifier"
+    },
+    {
+      "principle": "Accessible",
+      "status": "BLOCKED",
+      "reason": "No public repository landing page or reviewer link"
+    },
+    {
+      "principle": "Interoperable",
+      "status": "PASS_LOCAL",
+      "reason": "CSV/JSON/SVG/PDF/TIFF/PNG formats and explicit panel mapping"
+    },
+    {
+      "principle": "Reusable",
+      "status": "PARTIAL",
+      "reason": "README and hashes exist; licence and final version are unresolved"
+    }
+  ],
+  "required_before_submission": [
+    "Choose a durable repository and create a versioned record",
+    "Assign a DOI or equivalent persistent identifier",
+    "Declare a data licence compatible with upstream data rights",
+    "Test the public or anonymous-review access route",
+    "Add the final identifier to Data Availability and dataset citation"
+  ]
+}

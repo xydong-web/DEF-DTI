@@ -1,0 +1,165 @@
+{
+  "device": "cuda",
+  "self_consistency": {
+    "molformer_cos_min": 0.885085,
+    "molformer_cos_mean": 0.971956,
+    "molt5_cos_min": 1.0,
+    "molt5_cos_mean": 1.0
+  },
+  "ad_panel_organic": {
+    "n_drugs": 8,
+    "n_ionizable_drugs": 6,
+    "all_organic_shift_tautomer": {
+      "n_pairs": 96,
+      "spearman_rho": 0.9956,
+      "pearson_r": 0.9958,
+      "mean_abs_delta_p": 0.0069,
+      "median_abs_delta_p": 0.0,
+      "mean_abs_delta_z": 0.1565
+    },
+    "all_organic_shift_ph74": {
+      "n_pairs": 96,
+      "spearman_rho": 0.9813,
+      "pearson_r": 0.9816,
+      "mean_abs_delta_p": 0.0325,
+      "median_abs_delta_p": 0.0005,
+      "mean_abs_delta_z": 0.5049
+    },
+    "ionizable_only_shift_ph74": {
+      "n_pairs": 72,
+      "spearman_rho": 0.9797,
+      "pearson_r": 0.9789,
+      "mean_abs_delta_p": 0.0433,
+      "median_abs_delta_p": 0.0034,
+      "mean_abs_delta_z": 0.6732
+    },
+    "per_drug": [
+      {
+        "molecule_id": "Compound::DB00331",
+        "drug": "Metformin",
+        "ph74_charge": 1,
+        "ph74_changed": true,
+        "tautomer_changed": true,
+        "mf_cos_neutral_vs_ph74": 0.9557,
+        "mt5_cos_neutral_vs_ph74": 0.9264,
+        "mean_abs_delta_p_ph74": 0.0175,
+        "spearman_z_ph74": 0.986
+      },
+      {
+        "molecule_id": "Compound::DB00674",
+        "drug": "Galantamine",
+        "ph74_charge": 1,
+        "ph74_changed": true,
+        "tautomer_changed": false,
+        "mf_cos_neutral_vs_ph74": 0.9698,
+        "mt5_cos_neutral_vs_ph74": 0.9855,
+        "mean_abs_delta_p_ph74": 0.0047,
+        "spearman_z_ph74": 0.993
+      },
+      {
+        "molecule_id": "Compound::DB00843",
+        "drug": "Donepezil",
+        "ph74_charge": 1,
+        "ph74_changed": true,
+        "tautomer_changed": false,
+        "mf_cos_neutral_vs_ph74": 0.9563,
+        "mt5_cos_neutral_vs_ph74": 0.9802,
+        "mean_abs_delta_p_ph74": 0.0804,
+        "spearman_z_ph74": 0.951
+      },
+      {
+        "molecule_id": "Compound::DB00887",
+        "drug": "Bumetanide",
+        "ph74_charge": -1,
+        "ph74_changed": true,
+        "tautomer_changed": false,
+        "mf_cos_neutral_vs_ph74": 0.9623,
+        "mt5_cos_neutral_vs_ph74": 0.9798,
+        "mean_abs_delta_p_ph74": 0.0146,
+        "spearman_z_ph74": 0.951
+      },
+      {
+        "molecule_id": "Compound::DB00989",
+        "drug": "Rivastigmine",
+        "ph74_charge": 1,
+        "ph74_changed": true,
+        "tautomer_changed": false,
+        "mf_cos_neutral_vs_ph74": 0.9675,
+        "mt5_cos_neutral_vs_ph74": 0.9618,
+        "mean_abs_delta_p_ph74": 0.0284,
+        "spearman_z_ph74": 0.951
+      },
+      {
+        "molecule_id": "Compound::DB01043",
+        "drug": "Memantine",
+        "ph74_charge": 1,
+        "ph74_changed": true,
+        "tautomer_changed": false,
+        "mf_cos_neutral_vs_ph74": 0.9215,
+        "mt5_cos_neutral_vs_ph74": 0.9635,
+        "mean_abs_delta_p_ph74": 0.1142,
+        "spearman_z_ph74": 0.8951
+      },
+      {
+        "molecule_id": "Compound::DB01132",
+        "drug": "Pioglitazone",
+        "ph74_charge": 0,
+        "ph74_changed": false,
+        "tautomer_changed": true,
+        "mf_cos_neutral_vs_ph74": 1.0,
+        "mt5_cos_neutral_vs_ph74": 1.0,
+        "mean_abs_delta_p_ph74": 0.0,
+        "spearman_z_ph74": 1.0
+      },
+      {
+        "molecule_id": "Compound::DB08877",
+        "drug": "Ruxolitinib",
+        "ph74_charge": 0,
+        "ph74_changed": false,
+        "tautomer_changed": false,
+        "mf_cos_neutral_vs_ph74": 1.0,
+        "mt5_cos_neutral_vs_ph74": 1.0,
+        "mean_abs_delta_p_ph74": 0.0,
+        "spearman_z_ph74": 1.0
+      }
+    ]
+  },
+  "hetionet_fold0_ionizable_test": {
+    "n_ionizable_compounds": 69,
+    "n_tautomer_changed_compounds": 24,
+    "charge_counts": {
+      "1": 43,
+      "-1": 16,
+      "-2": 5,
+      "2": 3,
+      "-10": 1,
+      "3": 1
+    },
+    "n_test_pairs": 26928,
+    "n_positives": 1842,
+    "auprc_neutral": 0.3922,
+    "auprc_tautomer": 0.3755,
+    "auprc_ph74": 0.3796,
+    "auroc_neutral": 0.7837,
+    "auroc_tautomer": 0.7751,
+    "auroc_ph74": 0.7835,
+    "mf_cos_neutral_vs_ph74_mean": 0.9508,
+    "mt5_cos_neutral_vs_ph74_mean": 0.9659,
+    "shift_neutral_vs_tautomer": {
+      "n_pairs": 26928,
+      "spearman_rho": 0.9884,
+      "pearson_r": 0.9916,
+      "mean_abs_delta_p": 0.0025,
+      "median_abs_delta_p": 0.0,
+      "mean_abs_delta_z": 0.1943
+    },
+    "shift_neutral_vs_ph74": {
+      "n_pairs": 26928,
+      "spearman_rho": 0.9571,
+      "pearson_r": 0.9679,
+      "mean_abs_delta_p": 0.0105,
+      "median_abs_delta_p": 0.0,
+      "mean_abs_delta_z": 0.6715
+    }
+  }
+}

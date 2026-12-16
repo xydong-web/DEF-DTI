@@ -1,0 +1,58 @@
+{
+ "erratum_id": "scrdti_eh2g_test_erratum_1_20261106",
+ "registered_utc": "2026-11-06T04:30:08Z",
+ "applies_to": "preregistration/eh2g_test_rule.json (registered 2026-11-04T14:18:36Z, sha256 873d7c63dc0aaf9d74b1866d2c2a65bda46a671315e80115acbe28197aec34c5), script scripts/scrdti_20261104_eh2g_test.py (sha256 73fb0a6f7ccc529c4fc9c72c6d8a8646777cb67cadb951636afb65b942e53507), decision file eh2g_test/eh2g_test_decision.json (sha256 a3c8fbaeb6c062363a961122beb276f61f9a1c5ed2641180ac2b95ef6328b1b7; decision EH2G_HEADLINE)",
+ "defect": "Prose, not computation. Two fields of the rule, what_changes ('the Stage-3 KG-view residual (bounded, confidence-gated; the frozen stage-3 / stage-4 functions)') and arms.primary_system ('FINAL = bounded, confidence-gated KG-view residual on top of the Stage-2 output (the registered primary form)'), and the same wording in the sibling rule x3ext_rule.json (purpose and strategies.Final: 'bounded confidence-gated KG-view residual'), describe the Stage-3 residual with the legacy manuscript wording of Eqs. (8)-(10) (bounded, confidence-gated, L = 0.75). The registered primary form of Stage 3 is the ADDITIVE, coverage-masked residual r = m (w s~ + c): it was selected on VALIDATION only before any Stage-3 TEST read (preregistration/stage3_form_selection.json: rule 'bounded_gated unless another form's mean VALID dAUROC exceeds it by >= 0.001, then argmax'; additive 0.00391, bounded 0.00343, bounded_gated 0.00139, gated 0.00118), it is the FINAL arm of the Stage-3 rules (stage3_het_rule.json, stage3_six_rule.json) and of Stage 4 (Tables 4, 6, 7), and the frozen functions that the EH2-G script imports compute FINAL as the additive arm. The EH2-G script therefore scored and dumped FINAL = additive in all cells; the rule text said otherwise.",
+ "evidence": {
+  "score_dump_audit": {
+   "script": "scripts/scrdti_20261106_h16_final_form_audit.py",
+   "script_sha256": "1acd4be351dc856fe9dbf15810f36b0333a47471b79797d9b0a53b42bc4e8a85",
+   "output": "outputs/reports/scrdti_revision_20261106/h16_erratum/final_form_audit.json",
+   "output_sha256": "1e2de355e1aa86a45a03e7848e1d0bd6cb060a113e1dcffdd7381c18e2dedad6",
+   "by_file": "outputs/reports/scrdti_revision_20261106/h16_erratum/final_form_audit_by_file.csv (sha256 94a8eb344bd9bf0487e91cef123f70756408ed58636f463e09fd25905bb8d533)",
+   "uses_labels": false,
+   "files_checked": 126,
+   "files_checked_detail": "63 (cell, fold) score files of pass_A (registered head A') and 63 of pass_B (EH2-G)",
+   "FINAL_equals_additive_exactly": "126 of 126 (maximum absolute difference 0.0 logit)",
+   "FINAL_equals_bounded_gated_exactly": "0 of 126 (maximum absolute difference 3.27 logit)",
+   "maximum_absolute_residual_logit": {"additive": 3.736, "bounded_gated": 0.750}
+  },
+  "stage3_form_selection": {
+   "file": "outputs/reports/scrdti_revision_20261102/preregistration/stage3_form_selection.json",
+   "sha256": "4d45213bf33f68e899f28ec67de6657f9536f3e69963819daaeccdfc2a32e7fa",
+   "stage3_rules": {
+    "stage3_het_rule.json": "a62235c265cb55b49e8584b06e0937358c554bfbfbbbf3a4b11282fd58ff95f6",
+    "stage3_six_rule.json": "1139dc412b41160c9bd9bf52eb38d422bf99569a1689b7eca3d62e56e16f9d99"
+   }
+  },
+  "frozen_score_sensitivity": {
+   "file": "outputs/reports/scrdti_revision_20261105/h16_stage3_identity_recheck/h16_stage3_identity_recheck.json",
+   "sha256": "f78cb614e557c2dec995513972130e8510b3e748760c48cb1675ff77667b4468",
+   "script_sha256": "f73d197bbfdb594ed412cad02cc6ee618dedeaf0a1aa5adbb1d8de57c100ef82",
+   "nature": "posthoc recomputation of the registered H16 statistics on the frozen score columns of both forms; same TEST samples, folds, active-cell definition, interval rules and bootstrap seed 20261104; no new model, no new TEST read",
+   "H16_with_additive_FINAL_as_registered_and_run": {"n_active": 11, "mean_dAUPRC": 0.037340, "n_cells_ci_lower_positive": 9, "smallest_ci_lower_among_the_others": -0.005967, "criteria_hold": true},
+   "H16_with_bounded_gated_column_sensitivity": {"n_active": 11, "mean_dAUPRC": 0.037886, "n_cells_ci_lower_positive": 9, "smallest_ci_lower_among_the_others": -0.008417, "criteria_hold": true}
+  }
+ },
+ "effect_on_the_registered_decision": "None. The registered arms, active-cell definition, criteria, intervals, folds and the decision file are unchanged; H16 holds as registered (additive FINAL: mean dAUPRC +0.037340, 9 of 11 active cells with a positive interval lower bound, every other lower bound >= -0.01) and also holds, as a sensitivity, with the bounded confidence-gated column.",
+ "correction": "Wherever the EH2-G rule (and every text derived from it) says 'bounded, confidence-gated' for the Stage-3 residual of arm A' or arm B, read 'additive': r = m (w s~ + c), m = KG-view coverage mask, s~ = KG-view score standardised on covered VALID pairs, (w, c) fitted on VALID with the base logit fixed. This is the Stage-3 form registered on 2026-11-02 and the headline form decided by the project lead on 2026-11-06 (see decision_record). The bounded confidence-gated column of the same score files is the legacy manuscript form (Eqs. 8-10 of the submitted version) and is reported only as a frozen-score sensitivity.",
+ "decision_record": {
+  "date": "2026-11-06",
+  "by": "project lead (instruction given in the analysis session): keep the ADDITIVE residual as the headline Stage-3 form; correct the H16 wording; adopt EH2-G as the headline Stage-2 head of the six-benchmark system; the Hetionet cold-start headline then uses the registered EH2 head (eh2_rule.json, decision ADOPT_EH2_AS_HEADLINE in both cold regimes) with the Stage-3 residual only where stage 5 registered it (Hetionet compound-disjoint)",
+  "regeneration_required_by_the_rule": "Tables 1-7, Figures 3-4 and the supplementary tables are regenerated from the EH2-G score dumps with the registered X10 analysis",
+  "corresponding_author_go_no_go": "dated 2026-11-08 in eh2g_test_rule.json; NOT yet recorded here. Until the corresponding author has signed off, the regenerated package is a release candidate; if the corresponding author declines, the rule's branch REGISTERED_HEAD_STAYS_HEADLINE applies and EH2-G moves to the Supplement.",
+  "exposure_disclosure": "the TEST sets of the six benchmarks were read by stage 2-4, X4/X4b, X7, X10, X3-extension and this stage; the response letter and the Methods must say so"
+ },
+ "unchanged": [
+  "eh2g_test_rule.json and its sha256 file (read-only)",
+  "eh2g_test_flags.json, eh2g_test_chain.txt, the screen rule and its addendum",
+  "scripts/scrdti_20261104_eh2g_test.py and every imported module",
+  "eh2g_test/pass_A and pass_B score dumps and eh2g_test/eh2g_test_decision.json",
+  "stage 3 and stage 4 rules, flags and results"
+ ],
+ "forbidden": [
+  "editing any file listed under unchanged",
+  "reading any TEST label or score for the purpose of this erratum (the audit script reads score columns only and computes no metric)",
+  "presenting the bounded confidence-gated column as the registered or headline result"
+ ]
+}

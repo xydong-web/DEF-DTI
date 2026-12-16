@@ -1,0 +1,3457 @@
+{
+  "device": "cuda",
+  "targets": [
+    {
+      "label": "Donepezil_AChE_6O4W",
+      "case_id": "Donepezil__ACHE__6O4W__E20A604",
+      "target_pid": "Gene::43",
+      "fold": 0,
+      "true_molecule_id": "Compound::DB00843",
+      "true_pair_logit": -2.0411,
+      "max_ig_completeness_rel_err": 0.00998,
+      "true_ligand": {
+        "n_scored": 540,
+        "n_contacts_5A": 22,
+        "top10_hits": 2,
+        "precision_at_10": 0.2,
+        "enrichment_at_10": 4.9091,
+        "contact_auroc": 0.653,
+        "top10_residues": [
+          "TYR133",
+          "PHE453",
+          "ILE454",
+          "THR64",
+          "MET149",
+          "THR63",
+          "TYR70",
+          "TYR337",
+          "PHE37",
+          "ASP131"
+        ],
+        "key_residues": {
+          "TYR133": {
+            "rank": 1,
+            "score": 0.111858,
+            "min_dist_A": 4.646
+          },
+          "TYR337": {
+            "rank": 8,
+            "score": 0.086366,
+            "min_dist_A": 3.432
+          },
+          "TRP86": {
+            "rank": 152,
+            "score": 0.028587,
+            "min_dist_A": 3.557
+          },
+          "SER203": {
+            "rank": 539,
+            "score": -0.093926,
+            "min_dist_A": 4.437
+          },
+          "TRP286": {
+            "rank": 113,
+            "score": 0.036366,
+            "min_dist_A": 3.553
+          },
+          "GLU334": {
+            "rank": 203,
+            "score": 0.02084,
+            "min_dist_A": 7.649
+          },
+          "HIS447": {
+            "rank": 323,
+            "score": -0.002946,
+            "min_dist_A": 3.81
+          }
+        }
+      },
+      "mean_unrelated_decoy": {
+        "n_decoys": 10,
+        "mean_decoy_logit": -4.3206,
+        "mean_spearman_vs_true": 0.6395,
+        "mean_pearson_vs_true": 0.6625,
+        "mean_top10_jaccard_vs_true": 0.1893,
+        "mean_decoy_enrichment_at_10": 1.4727,
+        "mean_decoy_precision_at_10": 0.06,
+        "mean_decoy_contact_auroc": 0.6275,
+        "averaged_decoy_profile_eval": {
+          "n_scored": 540,
+          "n_contacts_5A": 22,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 2.4545,
+          "contact_auroc": 0.6401,
+          "top10_residues": [
+            "PHE453",
+            "LEU459",
+            "ALA38",
+            "ILE454",
+            "MET149",
+            "PHE37",
+            "LEU214",
+            "TYR133",
+            "PHE299",
+            "PRO50"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 8,
+              "score": 0.049262,
+              "min_dist_A": 4.646
+            },
+            "TYR337": {
+              "rank": 17,
+              "score": 0.043379,
+              "min_dist_A": 3.432
+            },
+            "TRP86": {
+              "rank": 138,
+              "score": 0.015839,
+              "min_dist_A": 3.557
+            },
+            "SER203": {
+              "rank": 523,
+              "score": -0.039528,
+              "min_dist_A": 4.437
+            },
+            "TRP286": {
+              "rank": 159,
+              "score": 0.013625,
+              "min_dist_A": 3.553
+            },
+            "GLU334": {
+              "rank": 220,
+              "score": 0.007467,
+              "min_dist_A": 7.649
+            },
+            "HIS447": {
+              "rank": 299,
+              "score": -0.000925,
+              "min_dist_A": 3.81
+            }
+          }
+        }
+      },
+      "ligand_differential_ig_true_minus_decoy_mean": {
+        "n_scored": 540,
+        "n_contacts_5A": 22,
+        "top10_hits": 2,
+        "precision_at_10": 0.2,
+        "enrichment_at_10": 4.9091,
+        "contact_auroc": 0.617,
+        "top10_residues": [
+          "THR64",
+          "TYR133",
+          "ALA314",
+          "ASP131",
+          "THR63",
+          "SER438",
+          "ILE454",
+          "ALA361",
+          "THR311",
+          "TYR337"
+        ],
+        "key_residues": {
+          "TYR133": {
+            "rank": 2,
+            "score": 0.062595,
+            "min_dist_A": 4.646
+          },
+          "TYR337": {
+            "rank": 10,
+            "score": 0.042987,
+            "min_dist_A": 3.432
+          },
+          "TRP86": {
+            "rank": 201,
+            "score": 0.012748,
+            "min_dist_A": 3.557
+          },
+          "SER203": {
+            "rank": 540,
+            "score": -0.054398,
+            "min_dist_A": 4.437
+          },
+          "TRP286": {
+            "rank": 99,
+            "score": 0.022742,
+            "min_dist_A": 3.553
+          },
+          "GLU334": {
+            "rank": 193,
+            "score": 0.013373,
+            "min_dist_A": 7.649
+          },
+          "HIS447": {
+            "rank": 343,
+            "score": -0.002021,
+            "min_dist_A": 3.81
+          }
+        }
+      },
+      "individual_decoys": [
+        {
+          "molecule_id": "Compound::DB08877",
+          "name": "Ruxolitinib",
+          "is_hetionet_neg": false,
+          "pair_logit": -2.988,
+          "spearman_vs_true": 0.2171,
+          "pearson_vs_true": 0.2482,
+          "top10_jaccard_vs_true": 0.0,
+          "n_scored": 540,
+          "n_contacts_5A": 22,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.5822,
+          "top10_residues": [
+            "ILE35",
+            "MET42",
+            "LEU17",
+            "GLN66",
+            "GLY135",
+            "VAL29",
+            "ALA38",
+            "LEU518",
+            "PRO50",
+            "SER67"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 145,
+              "score": 0.004398,
+              "min_dist_A": 4.646
+            },
+            "TYR337": {
+              "rank": 299,
+              "score": -0.006807,
+              "min_dist_A": 3.432
+            },
+            "TRP86": {
+              "rank": 225,
+              "score": -0.001028,
+              "min_dist_A": 3.557
+            },
+            "SER203": {
+              "rank": 153,
+              "score": 0.003845,
+              "min_dist_A": 4.437
+            },
+            "TRP286": {
+              "rank": 341,
+              "score": -0.009773,
+              "min_dist_A": 3.553
+            },
+            "GLU334": {
+              "rank": 480,
+              "score": -0.026038,
+              "min_dist_A": 7.649
+            },
+            "HIS447": {
+              "rank": 206,
+              "score": 3.8e-05,
+              "min_dist_A": 3.81
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB01132",
+          "name": "Pioglitazone",
+          "is_hetionet_neg": false,
+          "pair_logit": -9.0708,
+          "spearman_vs_true": 0.6985,
+          "pearson_vs_true": 0.7175,
+          "top10_jaccard_vs_true": 0.25,
+          "n_scored": 540,
+          "n_contacts_5A": 22,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.6575,
+          "top10_residues": [
+            "MET149",
+            "LEU214",
+            "PHE453",
+            "PRO50",
+            "ALA38",
+            "TYR70",
+            "PHE37",
+            "PHE299",
+            "PHE156",
+            "MET42"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 14,
+              "score": 0.042962,
+              "min_dist_A": 4.646
+            },
+            "TYR337": {
+              "rank": 29,
+              "score": 0.032755,
+              "min_dist_A": 3.432
+            },
+            "TRP86": {
+              "rank": 134,
+              "score": 0.010076,
+              "min_dist_A": 3.557
+            },
+            "SER203": {
+              "rank": 406,
+              "score": -0.019655,
+              "min_dist_A": 4.437
+            },
+            "TRP286": {
+              "rank": 207,
+              "score": 0.001802,
+              "min_dist_A": 3.553
+            },
+            "GLU334": {
+              "rank": 321,
+              "score": -0.009697,
+              "min_dist_A": 7.649
+            },
+            "HIS447": {
+              "rank": 257,
+              "score": -0.003331,
+              "min_dist_A": 3.81
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00887",
+          "name": "Bumetanide",
+          "is_hetionet_neg": false,
+          "pair_logit": -5.5282,
+          "spearman_vs_true": 0.4371,
+          "pearson_vs_true": 0.4542,
+          "top10_jaccard_vs_true": 0.0526,
+          "n_scored": 540,
+          "n_contacts_5A": 22,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.6612,
+          "top10_residues": [
+            "LEU227",
+            "MET211",
+            "PHE453",
+            "LEU459",
+            "GLY230",
+            "VAL328",
+            "LEU214",
+            "PHE156",
+            "VAL171",
+            "ALA38"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 84,
+              "score": 0.028588,
+              "min_dist_A": 4.646
+            },
+            "TYR337": {
+              "rank": 61,
+              "score": 0.033803,
+              "min_dist_A": 3.432
+            },
+            "TRP86": {
+              "rank": 177,
+              "score": 0.007832,
+              "min_dist_A": 3.557
+            },
+            "SER203": {
+              "rank": 181,
+              "score": 0.007337,
+              "min_dist_A": 4.437
+            },
+            "TRP286": {
+              "rank": 261,
+              "score": -0.005023,
+              "min_dist_A": 3.553
+            },
+            "GLU334": {
+              "rank": 56,
+              "score": 0.036802,
+              "min_dist_A": 7.649
+            },
+            "HIS447": {
+              "rank": 124,
+              "score": 0.017703,
+              "min_dist_A": 3.81
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00331",
+          "name": "Metformin",
+          "is_hetionet_neg": false,
+          "pair_logit": 3.4124,
+          "spearman_vs_true": 0.4975,
+          "pearson_vs_true": 0.5637,
+          "top10_jaccard_vs_true": 0.0526,
+          "n_scored": 540,
+          "n_contacts_5A": 22,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 2.4545,
+          "contact_auroc": 0.5257,
+          "top10_residues": [
+            "GLU452",
+            "GLU450",
+            "VAL171",
+            "THR383",
+            "PHE453",
+            "PRO312",
+            "ASP384",
+            "ASP74",
+            "THR504",
+            "PRO78"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 130,
+              "score": 0.029904,
+              "min_dist_A": 4.646
+            },
+            "TYR337": {
+              "rank": 52,
+              "score": 0.048824,
+              "min_dist_A": 3.432
+            },
+            "TRP86": {
+              "rank": 84,
+              "score": 0.038351,
+              "min_dist_A": 3.557
+            },
+            "SER203": {
+              "rank": 540,
+              "score": -0.113337,
+              "min_dist_A": 4.437
+            },
+            "TRP286": {
+              "rank": 60,
+              "score": 0.047132,
+              "min_dist_A": 3.553
+            },
+            "GLU334": {
+              "rank": 425,
+              "score": -0.019755,
+              "min_dist_A": 7.649
+            },
+            "HIS447": {
+              "rank": 449,
+              "score": -0.02498,
+              "min_dist_A": 3.81
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB01043",
+          "name": "Memantine",
+          "is_hetionet_neg": false,
+          "pair_logit": 0.3338,
+          "spearman_vs_true": 0.871,
+          "pearson_vs_true": 0.8838,
+          "top10_jaccard_vs_true": 0.25,
+          "n_scored": 540,
+          "n_contacts_5A": 22,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 2.4545,
+          "contact_auroc": 0.6178,
+          "top10_residues": [
+            "PHE453",
+            "ILE454",
+            "LEU459",
+            "TYR133",
+            "PHE156",
+            "PHE299",
+            "MET211",
+            "THR75",
+            "PHE37",
+            "LEU308"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 4,
+              "score": 0.09123,
+              "min_dist_A": 4.646
+            },
+            "TYR337": {
+              "rank": 23,
+              "score": 0.067631,
+              "min_dist_A": 3.432
+            },
+            "TRP86": {
+              "rank": 168,
+              "score": 0.029484,
+              "min_dist_A": 3.557
+            },
+            "SER203": {
+              "rank": 538,
+              "score": -0.08508,
+              "min_dist_A": 4.437
+            },
+            "TRP286": {
+              "rank": 173,
+              "score": 0.028265,
+              "min_dist_A": 3.553
+            },
+            "GLU334": {
+              "rank": 95,
+              "score": 0.041998,
+              "min_dist_A": 7.649
+            },
+            "HIS447": {
+              "rank": 327,
+              "score": 0.001754,
+              "min_dist_A": 3.81
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00253",
+          "name": "HetNeg_DB00253",
+          "is_hetionet_neg": true,
+          "pair_logit": -5.288,
+          "spearman_vs_true": 0.7762,
+          "pearson_vs_true": 0.7953,
+          "top10_jaccard_vs_true": 0.3333,
+          "n_scored": 540,
+          "n_contacts_5A": 22,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 2.4545,
+          "contact_auroc": 0.6471,
+          "top10_residues": [
+            "PHE453",
+            "LEU214",
+            "LEU459",
+            "ALA38",
+            "MET149",
+            "ILE454",
+            "PRO50",
+            "GLY210",
+            "TYR337",
+            "PHE37"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 17,
+              "score": 0.051366,
+              "min_dist_A": 4.646
+            },
+            "TYR337": {
+              "rank": 9,
+              "score": 0.05605,
+              "min_dist_A": 3.432
+            },
+            "TRP86": {
+              "rank": 194,
+              "score": 0.01145,
+              "min_dist_A": 3.557
+            },
+            "SER203": {
+              "rank": 519,
+              "score": -0.037009,
+              "min_dist_A": 4.437
+            },
+            "TRP286": {
+              "rank": 153,
+              "score": 0.016367,
+              "min_dist_A": 3.553
+            },
+            "GLU334": {
+              "rank": 127,
+              "score": 0.019625,
+              "min_dist_A": 7.649
+            },
+            "HIS447": {
+              "rank": 293,
+              "score": -0.000767,
+              "min_dist_A": 3.81
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00335",
+          "name": "HetNeg_DB00335",
+          "is_hetionet_neg": true,
+          "pair_logit": -5.5433,
+          "spearman_vs_true": 0.8604,
+          "pearson_vs_true": 0.8805,
+          "top10_jaccard_vs_true": 0.3333,
+          "n_scored": 540,
+          "n_contacts_5A": 22,
+          "top10_hits": 2,
+          "precision_at_10": 0.2,
+          "enrichment_at_10": 4.9091,
+          "contact_auroc": 0.6685,
+          "top10_residues": [
+            "TYR133",
+            "PHE453",
+            "PHE299",
+            "TYR337",
+            "VAL132",
+            "PHE65",
+            "ASP131",
+            "MET149",
+            "PRO458",
+            "PHE80"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 1,
+              "score": 0.096421,
+              "min_dist_A": 4.646
+            },
+            "TYR337": {
+              "rank": 4,
+              "score": 0.076637,
+              "min_dist_A": 3.432
+            },
+            "TRP86": {
+              "rank": 76,
+              "score": 0.042101,
+              "min_dist_A": 3.557
+            },
+            "SER203": {
+              "rank": 536,
+              "score": -0.060882,
+              "min_dist_A": 4.437
+            },
+            "TRP286": {
+              "rank": 141,
+              "score": 0.028445,
+              "min_dist_A": 3.553
+            },
+            "GLU334": {
+              "rank": 398,
+              "score": -0.00681,
+              "min_dist_A": 7.649
+            },
+            "HIS447": {
+              "rank": 279,
+              "score": 0.009756,
+              "min_dist_A": 3.81
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00729",
+          "name": "HetNeg_DB00729",
+          "is_hetionet_neg": true,
+          "pair_logit": -2.6295,
+          "spearman_vs_true": 0.906,
+          "pearson_vs_true": 0.9195,
+          "top10_jaccard_vs_true": 0.3333,
+          "n_scored": 540,
+          "n_contacts_5A": 22,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 2.4545,
+          "contact_auroc": 0.6261,
+          "top10_residues": [
+            "PHE453",
+            "LEU459",
+            "MET149",
+            "PHE37",
+            "ILE454",
+            "TYR133",
+            "ALA38",
+            "LEU308",
+            "PHE47",
+            "PHE299"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 6,
+              "score": 0.072742,
+              "min_dist_A": 4.646
+            },
+            "TYR337": {
+              "rank": 11,
+              "score": 0.064712,
+              "min_dist_A": 3.432
+            },
+            "TRP86": {
+              "rank": 198,
+              "score": 0.014113,
+              "min_dist_A": 3.557
+            },
+            "SER203": {
+              "rank": 539,
+              "score": -0.072352,
+              "min_dist_A": 4.437
+            },
+            "TRP286": {
+              "rank": 137,
+              "score": 0.022151,
+              "min_dist_A": 3.553
+            },
+            "GLU334": {
+              "rank": 239,
+              "score": 0.008718,
+              "min_dist_A": 7.649
+            },
+            "HIS447": {
+              "rank": 365,
+              "score": -0.008613,
+              "min_dist_A": 3.81
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB01222",
+          "name": "HetNeg_DB01222",
+          "is_hetionet_neg": true,
+          "pair_logit": -7.0549,
+          "spearman_vs_true": 0.5641,
+          "pearson_vs_true": 0.5766,
+          "top10_jaccard_vs_true": 0.1111,
+          "n_scored": 540,
+          "n_contacts_5A": 22,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.6489,
+          "top10_residues": [
+            "PRO50",
+            "LEU214",
+            "LEU213",
+            "ALA38",
+            "LEU33",
+            "MET149",
+            "MET42",
+            "LEU459",
+            "PHE37",
+            "LEU115"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 48,
+              "score": 0.03358,
+              "min_dist_A": 4.646
+            },
+            "TYR337": {
+              "rank": 52,
+              "score": 0.031766,
+              "min_dist_A": 3.432
+            },
+            "TRP86": {
+              "rank": 205,
+              "score": 0.008343,
+              "min_dist_A": 3.557
+            },
+            "SER203": {
+              "rank": 369,
+              "score": -0.011032,
+              "min_dist_A": 4.437
+            },
+            "TRP286": {
+              "rank": 207,
+              "score": 0.008157,
+              "min_dist_A": 3.553
+            },
+            "GLU334": {
+              "rank": 131,
+              "score": 0.016015,
+              "min_dist_A": 7.649
+            },
+            "HIS447": {
+              "rank": 280,
+              "score": -0.000588,
+              "min_dist_A": 3.81
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB01418",
+          "name": "HetNeg_DB01418",
+          "is_hetionet_neg": true,
+          "pair_logit": -8.8492,
+          "spearman_vs_true": 0.5674,
+          "pearson_vs_true": 0.5857,
+          "top10_jaccard_vs_true": 0.1765,
+          "n_scored": 540,
+          "n_contacts_5A": 22,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.6403,
+          "top10_residues": [
+            "MET149",
+            "LEU214",
+            "LEU459",
+            "PHE453",
+            "LEU227",
+            "ALA38",
+            "PRO50",
+            "LEU33",
+            "LEU213",
+            "ILE454"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 21,
+              "score": 0.041429,
+              "min_dist_A": 4.646
+            },
+            "TYR337": {
+              "rank": 57,
+              "score": 0.028415,
+              "min_dist_A": 3.432
+            },
+            "TRP86": {
+              "rank": 263,
+              "score": -0.002336,
+              "min_dist_A": 3.557
+            },
+            "SER203": {
+              "rank": 304,
+              "score": -0.007117,
+              "min_dist_A": 4.437
+            },
+            "TRP286": {
+              "rank": 252,
+              "score": -0.001276,
+              "min_dist_A": 3.553
+            },
+            "GLU334": {
+              "rank": 129,
+              "score": 0.013809,
+              "min_dist_A": 7.649
+            },
+            "HIS447": {
+              "rank": 238,
+              "score": -0.000222,
+              "min_dist_A": 3.81
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "Galantamine_AChE_4EY6",
+      "case_id": "Galantamine__ACHE__4EY6__GNTA604",
+      "target_pid": "Gene::43",
+      "fold": 1,
+      "true_molecule_id": "Compound::DB00674",
+      "true_pair_logit": 3.6562,
+      "max_ig_completeness_rel_err": 0.00904,
+      "true_ligand": {
+        "n_scored": 530,
+        "n_contacts_5A": 20,
+        "top10_hits": 4,
+        "precision_at_10": 0.4,
+        "enrichment_at_10": 10.6,
+        "contact_auroc": 0.6107,
+        "top10_residues": [
+          "TYR337",
+          "TYR124",
+          "TYR133",
+          "PHE156",
+          "THR64",
+          "PHE453",
+          "THR75",
+          "PHE338",
+          "THR63",
+          "GLY79"
+        ],
+        "key_residues": {
+          "TYR133": {
+            "rank": 3,
+            "score": 0.10286,
+            "min_dist_A": 4.173
+          },
+          "TYR337": {
+            "rank": 1,
+            "score": 0.121784,
+            "min_dist_A": 2.86
+          },
+          "TRP86": {
+            "rank": 70,
+            "score": 0.061502,
+            "min_dist_A": 3.601
+          },
+          "SER203": {
+            "rank": 513,
+            "score": -0.050262,
+            "min_dist_A": 2.908
+          },
+          "TRP286": {
+            "rank": 56,
+            "score": 0.065875,
+            "min_dist_A": 6.427
+          },
+          "GLU334": {
+            "rank": 390,
+            "score": -0.003188,
+            "min_dist_A": 7.698
+          },
+          "HIS447": {
+            "rank": 444,
+            "score": -0.013949,
+            "min_dist_A": 3.063
+          }
+        }
+      },
+      "mean_unrelated_decoy": {
+        "n_decoys": 10,
+        "mean_decoy_logit": -4.2958,
+        "mean_spearman_vs_true": 0.3408,
+        "mean_pearson_vs_true": 0.3604,
+        "mean_top10_jaccard_vs_true": 0.1481,
+        "mean_decoy_enrichment_at_10": 3.18,
+        "mean_decoy_precision_at_10": 0.12,
+        "mean_decoy_contact_auroc": 0.5883,
+        "averaged_decoy_profile_eval": {
+          "n_scored": 530,
+          "n_contacts_5A": 20,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 2.65,
+          "contact_auroc": 0.6015,
+          "top10_residues": [
+            "GLY210",
+            "PHE37",
+            "TYR124",
+            "PHE453",
+            "PHE156",
+            "THR63",
+            "PHE299",
+            "LEU227",
+            "VAL282",
+            "TYR70"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 30,
+              "score": 0.039087,
+              "min_dist_A": 4.173
+            },
+            "TYR337": {
+              "rank": 19,
+              "score": 0.041424,
+              "min_dist_A": 2.86
+            },
+            "TRP86": {
+              "rank": 140,
+              "score": 0.016505,
+              "min_dist_A": 3.601
+            },
+            "SER203": {
+              "rank": 436,
+              "score": -0.015264,
+              "min_dist_A": 2.908
+            },
+            "TRP286": {
+              "rank": 146,
+              "score": 0.016029,
+              "min_dist_A": 6.427
+            },
+            "GLU334": {
+              "rank": 293,
+              "score": 0.000321,
+              "min_dist_A": 7.698
+            },
+            "HIS447": {
+              "rank": 374,
+              "score": -0.007609,
+              "min_dist_A": 3.063
+            }
+          }
+        }
+      },
+      "ligand_differential_ig_true_minus_decoy_mean": {
+        "n_scored": 530,
+        "n_contacts_5A": 20,
+        "top10_hits": 1,
+        "precision_at_10": 0.1,
+        "enrichment_at_10": 2.65,
+        "contact_auroc": 0.5809,
+        "top10_residues": [
+          "SER352",
+          "THR436",
+          "ASP384",
+          "SER129",
+          "TYR337",
+          "ALA314",
+          "ALA361",
+          "THR83",
+          "PHE455",
+          "SER399"
+        ],
+        "key_residues": {
+          "TYR133": {
+            "rank": 32,
+            "score": 0.063772,
+            "min_dist_A": 4.173
+          },
+          "TYR337": {
+            "rank": 5,
+            "score": 0.08036,
+            "min_dist_A": 2.86
+          },
+          "TRP86": {
+            "rank": 91,
+            "score": 0.044997,
+            "min_dist_A": 3.601
+          },
+          "SER203": {
+            "rank": 500,
+            "score": -0.034998,
+            "min_dist_A": 2.908
+          },
+          "TRP286": {
+            "rank": 74,
+            "score": 0.049846,
+            "min_dist_A": 6.427
+          },
+          "GLU334": {
+            "rank": 383,
+            "score": -0.003509,
+            "min_dist_A": 7.698
+          },
+          "HIS447": {
+            "rank": 405,
+            "score": -0.00634,
+            "min_dist_A": 3.063
+          }
+        }
+      },
+      "individual_decoys": [
+        {
+          "molecule_id": "Compound::DB08877",
+          "name": "Ruxolitinib",
+          "is_hetionet_neg": false,
+          "pair_logit": -5.1415,
+          "spearman_vs_true": -0.1291,
+          "pearson_vs_true": -0.1426,
+          "top10_jaccard_vs_true": 0.0,
+          "n_scored": 530,
+          "n_contacts_5A": 20,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.4851,
+          "top10_residues": [
+            "LEU115",
+            "ILE35",
+            "LEU174",
+            "VAL197",
+            "LEU138",
+            "MET42",
+            "LEU48",
+            "LEU227",
+            "VAL226",
+            "LEU213"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 116,
+              "score": 0.014775,
+              "min_dist_A": 4.173
+            },
+            "TYR337": {
+              "rank": 406,
+              "score": -0.022871,
+              "min_dist_A": 2.86
+            },
+            "TRP86": {
+              "rank": 265,
+              "score": -0.006429,
+              "min_dist_A": 3.601
+            },
+            "SER203": {
+              "rank": 258,
+              "score": -0.00513,
+              "min_dist_A": 2.908
+            },
+            "TRP286": {
+              "rank": 305,
+              "score": -0.011253,
+              "min_dist_A": 6.427
+            },
+            "GLU334": {
+              "rank": 398,
+              "score": -0.022024,
+              "min_dist_A": 7.698
+            },
+            "HIS447": {
+              "rank": 293,
+              "score": -0.010191,
+              "min_dist_A": 3.063
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB01132",
+          "name": "Pioglitazone",
+          "is_hetionet_neg": false,
+          "pair_logit": -7.7847,
+          "spearman_vs_true": 0.5088,
+          "pearson_vs_true": 0.5423,
+          "top10_jaccard_vs_true": 0.25,
+          "n_scored": 530,
+          "n_contacts_5A": 20,
+          "top10_hits": 3,
+          "precision_at_10": 0.3,
+          "enrichment_at_10": 7.95,
+          "contact_auroc": 0.6075,
+          "top10_residues": [
+            "TYR70",
+            "PHE156",
+            "TYR133",
+            "PHE37",
+            "PHE65",
+            "TYR124",
+            "VAL132",
+            "LEU227",
+            "TYR337",
+            "VAL73"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 3,
+              "score": 0.077365,
+              "min_dist_A": 4.173
+            },
+            "TYR337": {
+              "rank": 9,
+              "score": 0.062609,
+              "min_dist_A": 2.86
+            },
+            "TRP86": {
+              "rank": 95,
+              "score": 0.02415,
+              "min_dist_A": 3.601
+            },
+            "SER203": {
+              "rank": 492,
+              "score": -0.045627,
+              "min_dist_A": 2.908
+            },
+            "TRP286": {
+              "rank": 161,
+              "score": 0.011707,
+              "min_dist_A": 6.427
+            },
+            "GLU334": {
+              "rank": 340,
+              "score": -0.014994,
+              "min_dist_A": 7.698
+            },
+            "HIS447": {
+              "rank": 317,
+              "score": -0.011665,
+              "min_dist_A": 3.063
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00887",
+          "name": "Bumetanide",
+          "is_hetionet_neg": false,
+          "pair_logit": -5.9109,
+          "spearman_vs_true": 0.51,
+          "pearson_vs_true": 0.5393,
+          "top10_jaccard_vs_true": 0.25,
+          "n_scored": 530,
+          "n_contacts_5A": 20,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 2.65,
+          "contact_auroc": 0.652,
+          "top10_residues": [
+            "GLY210",
+            "TYR124",
+            "MET211",
+            "ALA207",
+            "PHE156",
+            "PHE123",
+            "PHE37",
+            "THR63",
+            "MET85",
+            "PHE453"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 18,
+              "score": 0.060364,
+              "min_dist_A": 4.173
+            },
+            "TYR337": {
+              "rank": 23,
+              "score": 0.056611,
+              "min_dist_A": 2.86
+            },
+            "TRP86": {
+              "rank": 57,
+              "score": 0.037505,
+              "min_dist_A": 3.601
+            },
+            "SER203": {
+              "rank": 422,
+              "score": -0.019838,
+              "min_dist_A": 2.908
+            },
+            "TRP286": {
+              "rank": 180,
+              "score": 0.012763,
+              "min_dist_A": 6.427
+            },
+            "GLU334": {
+              "rank": 221,
+              "score": 0.006595,
+              "min_dist_A": 7.698
+            },
+            "HIS447": {
+              "rank": 270,
+              "score": 8.3e-05,
+              "min_dist_A": 3.063
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00331",
+          "name": "Metformin",
+          "is_hetionet_neg": false,
+          "pair_logit": 1.7104,
+          "spearman_vs_true": 0.1636,
+          "pearson_vs_true": 0.1861,
+          "top10_jaccard_vs_true": 0.0,
+          "n_scored": 530,
+          "n_contacts_5A": 20,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.4863,
+          "top10_residues": [
+            "LEU339",
+            "LEU536",
+            "VAL340",
+            "PRO36",
+            "VAL326",
+            "PRO312",
+            "THR504",
+            "TYR72",
+            "VAL303",
+            "VAL425"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 433,
+              "score": -0.010786,
+              "min_dist_A": 4.173
+            },
+            "TYR337": {
+              "rank": 133,
+              "score": 0.024222,
+              "min_dist_A": 2.86
+            },
+            "TRP86": {
+              "rank": 90,
+              "score": 0.028919,
+              "min_dist_A": 3.601
+            },
+            "SER203": {
+              "rank": 358,
+              "score": -0.001212,
+              "min_dist_A": 2.908
+            },
+            "TRP286": {
+              "rank": 21,
+              "score": 0.042791,
+              "min_dist_A": 6.427
+            },
+            "GLU334": {
+              "rank": 376,
+              "score": -0.003545,
+              "min_dist_A": 7.698
+            },
+            "HIS447": {
+              "rank": 493,
+              "score": -0.025072,
+              "min_dist_A": 3.063
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB01043",
+          "name": "Memantine",
+          "is_hetionet_neg": false,
+          "pair_logit": 1.2953,
+          "spearman_vs_true": 0.6965,
+          "pearson_vs_true": 0.7225,
+          "top10_jaccard_vs_true": 0.4286,
+          "n_scored": 530,
+          "n_contacts_5A": 20,
+          "top10_hits": 2,
+          "precision_at_10": 0.2,
+          "enrichment_at_10": 5.3,
+          "contact_auroc": 0.5194,
+          "top10_residues": [
+            "GLY210",
+            "TYR124",
+            "PHE453",
+            "ILE454",
+            "THR75",
+            "PHE156",
+            "GLY230",
+            "TYR337",
+            "ALA160",
+            "THR63"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 11,
+              "score": 0.068139,
+              "min_dist_A": 4.173
+            },
+            "TYR337": {
+              "rank": 8,
+              "score": 0.076267,
+              "min_dist_A": 2.86
+            },
+            "TRP86": {
+              "rank": 296,
+              "score": 0.011068,
+              "min_dist_A": 3.601
+            },
+            "SER203": {
+              "rank": 525,
+              "score": -0.069799,
+              "min_dist_A": 2.908
+            },
+            "TRP286": {
+              "rank": 111,
+              "score": 0.036363,
+              "min_dist_A": 6.427
+            },
+            "GLU334": {
+              "rank": 432,
+              "score": -0.008492,
+              "min_dist_A": 7.698
+            },
+            "HIS447": {
+              "rank": 473,
+              "score": -0.022563,
+              "min_dist_A": 3.063
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00151",
+          "name": "HetNeg_DB00151",
+          "is_hetionet_neg": true,
+          "pair_logit": -9.2842,
+          "spearman_vs_true": -0.0292,
+          "pearson_vs_true": -0.0266,
+          "top10_jaccard_vs_true": 0.0,
+          "n_scored": 530,
+          "n_contacts_5A": 20,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 2.65,
+          "contact_auroc": 0.658,
+          "top10_residues": [
+            "GLY230",
+            "GLY210",
+            "GLY122",
+            "PHE123",
+            "ALA207",
+            "VAL171",
+            "GLY192",
+            "ALA38",
+            "GLY19",
+            "GLY157"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 138,
+              "score": 0.010223,
+              "min_dist_A": 4.173
+            },
+            "TYR337": {
+              "rank": 188,
+              "score": 0.006486,
+              "min_dist_A": 2.86
+            },
+            "TRP86": {
+              "rank": 343,
+              "score": -0.007655,
+              "min_dist_A": 3.601
+            },
+            "SER203": {
+              "rank": 63,
+              "score": 0.024274,
+              "min_dist_A": 2.908
+            },
+            "TRP286": {
+              "rank": 296,
+              "score": -0.002885,
+              "min_dist_A": 6.427
+            },
+            "GLU334": {
+              "rank": 51,
+              "score": 0.026551,
+              "min_dist_A": 7.698
+            },
+            "HIS447": {
+              "rank": 85,
+              "score": 0.01854,
+              "min_dist_A": 3.063
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00228",
+          "name": "HetNeg_DB00228",
+          "is_hetionet_neg": true,
+          "pair_logit": -3.5118,
+          "spearman_vs_true": 0.4773,
+          "pearson_vs_true": 0.4926,
+          "top10_jaccard_vs_true": 0.0526,
+          "n_scored": 530,
+          "n_contacts_5A": 20,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.6529,
+          "top10_residues": [
+            "LEU339",
+            "PHE80",
+            "GLY43",
+            "LEU459",
+            "LEU414",
+            "PHE453",
+            "GLY210",
+            "MET85",
+            "VAL300",
+            "VAL282"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 225,
+              "score": 0.012389,
+              "min_dist_A": 4.173
+            },
+            "TYR337": {
+              "rank": 15,
+              "score": 0.045015,
+              "min_dist_A": 2.86
+            },
+            "TRP86": {
+              "rank": 120,
+              "score": 0.023596,
+              "min_dist_A": 3.601
+            },
+            "SER203": {
+              "rank": 258,
+              "score": 0.009789,
+              "min_dist_A": 2.908
+            },
+            "TRP286": {
+              "rank": 67,
+              "score": 0.030072,
+              "min_dist_A": 6.427
+            },
+            "GLU334": {
+              "rank": 317,
+              "score": 0.004217,
+              "min_dist_A": 7.698
+            },
+            "HIS447": {
+              "rank": 407,
+              "score": -0.004907,
+              "min_dist_A": 3.063
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00557",
+          "name": "HetNeg_DB00557",
+          "is_hetionet_neg": true,
+          "pair_logit": -2.7653,
+          "spearman_vs_true": 0.679,
+          "pearson_vs_true": 0.7085,
+          "top10_jaccard_vs_true": 0.25,
+          "n_scored": 530,
+          "n_contacts_5A": 20,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 2.65,
+          "contact_auroc": 0.5787,
+          "top10_residues": [
+            "MET149",
+            "TYR133",
+            "LEU459",
+            "GLY210",
+            "THR63",
+            "ALA207",
+            "PHE453",
+            "PHE156",
+            "MET85",
+            "VAL132"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 2,
+              "score": 0.069495,
+              "min_dist_A": 4.173
+            },
+            "TYR337": {
+              "rank": 11,
+              "score": 0.06092,
+              "min_dist_A": 2.86
+            },
+            "TRP86": {
+              "rank": 100,
+              "score": 0.028048,
+              "min_dist_A": 3.601
+            },
+            "SER203": {
+              "rank": 518,
+              "score": -0.033769,
+              "min_dist_A": 2.908
+            },
+            "TRP286": {
+              "rank": 145,
+              "score": 0.021661,
+              "min_dist_A": 6.427
+            },
+            "GLU334": {
+              "rank": 417,
+              "score": -0.010653,
+              "min_dist_A": 7.698
+            },
+            "HIS447": {
+              "rank": 434,
+              "score": -0.01411,
+              "min_dist_A": 3.063
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00922",
+          "name": "HetNeg_DB00922",
+          "is_hetionet_neg": true,
+          "pair_logit": -3.1396,
+          "spearman_vs_true": 0.6024,
+          "pearson_vs_true": 0.6424,
+          "top10_jaccard_vs_true": 0.25,
+          "n_scored": 530,
+          "n_contacts_5A": 20,
+          "top10_hits": 3,
+          "precision_at_10": 0.3,
+          "enrichment_at_10": 7.95,
+          "contact_auroc": 0.6048,
+          "top10_residues": [
+            "TYR337",
+            "VAL132",
+            "PHE65",
+            "PHE453",
+            "TYR70",
+            "TYR133",
+            "TYR124",
+            "VAL73",
+            "MET85",
+            "TYR77"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 6,
+              "score": 0.097978,
+              "min_dist_A": 4.173
+            },
+            "TYR337": {
+              "rank": 1,
+              "score": 0.105665,
+              "min_dist_A": 2.86
+            },
+            "TRP86": {
+              "rank": 56,
+              "score": 0.055614,
+              "min_dist_A": 3.601
+            },
+            "SER203": {
+              "rank": 508,
+              "score": -0.047706,
+              "min_dist_A": 2.908
+            },
+            "TRP286": {
+              "rank": 150,
+              "score": 0.032004,
+              "min_dist_A": 6.427
+            },
+            "GLU334": {
+              "rank": 383,
+              "score": -0.011303,
+              "min_dist_A": 7.698
+            },
+            "HIS447": {
+              "rank": 387,
+              "score": -0.011918,
+              "min_dist_A": 3.063
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB06775",
+          "name": "HetNeg_DB06775",
+          "is_hetionet_neg": true,
+          "pair_logit": -8.4261,
+          "spearman_vs_true": -0.0709,
+          "pearson_vs_true": -0.0603,
+          "top10_jaccard_vs_true": 0.0,
+          "n_scored": 530,
+          "n_contacts_5A": 20,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 2.65,
+          "contact_auroc": 0.6388,
+          "top10_residues": [
+            "GLY230",
+            "GLY210",
+            "ALA207",
+            "GLY122",
+            "PHE123",
+            "VAL171",
+            "ALA38",
+            "MET211",
+            "PHE37",
+            "GLY157"
+          ],
+          "key_residues": {
+            "TYR133": {
+              "rank": 281,
+              "score": -0.009067,
+              "min_dist_A": 4.173
+            },
+            "TYR337": {
+              "rank": 220,
+              "score": -0.00068,
+              "min_dist_A": 2.86
+            },
+            "TRP86": {
+              "rank": 431,
+              "score": -0.029764,
+              "min_dist_A": 3.601
+            },
+            "SER203": {
+              "rank": 43,
+              "score": 0.036379,
+              "min_dist_A": 2.908
+            },
+            "TRP286": {
+              "rank": 313,
+              "score": -0.012931,
+              "min_dist_A": 6.427
+            },
+            "GLU334": {
+              "rank": 39,
+              "score": 0.03686,
+              "min_dist_A": 7.698
+            },
+            "HIS447": {
+              "rank": 161,
+              "score": 0.00571,
+              "min_dist_A": 3.063
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "Ruxolitinib_JAK2_6VGL",
+      "case_id": "Ruxolitinib__JAK2__6VGL__RXTA1201",
+      "target_pid": "Gene::3717",
+      "fold": 7,
+      "true_molecule_id": "Compound::DB08877",
+      "true_pair_logit": -4.3741,
+      "max_ig_completeness_rel_err": 0.00827,
+      "true_ligand": {
+        "n_scored": 182,
+        "n_contacts_5A": 20,
+        "top10_hits": 1,
+        "precision_at_10": 0.1,
+        "enrichment_at_10": 0.91,
+        "contact_auroc": 0.4537,
+        "top10_residues": [
+          "TYR931",
+          "HIS974",
+          "TYR940",
+          "SER936",
+          "LEU977",
+          "TYR934",
+          "LYS952",
+          "ILE992",
+          "PHE844",
+          "ASP840"
+        ],
+        "key_residues": {
+          "TYR931": {
+            "rank": 1,
+            "score": 0.017094,
+            "min_dist_A": 3.937
+          },
+          "GLU930": {
+            "rank": 144,
+            "score": -0.007088,
+            "min_dist_A": 2.71
+          },
+          "LEU932": {
+            "rank": 66,
+            "score": 0.000108,
+            "min_dist_A": 3.199
+          },
+          "LYS882": {
+            "rank": 88,
+            "score": -0.00168,
+            "min_dist_A": 3.968
+          },
+          "MET929": {
+            "rank": 134,
+            "score": -0.005586,
+            "min_dist_A": 3.433
+          },
+          "LEU983": {
+            "rank": 83,
+            "score": -0.001192,
+            "min_dist_A": 3.319
+          },
+          "ASP994": {
+            "rank": 18,
+            "score": 0.007282,
+            "min_dist_A": 3.754
+          }
+        }
+      },
+      "mean_unrelated_decoy": {
+        "n_decoys": 12,
+        "mean_decoy_logit": -4.2043,
+        "mean_spearman_vs_true": 0.6952,
+        "mean_pearson_vs_true": 0.6924,
+        "mean_top10_jaccard_vs_true": 0.1536,
+        "mean_decoy_enrichment_at_10": 0.9858,
+        "mean_decoy_precision_at_10": 0.1083,
+        "mean_decoy_contact_auroc": 0.4002,
+        "averaged_decoy_profile_eval": {
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.3892,
+          "top10_residues": [
+            "LYS952",
+            "HIS891",
+            "HIS974",
+            "GLY1014",
+            "GLU987",
+            "LYS883",
+            "GLU877",
+            "TYR940",
+            "ASP949",
+            "SER887"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 21,
+              "score": 0.003509,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 146,
+              "score": -0.006387,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 157,
+              "score": -0.007636,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 39,
+              "score": 0.001815,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 177,
+              "score": -0.011553,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 99,
+              "score": -0.002663,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 23,
+              "score": 0.003227,
+              "min_dist_A": 3.754
+            }
+          }
+        }
+      },
+      "ligand_differential_ig_true_minus_decoy_mean": {
+        "n_scored": 182,
+        "n_contacts_5A": 20,
+        "top10_hits": 2,
+        "precision_at_10": 0.2,
+        "enrichment_at_10": 1.82,
+        "contact_auroc": 0.5963,
+        "top10_residues": [
+          "TYR931",
+          "LEU977",
+          "TYR934",
+          "ILE992",
+          "ARG938",
+          "SER936",
+          "LEU932",
+          "LYS914",
+          "PHE995",
+          "LEU927"
+        ],
+        "key_residues": {
+          "TYR931": {
+            "rank": 1,
+            "score": 0.013585,
+            "min_dist_A": 3.937
+          },
+          "GLU930": {
+            "rank": 120,
+            "score": -0.000701,
+            "min_dist_A": 2.71
+          },
+          "LEU932": {
+            "rank": 7,
+            "score": 0.007744,
+            "min_dist_A": 3.199
+          },
+          "LYS882": {
+            "rank": 165,
+            "score": -0.003494,
+            "min_dist_A": 3.968
+          },
+          "MET929": {
+            "rank": 13,
+            "score": 0.005967,
+            "min_dist_A": 3.433
+          },
+          "LEU983": {
+            "rank": 62,
+            "score": 0.001471,
+            "min_dist_A": 3.319
+          },
+          "ASP994": {
+            "rank": 30,
+            "score": 0.004056,
+            "min_dist_A": 3.754
+          }
+        }
+      },
+      "individual_decoys": [
+        {
+          "molecule_id": "Compound::DB00843",
+          "name": "Donepezil",
+          "is_hetionet_neg": false,
+          "pair_logit": -3.3377,
+          "spearman_vs_true": 0.6416,
+          "pearson_vs_true": 0.6403,
+          "top10_jaccard_vs_true": 0.1111,
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.3568,
+          "top10_residues": [
+            "SER1016",
+            "LEU902",
+            "LYS952",
+            "GLN1003",
+            "TYR940",
+            "THR979",
+            "ILE973",
+            "HIS891",
+            "ASP949",
+            "LEU937"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 49,
+              "score": 0.003185,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 150,
+              "score": -0.006323,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 74,
+              "score": 0.001144,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 60,
+              "score": 0.002218,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 160,
+              "score": -0.009292,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 89,
+              "score": -0.000332,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 119,
+              "score": -0.003226,
+              "min_dist_A": 3.754
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00674",
+          "name": "Galantamine",
+          "is_hetionet_neg": false,
+          "pair_logit": -4.2892,
+          "spearman_vs_true": 0.7276,
+          "pearson_vs_true": 0.7209,
+          "top10_jaccard_vs_true": 0.25,
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.2605,
+          "top10_residues": [
+            "TYR940",
+            "SER1016",
+            "LYS952",
+            "HIS891",
+            "TYR956",
+            "PHE844",
+            "GLN843",
+            "LEU902",
+            "SER936",
+            "GLN1003"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 94,
+              "score": -0.002819,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 160,
+              "score": -0.011798,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 118,
+              "score": -0.004801,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 121,
+              "score": -0.004987,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 162,
+              "score": -0.011879,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 64,
+              "score": -0.000114,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 122,
+              "score": -0.005338,
+              "min_dist_A": 3.754
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00989",
+          "name": "Rivastigmine",
+          "is_hetionet_neg": false,
+          "pair_logit": -4.2607,
+          "spearman_vs_true": 0.7759,
+          "pearson_vs_true": 0.7756,
+          "top10_jaccard_vs_true": 0.25,
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.3701,
+          "top10_residues": [
+            "HIS891",
+            "TYR940",
+            "LYS952",
+            "HIS974",
+            "SER1016",
+            "GLU987",
+            "PHE844",
+            "GLN1003",
+            "VAL984",
+            "GLY1014"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 14,
+              "score": 0.007088,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 143,
+              "score": -0.005778,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 118,
+              "score": -0.003488,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 50,
+              "score": 0.002499,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 153,
+              "score": -0.006925,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 103,
+              "score": -0.002086,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 83,
+              "score": -0.000408,
+              "min_dist_A": 3.754
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB01043",
+          "name": "Memantine",
+          "is_hetionet_neg": false,
+          "pair_logit": -4.9547,
+          "spearman_vs_true": 0.8132,
+          "pearson_vs_true": 0.8033,
+          "top10_jaccard_vs_true": 0.1111,
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.338,
+          "top10_residues": [
+            "LYS883",
+            "GLU877",
+            "PHE851",
+            "THR842",
+            "ASP840",
+            "GLN854",
+            "GLY1014",
+            "HIS891",
+            "LYS952",
+            "GLN843"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 35,
+              "score": 0.001295,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 132,
+              "score": -0.008074,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 175,
+              "score": -0.01616,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 59,
+              "score": -0.001072,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 181,
+              "score": -0.020381,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 149,
+              "score": -0.010371,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 16,
+              "score": 0.005077,
+              "min_dist_A": 3.754
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB01132",
+          "name": "Pioglitazone",
+          "is_hetionet_neg": false,
+          "pair_logit": -4.7233,
+          "spearman_vs_true": 0.7017,
+          "pearson_vs_true": 0.6865,
+          "top10_jaccard_vs_true": 0.1111,
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 0.91,
+          "contact_auroc": 0.3759,
+          "top10_residues": [
+            "LYS952",
+            "GLY993",
+            "ASP949",
+            "LYS883",
+            "LYS903",
+            "ASP840",
+            "HIS950",
+            "GLY1014",
+            "GLU987",
+            "GLY921"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 87,
+              "score": -0.003018,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 156,
+              "score": -0.008472,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 166,
+              "score": -0.010359,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 49,
+              "score": -0.00017,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 177,
+              "score": -0.013931,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 143,
+              "score": -0.007244,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 35,
+              "score": 0.001127,
+              "min_dist_A": 3.754
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00887",
+          "name": "Bumetanide",
+          "is_hetionet_neg": false,
+          "pair_logit": -5.0205,
+          "spearman_vs_true": 0.61,
+          "pearson_vs_true": 0.6198,
+          "top10_jaccard_vs_true": 0.1111,
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 2,
+          "precision_at_10": 0.2,
+          "enrichment_at_10": 1.82,
+          "contact_auroc": 0.509,
+          "top10_residues": [
+            "GLY993",
+            "MET964",
+            "GLY968",
+            "GLY915",
+            "GLY996",
+            "LEU884",
+            "TYR931",
+            "LYS952",
+            "GLY1014",
+            "GLU985"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 7,
+              "score": 0.008993,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 169,
+              "score": -0.017823,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 178,
+              "score": -0.020362,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 17,
+              "score": 0.003112,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 175,
+              "score": -0.019544,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 40,
+              "score": -0.00075,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 11,
+              "score": 0.006884,
+              "min_dist_A": 3.754
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00331",
+          "name": "Metformin",
+          "is_hetionet_neg": false,
+          "pair_logit": -3.6097,
+          "spearman_vs_true": 0.7549,
+          "pearson_vs_true": 0.7615,
+          "top10_jaccard_vs_true": 0.25,
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 0.91,
+          "contact_auroc": 0.3549,
+          "top10_residues": [
+            "HIS891",
+            "HIS974",
+            "GLU877",
+            "SER936",
+            "TYR931",
+            "VAL984",
+            "TYR940",
+            "PHE851",
+            "GLU890",
+            "MET964"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 5,
+              "score": 0.011699,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 41,
+              "score": 0.004417,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 147,
+              "score": -0.007118,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 40,
+              "score": 0.004427,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 167,
+              "score": -0.010185,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 111,
+              "score": -0.003795,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 21,
+              "score": 0.007171,
+              "min_dist_A": 3.754
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00145",
+          "name": "HetNeg_DB00145",
+          "is_hetionet_neg": true,
+          "pair_logit": -4.6584,
+          "spearman_vs_true": 0.6767,
+          "pearson_vs_true": 0.6813,
+          "top10_jaccard_vs_true": 0.1111,
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 4,
+          "precision_at_10": 0.4,
+          "enrichment_at_10": 3.64,
+          "contact_auroc": 0.5333,
+          "top10_residues": [
+            "HIS974",
+            "TYR931",
+            "GLY915",
+            "MET964",
+            "GLY996",
+            "GLY858",
+            "ASP994",
+            "GLY861",
+            "VAL984",
+            "GLY963"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 2,
+              "score": 0.017707,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 53,
+              "score": 0.002454,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 128,
+              "score": -0.004529,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 17,
+              "score": 0.008846,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 114,
+              "score": -0.003748,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 70,
+              "score": 0.000968,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 7,
+              "score": 0.014324,
+              "min_dist_A": 3.754
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB01175",
+          "name": "HetNeg_DB01175",
+          "is_hetionet_neg": true,
+          "pair_logit": -4.8973,
+          "spearman_vs_true": 0.8396,
+          "pearson_vs_true": 0.8364,
+          "top10_jaccard_vs_true": 0.1765,
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 0.91,
+          "contact_auroc": 0.4037,
+          "top10_residues": [
+            "LYS952",
+            "LEU902",
+            "HIS974",
+            "LYS883",
+            "HIS891",
+            "GLY1014",
+            "TYR940",
+            "GLU987",
+            "SER1016",
+            "GLY993"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 33,
+              "score": 0.003538,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 148,
+              "score": -0.007724,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 144,
+              "score": -0.007163,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 57,
+              "score": 0.001317,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 175,
+              "score": -0.011301,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 121,
+              "score": -0.004177,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 29,
+              "score": 0.004215,
+              "min_dist_A": 3.754
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB06713",
+          "name": "HetNeg_DB06713",
+          "is_hetionet_neg": true,
+          "pair_logit": -1.0342,
+          "spearman_vs_true": 0.2273,
+          "pearson_vs_true": 0.2077,
+          "top10_jaccard_vs_true": 0.0,
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 0.91,
+          "contact_auroc": 0.4299,
+          "top10_residues": [
+            "ALA978",
+            "GLY861",
+            "HIS891",
+            "GLN906",
+            "THR979",
+            "VAL881",
+            "SER1016",
+            "ASP949",
+            "LYS883",
+            "ASP894"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 167,
+              "score": -0.009591,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 45,
+              "score": 0.004399,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 133,
+              "score": -0.003632,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 23,
+              "score": 0.006422,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 170,
+              "score": -0.010496,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 120,
+              "score": -0.002207,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 98,
+              "score": 0.000133,
+              "min_dist_A": 3.754
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB06770",
+          "name": "HetNeg_DB06770",
+          "is_hetionet_neg": true,
+          "pair_logit": -4.0008,
+          "spearman_vs_true": 0.7694,
+          "pearson_vs_true": 0.7734,
+          "top10_jaccard_vs_true": 0.1111,
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 2,
+          "precision_at_10": 0.2,
+          "enrichment_at_10": 1.82,
+          "contact_auroc": 0.4645,
+          "top10_residues": [
+            "GLY993",
+            "HIS974",
+            "ASP994",
+            "GLU877",
+            "GLU987",
+            "ASP949",
+            "MET964",
+            "GLY968",
+            "LYS952",
+            "GLU965"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 19,
+              "score": 0.004911,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 165,
+              "score": -0.008047,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 167,
+              "score": -0.008336,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 34,
+              "score": 0.002677,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 180,
+              "score": -0.011717,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 76,
+              "score": -0.000989,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 3,
+              "score": 0.006656,
+              "min_dist_A": 3.754
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB08899",
+          "name": "HetNeg_DB08899",
+          "is_hetionet_neg": true,
+          "pair_logit": -5.6648,
+          "spearman_vs_true": 0.8045,
+          "pearson_vs_true": 0.8021,
+          "top10_jaccard_vs_true": 0.25,
+          "n_scored": 182,
+          "n_contacts_5A": 20,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 0.91,
+          "contact_auroc": 0.4056,
+          "top10_residues": [
+            "GLY993",
+            "LYS952",
+            "ILE992",
+            "LYS883",
+            "ILE973",
+            "SER887",
+            "TYR940",
+            "GLY921",
+            "ASP840",
+            "TYR913"
+          ],
+          "key_residues": {
+            "TYR931": {
+              "rank": 70,
+              "score": -0.000885,
+              "min_dist_A": 3.937
+            },
+            "GLU930": {
+              "rank": 181,
+              "score": -0.013869,
+              "min_dist_A": 2.71
+            },
+            "LEU932": {
+              "rank": 143,
+              "score": -0.006824,
+              "min_dist_A": 3.199
+            },
+            "LYS882": {
+              "rank": 103,
+              "score": -0.003512,
+              "min_dist_A": 3.968
+            },
+            "MET929": {
+              "rank": 165,
+              "score": -0.009238,
+              "min_dist_A": 3.433
+            },
+            "LEU983": {
+              "rank": 69,
+              "score": -0.000859,
+              "min_dist_A": 3.319
+            },
+            "ASP994": {
+              "rank": 36,
+              "score": 0.002104,
+              "min_dist_A": 3.754
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "Pioglitazone_PPARG_5Y2O",
+      "case_id": "Pioglitazone__PPARG__5Y2O__8N6A501",
+      "target_pid": "Gene::5468",
+      "fold": 4,
+      "true_molecule_id": "Compound::DB01132",
+      "true_pair_logit": 4.0327,
+      "max_ig_completeness_rel_err": 0.00938,
+      "true_ligand": {
+        "n_scored": 262,
+        "n_contacts_5A": 21,
+        "top10_hits": 5,
+        "precision_at_10": 0.5,
+        "enrichment_at_10": 6.2381,
+        "contact_auroc": 0.7747,
+        "top10_residues": [
+          "MET334",
+          "ILE341",
+          "ALA292",
+          "GLN437",
+          "VAL339",
+          "LEU340",
+          "LEU317",
+          "ILE456",
+          "MET348",
+          "LEU453"
+        ],
+        "key_residues": {
+          "CYS285": {
+            "rank": 75,
+            "score": 0.035048,
+            "min_dist_A": 3.591
+          },
+          "ARG288": {
+            "rank": 139,
+            "score": 0.025925,
+            "min_dist_A": 4.177
+          },
+          "SER289": {
+            "rank": 167,
+            "score": 0.021935,
+            "min_dist_A": 2.553
+          },
+          "HIS323": {
+            "rank": 230,
+            "score": 0.006627,
+            "min_dist_A": 2.982
+          },
+          "ILE326": {
+            "rank": 80,
+            "score": 0.034458,
+            "min_dist_A": 3.936
+          },
+          "MET364": {
+            "rank": 12,
+            "score": 0.052523,
+            "min_dist_A": 3.555
+          },
+          "HIS449": {
+            "rank": 36,
+            "score": 0.043361,
+            "min_dist_A": 2.913
+          },
+          "TYR473": {
+            "rank": 18,
+            "score": 0.049263,
+            "min_dist_A": 2.962
+          }
+        }
+      },
+      "mean_unrelated_decoy": {
+        "n_decoys": 9,
+        "mean_decoy_logit": -2.4329,
+        "mean_spearman_vs_true": 0.7644,
+        "mean_pearson_vs_true": 0.763,
+        "mean_top10_jaccard_vs_true": 0.1488,
+        "mean_decoy_enrichment_at_10": 1.8021,
+        "mean_decoy_precision_at_10": 0.1444,
+        "mean_decoy_contact_auroc": 0.6378,
+        "averaged_decoy_profile_eval": {
+          "n_scored": 262,
+          "n_contacts_5A": 21,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 1.2476,
+          "contact_auroc": 0.6728,
+          "top10_residues": [
+            "ILE341",
+            "PHE306",
+            "MET334",
+            "GLN437",
+            "GLY344",
+            "ASP441",
+            "ILE303",
+            "VAL446",
+            "ASP462",
+            "VAL293"
+          ],
+          "key_residues": {
+            "CYS285": {
+              "rank": 136,
+              "score": 0.016769,
+              "min_dist_A": 3.591
+            },
+            "ARG288": {
+              "rank": 187,
+              "score": 0.006607,
+              "min_dist_A": 4.177
+            },
+            "SER289": {
+              "rank": 181,
+              "score": 0.007834,
+              "min_dist_A": 2.553
+            },
+            "HIS323": {
+              "rank": 233,
+              "score": -0.007798,
+              "min_dist_A": 2.982
+            },
+            "ILE326": {
+              "rank": 70,
+              "score": 0.030165,
+              "min_dist_A": 3.936
+            },
+            "MET364": {
+              "rank": 54,
+              "score": 0.034672,
+              "min_dist_A": 3.555
+            },
+            "HIS449": {
+              "rank": 168,
+              "score": 0.011246,
+              "min_dist_A": 2.913
+            },
+            "TYR473": {
+              "rank": 24,
+              "score": 0.041827,
+              "min_dist_A": 2.962
+            }
+          }
+        }
+      },
+      "ligand_differential_ig_true_minus_decoy_mean": {
+        "n_scored": 262,
+        "n_contacts_5A": 21,
+        "top10_hits": 1,
+        "precision_at_10": 0.1,
+        "enrichment_at_10": 1.2476,
+        "contact_auroc": 0.6313,
+        "top10_residues": [
+          "ASP310",
+          "ALA300",
+          "ASP313",
+          "MET256",
+          "HIS449",
+          "ASN335",
+          "LYS434",
+          "ALA331",
+          "ILE388",
+          "ASN412"
+        ],
+        "key_residues": {
+          "CYS285": {
+            "rank": 51,
+            "score": 0.01828,
+            "min_dist_A": 3.591
+          },
+          "ARG288": {
+            "rank": 44,
+            "score": 0.019318,
+            "min_dist_A": 4.177
+          },
+          "SER289": {
+            "rank": 79,
+            "score": 0.014101,
+            "min_dist_A": 2.553
+          },
+          "HIS323": {
+            "rank": 77,
+            "score": 0.014425,
+            "min_dist_A": 2.982
+          },
+          "ILE326": {
+            "rank": 172,
+            "score": 0.004293,
+            "min_dist_A": 3.936
+          },
+          "MET364": {
+            "rank": 53,
+            "score": 0.01785,
+            "min_dist_A": 3.555
+          },
+          "HIS449": {
+            "rank": 5,
+            "score": 0.032115,
+            "min_dist_A": 2.913
+          },
+          "TYR473": {
+            "rank": 143,
+            "score": 0.007436,
+            "min_dist_A": 2.962
+          }
+        }
+      },
+      "individual_decoys": [
+        {
+          "molecule_id": "Compound::DB00843",
+          "name": "Donepezil",
+          "is_hetionet_neg": false,
+          "pair_logit": -3.1399,
+          "spearman_vs_true": 0.7979,
+          "pearson_vs_true": 0.8008,
+          "top10_jaccard_vs_true": 0.0526,
+          "n_scored": 262,
+          "n_contacts_5A": 21,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 1.2476,
+          "contact_auroc": 0.5339,
+          "top10_residues": [
+            "GLY239",
+            "ASP260",
+            "VAL277",
+            "GLY344",
+            "GLY258",
+            "ASP462",
+            "ILE341",
+            "VAL446",
+            "ASP441",
+            "GLU343"
+          ],
+          "key_residues": {
+            "CYS285": {
+              "rank": 186,
+              "score": 0.002079,
+              "min_dist_A": 3.591
+            },
+            "ARG288": {
+              "rank": 220,
+              "score": -0.012018,
+              "min_dist_A": 4.177
+            },
+            "SER289": {
+              "rank": 203,
+              "score": -0.004488,
+              "min_dist_A": 2.553
+            },
+            "HIS323": {
+              "rank": 246,
+              "score": -0.025274,
+              "min_dist_A": 2.982
+            },
+            "ILE326": {
+              "rank": 143,
+              "score": 0.011946,
+              "min_dist_A": 3.936
+            },
+            "MET364": {
+              "rank": 67,
+              "score": 0.028266,
+              "min_dist_A": 3.555
+            },
+            "HIS449": {
+              "rank": 165,
+              "score": 0.007305,
+              "min_dist_A": 2.913
+            },
+            "TYR473": {
+              "rank": 37,
+              "score": 0.038055,
+              "min_dist_A": 2.962
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00674",
+          "name": "Galantamine",
+          "is_hetionet_neg": false,
+          "pair_logit": -4.3435,
+          "spearman_vs_true": 0.8393,
+          "pearson_vs_true": 0.8348,
+          "top10_jaccard_vs_true": 0.1111,
+          "n_scored": 262,
+          "n_contacts_5A": 21,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 1.2476,
+          "contact_auroc": 0.6738,
+          "top10_residues": [
+            "ILE341",
+            "ASP441",
+            "GLN454",
+            "PHE306",
+            "ILE445",
+            "LEU452",
+            "ASP462",
+            "GLN470",
+            "MET334",
+            "VAL450"
+          ],
+          "key_residues": {
+            "CYS285": {
+              "rank": 130,
+              "score": 0.018843,
+              "min_dist_A": 3.591
+            },
+            "ARG288": {
+              "rank": 173,
+              "score": 0.009219,
+              "min_dist_A": 4.177
+            },
+            "SER289": {
+              "rank": 150,
+              "score": 0.015354,
+              "min_dist_A": 2.553
+            },
+            "HIS323": {
+              "rank": 233,
+              "score": -0.009866,
+              "min_dist_A": 2.982
+            },
+            "ILE326": {
+              "rank": 102,
+              "score": 0.024889,
+              "min_dist_A": 3.936
+            },
+            "MET364": {
+              "rank": 48,
+              "score": 0.037992,
+              "min_dist_A": 3.555
+            },
+            "HIS449": {
+              "rank": 161,
+              "score": 0.011298,
+              "min_dist_A": 2.913
+            },
+            "TYR473": {
+              "rank": 27,
+              "score": 0.045931,
+              "min_dist_A": 2.962
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00989",
+          "name": "Rivastigmine",
+          "is_hetionet_neg": false,
+          "pair_logit": -2.3149,
+          "spearman_vs_true": 0.8047,
+          "pearson_vs_true": 0.8061,
+          "top10_jaccard_vs_true": 0.1111,
+          "n_scored": 262,
+          "n_contacts_5A": 21,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 1.2476,
+          "contact_auroc": 0.6244,
+          "top10_residues": [
+            "ILE341",
+            "GLN273",
+            "VAL293",
+            "ASP441",
+            "VAL277",
+            "VAL450",
+            "ILE236",
+            "MET334",
+            "ASP462",
+            "LEU452"
+          ],
+          "key_residues": {
+            "CYS285": {
+              "rank": 197,
+              "score": 0.004168,
+              "min_dist_A": 3.591
+            },
+            "ARG288": {
+              "rank": 207,
+              "score": -0.000986,
+              "min_dist_A": 4.177
+            },
+            "SER289": {
+              "rank": 193,
+              "score": 0.005721,
+              "min_dist_A": 2.553
+            },
+            "HIS323": {
+              "rank": 220,
+              "score": -0.007423,
+              "min_dist_A": 2.982
+            },
+            "ILE326": {
+              "rank": 128,
+              "score": 0.024599,
+              "min_dist_A": 3.936
+            },
+            "MET364": {
+              "rank": 48,
+              "score": 0.049013,
+              "min_dist_A": 3.555
+            },
+            "HIS449": {
+              "rank": 166,
+              "score": 0.014337,
+              "min_dist_A": 2.913
+            },
+            "TYR473": {
+              "rank": 27,
+              "score": 0.054504,
+              "min_dist_A": 2.962
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB01043",
+          "name": "Memantine",
+          "is_hetionet_neg": false,
+          "pair_logit": -0.8565,
+          "spearman_vs_true": 0.7592,
+          "pearson_vs_true": 0.7457,
+          "top10_jaccard_vs_true": 0.3333,
+          "n_scored": 262,
+          "n_contacts_5A": 21,
+          "top10_hits": 4,
+          "precision_at_10": 0.4,
+          "enrichment_at_10": 4.9905,
+          "contact_auroc": 0.7593,
+          "top10_residues": [
+            "LEU317",
+            "PHE306",
+            "LEU340",
+            "ILE303",
+            "ILE341",
+            "MET334",
+            "VAL339",
+            "LEU330",
+            "LEU400",
+            "ILE392"
+          ],
+          "key_residues": {
+            "CYS285": {
+              "rank": 59,
+              "score": 0.039811,
+              "min_dist_A": 3.591
+            },
+            "ARG288": {
+              "rank": 169,
+              "score": 0.011407,
+              "min_dist_A": 4.177
+            },
+            "SER289": {
+              "rank": 57,
+              "score": 0.040155,
+              "min_dist_A": 2.553
+            },
+            "HIS323": {
+              "rank": 133,
+              "score": 0.018957,
+              "min_dist_A": 2.982
+            },
+            "ILE326": {
+              "rank": 16,
+              "score": 0.065732,
+              "min_dist_A": 3.936
+            },
+            "MET364": {
+              "rank": 53,
+              "score": 0.043359,
+              "min_dist_A": 3.555
+            },
+            "HIS449": {
+              "rank": 153,
+              "score": 0.015696,
+              "min_dist_A": 2.913
+            },
+            "TYR473": {
+              "rank": 20,
+              "score": 0.062788,
+              "min_dist_A": 2.962
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB08877",
+          "name": "Ruxolitinib",
+          "is_hetionet_neg": false,
+          "pair_logit": -0.281,
+          "spearman_vs_true": 0.7176,
+          "pearson_vs_true": 0.7228,
+          "top10_jaccard_vs_true": 0.0,
+          "n_scored": 262,
+          "n_contacts_5A": 21,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.4588,
+          "top10_residues": [
+            "VAL277",
+            "ASP441",
+            "GLN273",
+            "ASP462",
+            "GLU276",
+            "ASP260",
+            "ASP251",
+            "VAL307",
+            "ASN308",
+            "GLU351"
+          ],
+          "key_residues": {
+            "CYS285": {
+              "rank": 199,
+              "score": -0.000954,
+              "min_dist_A": 3.591
+            },
+            "ARG288": {
+              "rank": 201,
+              "score": -0.001178,
+              "min_dist_A": 4.177
+            },
+            "SER289": {
+              "rank": 242,
+              "score": -0.022068,
+              "min_dist_A": 2.553
+            },
+            "HIS323": {
+              "rank": 255,
+              "score": -0.03013,
+              "min_dist_A": 2.982
+            },
+            "ILE326": {
+              "rank": 238,
+              "score": -0.018183,
+              "min_dist_A": 3.936
+            },
+            "MET364": {
+              "rank": 56,
+              "score": 0.035527,
+              "min_dist_A": 3.555
+            },
+            "HIS449": {
+              "rank": 208,
+              "score": -0.004776,
+              "min_dist_A": 2.913
+            },
+            "TYR473": {
+              "rank": 66,
+              "score": 0.032947,
+              "min_dist_A": 2.962
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00887",
+          "name": "Bumetanide",
+          "is_hetionet_neg": false,
+          "pair_logit": -3.2185,
+          "spearman_vs_true": 0.7413,
+          "pearson_vs_true": 0.7233,
+          "top10_jaccard_vs_true": 0.25,
+          "n_scored": 262,
+          "n_contacts_5A": 21,
+          "top10_hits": 2,
+          "precision_at_10": 0.2,
+          "enrichment_at_10": 2.4952,
+          "contact_auroc": 0.7655,
+          "top10_residues": [
+            "ILE392",
+            "ILE341",
+            "LEU317",
+            "GLN437",
+            "LEU379",
+            "LEU400",
+            "LEU442",
+            "GLY338",
+            "ILE303",
+            "LEU340"
+          ],
+          "key_residues": {
+            "CYS285": {
+              "rank": 46,
+              "score": 0.038859,
+              "min_dist_A": 3.591
+            },
+            "ARG288": {
+              "rank": 126,
+              "score": 0.016422,
+              "min_dist_A": 4.177
+            },
+            "SER289": {
+              "rank": 116,
+              "score": 0.018022,
+              "min_dist_A": 2.553
+            },
+            "HIS323": {
+              "rank": 200,
+              "score": 0.000113,
+              "min_dist_A": 2.982
+            },
+            "ILE326": {
+              "rank": 22,
+              "score": 0.048889,
+              "min_dist_A": 3.936
+            },
+            "MET364": {
+              "rank": 56,
+              "score": 0.036231,
+              "min_dist_A": 3.555
+            },
+            "HIS449": {
+              "rank": 157,
+              "score": 0.008454,
+              "min_dist_A": 2.913
+            },
+            "TYR473": {
+              "rank": 52,
+              "score": 0.037607,
+              "min_dist_A": 2.962
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB00276",
+          "name": "HetNeg_DB00276",
+          "is_hetionet_neg": true,
+          "pair_logit": -1.8448,
+          "spearman_vs_true": 0.7721,
+          "pearson_vs_true": 0.772,
+          "top10_jaccard_vs_true": 0.0526,
+          "n_scored": 262,
+          "n_contacts_5A": 21,
+          "top10_hits": 1,
+          "precision_at_10": 0.1,
+          "enrichment_at_10": 1.2476,
+          "contact_auroc": 0.6655,
+          "top10_residues": [
+            "ILE341",
+            "LEU311",
+            "PHE306",
+            "ASP381",
+            "LEU379",
+            "GLY399",
+            "VAL446",
+            "ILE392",
+            "ILE303",
+            "ARG397"
+          ],
+          "key_residues": {
+            "CYS285": {
+              "rank": 171,
+              "score": 0.002102,
+              "min_dist_A": 3.591
+            },
+            "ARG288": {
+              "rank": 149,
+              "score": 0.006403,
+              "min_dist_A": 4.177
+            },
+            "SER289": {
+              "rank": 182,
+              "score": 0.000261,
+              "min_dist_A": 2.553
+            },
+            "HIS323": {
+              "rank": 233,
+              "score": -0.012335,
+              "min_dist_A": 2.982
+            },
+            "ILE326": {
+              "rank": 28,
+              "score": 0.033261,
+              "min_dist_A": 3.936
+            },
+            "MET364": {
+              "rank": 87,
+              "score": 0.017192,
+              "min_dist_A": 3.555
+            },
+            "HIS449": {
+              "rank": 141,
+              "score": 0.008318,
+              "min_dist_A": 2.913
+            },
+            "TYR473": {
+              "rank": 53,
+              "score": 0.026886,
+              "min_dist_A": 2.962
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB01162",
+          "name": "HetNeg_DB01162",
+          "is_hetionet_neg": true,
+          "pair_logit": -5.1856,
+          "spearman_vs_true": 0.7069,
+          "pearson_vs_true": 0.7175,
+          "top10_jaccard_vs_true": 0.0,
+          "n_scored": 262,
+          "n_contacts_5A": 21,
+          "top10_hits": 0,
+          "precision_at_10": 0.0,
+          "enrichment_at_10": 0.0,
+          "contact_auroc": 0.5313,
+          "top10_residues": [
+            "VAL446",
+            "VAL277",
+            "GLU351",
+            "GLN273",
+            "GLY344",
+            "ASP462",
+            "PHE306",
+            "LYS358",
+            "ASP381",
+            "GLY258"
+          ],
+          "key_residues": {
+            "CYS285": {
+              "rank": 202,
+              "score": -0.0092,
+              "min_dist_A": 3.591
+            },
+            "ARG288": {
+              "rank": 208,
+              "score": -0.010394,
+              "min_dist_A": 4.177
+            },
+            "SER289": {
+              "rank": 215,
+              "score": -0.014744,
+              "min_dist_A": 2.553
+            },
+            "HIS323": {
+              "rank": 246,
+              "score": -0.029437,
+              "min_dist_A": 2.982
+            },
+            "ILE326": {
+              "rank": 156,
+              "score": 0.006695,
+              "min_dist_A": 3.936
+            },
+            "MET364": {
+              "rank": 67,
+              "score": 0.025631,
+              "min_dist_A": 3.555
+            },
+            "HIS449": {
+              "rank": 174,
+              "score": 0.001501,
+              "min_dist_A": 2.913
+            },
+            "TYR473": {
+              "rank": 32,
+              "score": 0.034299,
+              "min_dist_A": 2.962
+            }
+          }
+        },
+        {
+          "molecule_id": "Compound::DB09015",
+          "name": "HetNeg_DB09015",
+          "is_hetionet_neg": true,
+          "pair_logit": -0.711,
+          "spearman_vs_true": 0.741,
+          "pearson_vs_true": 0.744,
+          "top10_jaccard_vs_true": 0.4286,
+          "n_scored": 262,
+          "n_contacts_5A": 21,
+          "top10_hits": 3,
+          "precision_at_10": 0.3,
+          "enrichment_at_10": 3.7429,
+          "contact_auroc": 0.7281,
+          "top10_residues": [
+            "ILE341",
+            "LEU340",
+            "ARG397",
+            "LEU317",
+            "GLN437",
+            "GLY338",
+            "ILE303",
+            "ALA292",
+            "ILE326",
+            "MET334"
+          ],
+          "key_residues": {
+            "CYS285": {
+              "rank": 36,
+              "score": 0.05521,
+              "min_dist_A": 3.591
+            },
+            "ARG288": {
+              "rank": 83,
+              "score": 0.040588,
+              "min_dist_A": 4.177
+            },
+            "SER289": {
+              "rank": 113,
+              "score": 0.032296,
+              "min_dist_A": 2.553
+            },
+            "HIS323": {
+              "rank": 136,
+              "score": 0.025209,
+              "min_dist_A": 2.982
+            },
+            "ILE326": {
+              "rank": 9,
+              "score": 0.073663,
+              "min_dist_A": 3.936
+            },
+            "MET364": {
+              "rank": 93,
+              "score": 0.038841,
+              "min_dist_A": 3.555
+            },
+            "HIS449": {
+              "rank": 91,
+              "score": 0.039084,
+              "min_dist_A": 2.913
+            },
+            "TYR473": {
+              "rank": 70,
+              "score": 0.043423,
+              "min_dist_A": 2.962
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

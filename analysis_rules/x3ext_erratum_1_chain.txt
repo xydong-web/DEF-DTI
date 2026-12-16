@@ -1,0 +1,6 @@
+registered_utc=2026-11-04T15:19:11Z
+note=Erratum 1 of the X3 extension (DrugBank entity table must contain the TEST-only entities); registered before the corrected DrugBank task was run; the registered script and rule are unchanged (see x3ext_chain.txt).
+c611ec0b917cb993d6b7d070784b6092db29052b2281c4f4de244b771aa1b878  scripts/scrdti_20261104_fusion_ext_db.py
+7d9660b939e6389f733f34829ea00826a8ecc5ddb0fdb51411dc9800429ca1b3  scripts/scrdti_20261104_fusion_ext.py
+75c1cf2225242713d1c2a238f93a219b5b24df404ca2923c0f6d0a2ca550522d  outputs/reports/scrdti_revision_20261104/preregistration/x3ext_rule.json
+afd4af04e8026d62140aacbda523cd801b175f0d0ee4ecdb24c2f8246efbec35  outputs/reports/scrdti_revision_20261104/preregistration/x3ext_erratum_1.json

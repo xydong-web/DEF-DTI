@@ -1,0 +1,71 @@
+{
+ "rule_id": "scrdti_eh2g_test_stage_20261104",
+ "status": "REGISTERED",
+ "registered_utc": "2026-11-04T14:18:36Z",
+ "registered_before": "any TEST label, TEST prediction or TEST score of the EH2-G head was read. The validation-only screen (eh2g_screen_rule.json, addendum eh2g_screen_addendum_chain.txt) returned PROCEED_TO_TEST under its registered rule (screen_decision.json of the directory screen1_final). Exposure, disclosed: the TEST sets of the six benchmarks (Yamanishi 08, Activation, Inhibition, DrugBank, Davis, KIBA) have already been read by the evaluations of the registered final system (stage 2-4, X4 / X4b, X7, X10 replay) and by the X3 extension; this stage reads each of them once more (once per cell and fold). The VALID-only gate flags of the new head (eh2g_test_flags.json) were computed and registered before the first TEST read; a VALID-only selftest of the script (VALID standing in for TEST) preceded the registration.",
+ "purpose": "Decision D2' (route B): is an evidence head trained on TRAIN-row held-out evidence (EH2-G) better than the registered validation-fitted head (A+) when it replaces the Stage-2 head of the registered final system on the six non-Hetionet benchmarks? Both heads are reported on all benchmarks whatever the outcome.",
+ "what_changes": "ONE component, the Stage-2 relational-evidence head: A+ = LR on [z, C1..C3] fitted on VALID rows; EH2-G = HistGradientBoosting (screen script hyper-parameters: depth 3, lr 0.05, 300 iterations, min leaf 200, l2 1.0, early stopping) trained on the TRAIN rows with held-out evidence (cold regimes: 10 inner entity groups of the cold side; warm start and pairwise-random: 10 inner pair folds), features C1..C3 + log1p partner degree of both sides + maximum kernel similarity of both sides, its decision logit EH7 -> LR on [z, EH7] fitted on VALID rows. Unchanged and imported unchanged: z (seed-mean pair logit), the Stage-2 gate rule (VALID out-of-fold AP gain of the head over z >= +0.005, evaluated here for the new head), the Stage-3 KG-view residual (bounded, confidence-gated; the frozen stage-3 / stage-4 functions), the splits, the metrics.",
+ "scope": {
+  "cells": "yamanishi_08, activation, inhibition x {drug_coldstart, protein_coldstart, warm_start} (9 cells; 10 / 5 / 5 folds) and drugbank, davis, kiba (official random 8:1:1 split, one split each; 3 cells): 12 cells, 63 (cell, fold) evaluations",
+  "confirmation_folds": "fold >= 1 for the multi-fold datasets (fold 0 is the development fold: reported, not used for the decision); the single official split for DrugBank / Davis / KIBA",
+  "hetionet": "not part of this stage (its Stage-2 head is the registered LPE / EH2 pipeline); reported separately"
+ },
+ "arms": {
+  "A": "registered final system re-run in the same process (A'): registered head, registered gate flags, same z, same splits; its KG-view scores are shared with B through a memo around the frozen MLP ensemble (the KG-view MLP is not bit-reproducible across runs: the X10 replay deviated from the first registered run by up to 0.003 AUPRC), so that A' - B isolates the Stage-2 head. A' is compared with the X10 replay dump (outputs/reports/scrdti_revision_20261103/x10/scores) and the deviation is reported; the X10 values remain the registered numbers of the headline tables if EH2-G is not adopted",
+  "B": "the same system with the EH2-G Stage-2 head (this stage's score dumps, outputs/reports/scrdti_revision_20261104/eh2g_test/pass_A/scores and pass_B/scores)",
+  "primary_system": "FINAL = bounded, confidence-gated KG-view residual on top of the Stage-2 output (the registered primary form)",
+  "secondary": "R (Stage-2 output without the KG-view residual), Z, AUROC, per-cell and per-fold values"
+ },
+ "gate_flags": {
+  "A": "registered (stage4_activation_flags.json; stage-3 six rule cells)",
+  "B": "eh2g_test_flags.json, VALID only, sha256 in eh2g_test_chain.txt"
+ },
+ "active_cell": "a cell is active if at least one of the two heads is switched on in at least one confirmation fold (DrugBank / Davis / KIBA: on the single split); a cell in which both heads are off in every confirmation fold gives identical systems (Delta = 0) and is reported but not counted. With the registered flags of the two heads 11 of the 12 cells are active (Davis is not)",
+ "primary_hypothesis": "H16 (adoption of EH2-G as the headline Stage-2 head): over the ACTIVE cells, (i) the mean over cells of Delta = AUPRC(FINAL_B) - AUPRC(FINAL_A') >= +0.005, AND (ii) in more than half of the active cells the lower bound of the 95% interval of Delta is > 0, AND (iii) in every active cell whose lower bound is <= 0 the lower bound is >= -0.01 (non-inferiority).",
+ "criteria": {
+  "min_mean_delta_ap": 0.005,
+  "noninferiority_margin_ap": -0.01,
+  "majority": "more than half of the active cells have an interval lower bound > 0",
+  "ci_multi_fold": "95% t-interval over the confirmation-fold paired deltas of the cell",
+  "ci_single_split": "2.5% / 97.5% quantiles of 1000 paired cluster-bootstrap replicates (clusters = molecules) of the TEST pairs, seed 20261104"
+ },
+ "decision": {
+  "EH2G_HEADLINE": "H16 holds: EH2-G becomes the Stage-2 head of the headline system on the six benchmarks. Because this changes headline numbers, adoption requires regenerating Tables 1-7, Figures 3-4 and the supplementary tables from the EH2-G score dumps with the registered X10 analysis; the go / no-go for that regeneration is taken on 2026-11-08 by the corresponding author; for consistency the Hetionet cold-start headline would then use the registered EH2 head (preregistered separately).",
+  "REGISTERED_HEAD_STAYS_HEADLINE": "H16 does not hold: the registered head (A+) stays the headline; EH2-G is reported for all six benchmarks in the Supplement as the stronger-on-some-cells alternative with its numbers, and the sentence in the text says in how many cells it is better."
+ },
+ "reported_regardless": [
+  "per-cell and per-fold AUPRC / AUROC of Z, R and FINAL for both heads",
+  "number of folds in which each head is on",
+  "R-level and FINAL-level deltas with intervals",
+  "the validation-only screen (screen1_final, primary, and screen1_asrun, sensitivity) with the deviation notice of eh2g_screen_addendum_chain.txt"
+ ],
+ "known_limitations": [
+  "a different head is evaluated on the same TEST sets that were used before (see registered_before)",
+  "the t-interval of Activation and Inhibition rests on 4 confirmation folds (3 degrees of freedom) and is wide",
+  "DrugBank / Davis / KIBA are single splits: their interval reflects sampling of TEST pairs, not training variability",
+  "the Stage-2 gate of the new head is a VALID-set decision; cells in which it switches on a head that does not help on TEST count against EH2-G, as for the registered head"
+ ],
+ "forbidden": [
+  "changing the head, its features or hyper-parameters, the gate, the system, the criteria or the active-cell definition after any TEST metric of this stage exists",
+  "dropping cells or folds",
+  "fitting any model on TEST",
+  "re-running the final evaluation with modified code (scripts and imported modules are hash-bound; a task that failed for infrastructure reasons is re-run once with identical code and reported as such)"
+ ],
+ "run": {
+  "flags": "scripts/scrdti_20261104_eh2g_test.py --mode flags (VALID only) -> preregistration/eh2g_test_flags.json",
+  "final": "scripts/scrdti_20261104_eh2g_test.py --mode final --tag eh2gtest (small CPU jobs, one per dataset and regime and fold group, partition egroup, slurm/scrdti_20261104_cpu_small.sbatch)",
+  "analysis": "scripts/scrdti_20261104_eh2g_test.py --mode analyze -> eh2g_test/eh2g_test_decision.json",
+  "outputs": "outputs/reports/scrdti_revision_20261104/eh2g_test/"
+ },
+ "scripts": [
+  "scripts/scrdti_20261104_eh2g_test.py",
+  "scripts/scrdti_20261103_x10_final_scores.py",
+  "scripts/scrdti_20261104_eh2g_screen.py",
+  "scripts/scrdti_20261104_eh2g_screen_six.py",
+  "scripts/scrdti_20261101_wave2_eval.py",
+  "scripts/scrdti_20261102_stage4_folds_eval.py",
+  "scripts/scrdti_20261102_stage3_eval.py",
+  "scripts/scrdti_20261102_stage2_test_eval.py"
+ ],
+ "artifact_sha256": "see eh2g_test_rule.sha256 (this file) and eh2g_test_chain.txt (scripts, flags, screen decision)"
+}

@@ -1,0 +1,310 @@
+{
+  "schema": "DEFDTI_TABLE_S2_PANEL_B_TEST_CROSSCHECK_V1",
+  "elapsed_sec": 4184.0,
+  "perm_seeds": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005
+  ],
+  "summary": [
+    {
+      "dataset": "yamanishi_08",
+      "regime": "drug_coldstart",
+      "n_folds": 9,
+      "ap_z_test": 0.5735,
+      "expected_s13_z": 0.574,
+      "ap_full7_test": 0.6002,
+      "full_minus_z": {
+        "mean": 2.663,
+        "lo": 0.979,
+        "hi": 4.346
+      },
+      "deg_minus_z": {
+        "mean": 0.904,
+        "lo": 0.246,
+        "hi": 1.562
+      },
+      "votes_minus_z": {
+        "mean": 1.649,
+        "lo": 0.69,
+        "hi": 2.609
+      },
+      "maxsim_minus_z": {
+        "mean": -0.388,
+        "lo": -1.164,
+        "hi": 0.389
+      },
+      "full_minus_placebo": {
+        "mean": 1.821,
+        "lo": 0.739,
+        "hi": 2.902
+      }
+    },
+    {
+      "dataset": "yamanishi_08",
+      "regime": "protein_coldstart",
+      "n_folds": 9,
+      "ap_z_test": 0.8733,
+      "expected_s13_z": 0.873,
+      "ap_full7_test": 0.8911,
+      "full_minus_z": {
+        "mean": 1.777,
+        "lo": 0.61,
+        "hi": 2.945
+      },
+      "deg_minus_z": {
+        "mean": 0.162,
+        "lo": -0.172,
+        "hi": 0.495
+      },
+      "votes_minus_z": {
+        "mean": 0.957,
+        "lo": -0.03,
+        "hi": 1.944
+      },
+      "maxsim_minus_z": {
+        "mean": -0.359,
+        "lo": -0.829,
+        "hi": 0.111
+      },
+      "full_minus_placebo": {
+        "mean": 1.559,
+        "lo": 0.589,
+        "hi": 2.529
+      }
+    },
+    {
+      "dataset": "yamanishi_08",
+      "regime": "warm_start",
+      "n_folds": 9,
+      "ap_z_test": 0.9399,
+      "expected_s13_z": 0.94,
+      "ap_full7_test": 0.9498,
+      "full_minus_z": {
+        "mean": 0.996,
+        "lo": 0.694,
+        "hi": 1.299
+      },
+      "deg_minus_z": {
+        "mean": 0.132,
+        "lo": -0.068,
+        "hi": 0.333
+      },
+      "votes_minus_z": {
+        "mean": 0.515,
+        "lo": 0.253,
+        "hi": 0.777
+      },
+      "maxsim_minus_z": {
+        "mean": -0.032,
+        "lo": -0.077,
+        "hi": 0.014
+      },
+      "full_minus_placebo": {
+        "mean": 0.807,
+        "lo": 0.571,
+        "hi": 1.043
+      }
+    },
+    {
+      "dataset": "activation",
+      "regime": "drug_coldstart",
+      "n_folds": 4,
+      "ap_z_test": 0.7426,
+      "expected_s13_z": 0.743,
+      "ap_full7_test": 0.8051,
+      "full_minus_z": {
+        "mean": 6.245,
+        "lo": 5.372,
+        "hi": 7.118
+      },
+      "deg_minus_z": {
+        "mean": -0.007,
+        "lo": -0.539,
+        "hi": 0.526
+      },
+      "votes_minus_z": {
+        "mean": 5.576,
+        "lo": 4.43,
+        "hi": 6.721
+      },
+      "maxsim_minus_z": {
+        "mean": -0.13,
+        "lo": -0.938,
+        "hi": 0.679
+      },
+      "full_minus_placebo": {
+        "mean": 6.069,
+        "lo": 5.123,
+        "hi": 7.015
+      }
+    },
+    {
+      "dataset": "activation",
+      "regime": "protein_coldstart",
+      "n_folds": 4,
+      "ap_z_test": 0.4666,
+      "expected_s13_z": 0.467,
+      "ap_full7_test": 0.6208,
+      "full_minus_z": {
+        "mean": 15.42,
+        "lo": 12.918,
+        "hi": 17.922
+      },
+      "deg_minus_z": {
+        "mean": 13.321,
+        "lo": 11.827,
+        "hi": 14.816
+      },
+      "votes_minus_z": {
+        "mean": 6.179,
+        "lo": 4.913,
+        "hi": 7.445
+      },
+      "maxsim_minus_z": {
+        "mean": 0.119,
+        "lo": -0.761,
+        "hi": 1.0
+      },
+      "full_minus_placebo": {
+        "mean": 5.305,
+        "lo": 3.57,
+        "hi": 7.04
+      }
+    },
+    {
+      "dataset": "activation",
+      "regime": "warm_start",
+      "n_folds": 4,
+      "ap_z_test": 0.7436,
+      "expected_s13_z": 0.744,
+      "ap_full7_test": 0.8703,
+      "full_minus_z": {
+        "mean": 12.67,
+        "lo": 11.218,
+        "hi": 14.122
+      },
+      "deg_minus_z": {
+        "mean": 6.443,
+        "lo": 4.278,
+        "hi": 8.608
+      },
+      "votes_minus_z": {
+        "mean": 7.531,
+        "lo": 6.099,
+        "hi": 8.963
+      },
+      "maxsim_minus_z": {
+        "mean": -0.923,
+        "lo": -3.012,
+        "hi": 1.166
+      },
+      "full_minus_placebo": {
+        "mean": 5.874,
+        "lo": 4.1,
+        "hi": 7.647
+      }
+    },
+    {
+      "dataset": "inhibition",
+      "regime": "drug_coldstart",
+      "n_folds": 4,
+      "ap_z_test": 0.871,
+      "expected_s13_z": 0.871,
+      "ap_full7_test": 0.9147,
+      "full_minus_z": {
+        "mean": 4.37,
+        "lo": 3.932,
+        "hi": 4.809
+      },
+      "deg_minus_z": {
+        "mean": 0.168,
+        "lo": 0.007,
+        "hi": 0.33
+      },
+      "votes_minus_z": {
+        "mean": 3.575,
+        "lo": 3.395,
+        "hi": 3.755
+      },
+      "maxsim_minus_z": {
+        "mean": -0.001,
+        "lo": -0.1,
+        "hi": 0.097
+      },
+      "full_minus_placebo": {
+        "mean": 3.42,
+        "lo": 3.064,
+        "hi": 3.776
+      }
+    },
+    {
+      "dataset": "inhibition",
+      "regime": "protein_coldstart",
+      "n_folds": 4,
+      "ap_z_test": 0.5818,
+      "expected_s13_z": 0.582,
+      "ap_full7_test": 0.6839,
+      "full_minus_z": {
+        "mean": 10.207,
+        "lo": 8.888,
+        "hi": 11.526
+      },
+      "deg_minus_z": {
+        "mean": 7.853,
+        "lo": 4.765,
+        "hi": 10.941
+      },
+      "votes_minus_z": {
+        "mean": 1.872,
+        "lo": 0.799,
+        "hi": 2.944
+      },
+      "maxsim_minus_z": {
+        "mean": 0.059,
+        "lo": -0.286,
+        "hi": 0.404
+      },
+      "full_minus_placebo": {
+        "mean": 3.727,
+        "lo": 1.927,
+        "hi": 5.526
+      }
+    },
+    {
+      "dataset": "inhibition",
+      "regime": "warm_start",
+      "n_folds": 4,
+      "ap_z_test": 0.8935,
+      "expected_s13_z": 0.894,
+      "ap_full7_test": 0.9485,
+      "full_minus_z": {
+        "mean": 5.499,
+        "lo": 5.183,
+        "hi": 5.815
+      },
+      "deg_minus_z": {
+        "mean": 1.334,
+        "lo": 1.101,
+        "hi": 1.566
+      },
+      "votes_minus_z": {
+        "mean": 3.241,
+        "lo": 2.894,
+        "hi": 3.588
+      },
+      "maxsim_minus_z": {
+        "mean": 0.008,
+        "lo": -0.111,
+        "hi": 0.127
+      },
+      "full_minus_placebo": {
+        "mean": 3.341,
+        "lo": 3.067,
+        "hi": 3.614
+      }
+    }
+  ]
+}

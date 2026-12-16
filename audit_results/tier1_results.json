@@ -1,0 +1,253 @@
+{
+  "tier1_a_protein_truncation": {
+    "length_table": [
+      {
+        "benchmark": "Yamanishi 08",
+        "n_proteins": 989,
+        "n_gt1022": 118,
+        "pct_proteins_gt1022": 11.93,
+        "pct_pairs_gt1022": 11.93,
+        "median_len": 499,
+        "max_len": 5038
+      },
+      {
+        "benchmark": "Hetionet",
+        "n_proteins": 5763,
+        "n_gt1022": 731,
+        "pct_proteins_gt1022": 12.68,
+        "pct_pairs_gt1022": 12.68,
+        "median_len": 461,
+        "max_len": 6885
+      },
+      {
+        "benchmark": "Activation",
+        "n_proteins": 281,
+        "n_gt1022": 21,
+        "pct_proteins_gt1022": 7.47,
+        "pct_pairs_gt1022": 7.47,
+        "median_len": 422,
+        "max_len": 2758
+      },
+      {
+        "benchmark": "Inhibition",
+        "n_proteins": 1088,
+        "n_gt1022": 165,
+        "pct_proteins_gt1022": 15.17,
+        "pct_pairs_gt1022": 15.17,
+        "median_len": 499,
+        "max_len": 5038
+      },
+      {
+        "benchmark": "Davis",
+        "n_proteins": 442,
+        "n_gt1022": 109,
+        "pct_proteins_gt1022": 24.66,
+        "pct_pairs_gt1022": 24.66,
+        "median_len": 707,
+        "max_len": 2549
+      },
+      {
+        "benchmark": "KIBA",
+        "n_proteins": 229,
+        "n_gt1022": 42,
+        "pct_proteins_gt1022": 18.34,
+        "pct_pairs_gt1022": 19.32,
+        "median_len": 620,
+        "max_len": 4128
+      },
+      {
+        "benchmark": "DrugBank",
+        "n_proteins": 4085,
+        "n_gt1022": 273,
+        "pct_proteins_gt1022": 6.68,
+        "pct_pairs_gt1022": 8.27,
+        "median_len": 396,
+        "max_len": 2753
+      }
+    ],
+    "test_perf_comparison": [
+      {
+        "benchmark": "DrugBank",
+        "n_trunc": 272,
+        "auprc_trunc": 0.9779,
+        "auroc_trunc": 0.9668,
+        "n_full": 3011,
+        "auprc_full": 0.9745,
+        "auroc_full": 0.971
+      },
+      {
+        "benchmark": "Davis",
+        "n_trunc": 506,
+        "auprc_trunc": 0.9162,
+        "auroc_trunc": 0.9541,
+        "n_full": 2072,
+        "auprc_full": 0.8987,
+        "auroc_full": 0.9501
+      },
+      {
+        "benchmark": "KIBA",
+        "n_trunc": 2137,
+        "auprc_trunc": 0.8955,
+        "auroc_trunc": 0.953,
+        "n_full": 9497,
+        "auprc_full": 0.8474,
+        "auroc_full": 0.9499
+      }
+    ]
+  },
+  "tier1_b_potency_and_cliffs": {
+    "davis": {
+      "matched": "2398/2578",
+      "potent_lt100nM": {
+        "n": 175,
+        "median_prob": 0.9298,
+        "mean_prob": 0.8873
+      },
+      "moderate_100_1000nM": {
+        "n": 252,
+        "median_prob": 0.8577,
+        "mean_prob": 0.7581
+      },
+      "inactive": {
+        "n": 1825,
+        "median_prob": 0.0353
+      },
+      "mwu_p": 3.621913157945042e-15,
+      "spearman_actives_rho": 0.5404,
+      "spearman_p": 5.1527564220811794e-54,
+      "cliffs": {
+        "tan_0.5": {
+          "n": 3,
+          "final_acc": 1.0,
+          "pair_acc": 1.0
+        },
+        "tan_0.7": {
+          "n": 0,
+          "final_acc": null,
+          "pair_acc": null
+        }
+      }
+    },
+    "kiba": {
+      "matched": "11576/11634",
+      "high_ge13": {
+        "n": 955,
+        "median_prob": 0.9189,
+        "mean_prob": 0.8214
+      },
+      "moderate_12.1_13": {
+        "n": 1165,
+        "median_prob": 0.6807,
+        "mean_prob": 0.5916
+      },
+      "inactive": {
+        "n": 9502,
+        "median_prob": 0.0173
+      },
+      "mwu_p": 6.750222694990648e-79,
+      "spearman_actives_rho": 0.439,
+      "spearman_p": 1.3206205415952834e-100,
+      "cliffs_tan_0.7": {
+        "n": 89,
+        "final_acc": 0.8989,
+        "pair_acc": 0.8539
+      }
+    }
+  },
+  "tier1_c_split_valid_calibration": [
+    {
+      "cell": "drugbank__official__fold0",
+      "T_full": 0.9682,
+      "T_half": 0.9748,
+      "ece_full": 0.01379,
+      "ece_half": 0.01323,
+      "brier_full": 0.06351,
+      "brier_half": 0.0635
+    },
+    {
+      "cell": "davis__official__fold0",
+      "T_full": 1.0263,
+      "T_half": 0.9734,
+      "ece_full": 0.01995,
+      "ece_half": 0.01638,
+      "brier_full": 0.07675,
+      "brier_half": 0.07679
+    },
+    {
+      "cell": "kiba__official__fold0",
+      "T_full": 0.9961,
+      "T_half": 0.9898,
+      "ece_full": 0.0096,
+      "ece_half": 0.00969,
+      "brier_full": 0.05894,
+      "brier_half": 0.05895
+    },
+    {
+      "cell": "activation__drug_coldstart__fold0",
+      "T_full": 0.9778,
+      "T_half": 0.9377,
+      "ece_full": 0.00843,
+      "ece_half": 0.01009,
+      "brier_full": 0.03035,
+      "brier_half": 0.03046
+    },
+    {
+      "cell": "inhibition__drug_coldstart__fold0",
+      "T_full": 0.9971,
+      "T_half": 0.9968,
+      "ece_full": 0.00289,
+      "ece_half": 0.00295,
+      "brier_full": 0.0195,
+      "brier_half": 0.0195
+    }
+  ],
+  "tier1_d_figure7": {
+    "pair_metrics": [
+      {
+        "pair_id": "Compound::DB00674|Gene::43",
+        "enrichment_at_10": 10.6,
+        "precision_at_10": 0.4,
+        "contact_auroc": 0.610686274509804
+      },
+      {
+        "pair_id": "Compound::DB00843|Gene::43",
+        "enrichment_at_10": 4.991919191919192,
+        "precision_at_10": 0.2,
+        "contact_auroc": 0.6421987844213862
+      },
+      {
+        "pair_id": "Compound::DB01132|Gene::5468",
+        "enrichment_at_10": 6.238095238095238,
+        "precision_at_10": 0.5,
+        "contact_auroc": 0.7747480735032601
+      },
+      {
+        "pair_id": "Compound::DB08877|Gene::3717",
+        "enrichment_at_10": 1.1446825396825395,
+        "precision_at_10": 0.1333333333333333,
+        "contact_auroc": 0.4520604093748729
+      }
+    ],
+    "pair_summary": {
+      "enrichment_at_10": {
+        "mean": 5.7437,
+        "median": 5.615
+      },
+      "precision_at_10": {
+        "mean": 0.3083,
+        "median": 0.3
+      },
+      "contact_auroc": {
+        "mean": 0.6199,
+        "median": 0.6264
+      }
+    },
+    "ens_cols": [
+      "molecule_id",
+      "protein_id",
+      "ordinal",
+      "method",
+      "attribution_score"
+    ]
+  }
+}

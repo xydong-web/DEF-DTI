@@ -1,0 +1,2366 @@
+{
+  "figure7_canonical_residues": {
+    "Donepezil__ACHE__4EY7__E20A604": {
+      "drug": "Donepezil",
+      "target": "ACHE",
+      "pdb_id": "4EY7",
+      "n_scored": 530,
+      "ordinal_minus_resseq_counts": {
+        "31": 530
+      },
+      "top10": [
+        {
+          "resseq": 133,
+          "ordinal": 164,
+          "resname": "TYR",
+          "min_ligand_distance": 4.722970035017831,
+          "attribution_score": 0.111857384443283,
+          "attribution_rank": 1
+        },
+        {
+          "resseq": 453,
+          "ordinal": 484,
+          "resname": "PHE",
+          "min_ligand_distance": 12.077257408641094,
+          "attribution_score": 0.1109787498911221,
+          "attribution_rank": 2
+        },
+        {
+          "resseq": 454,
+          "ordinal": 485,
+          "resname": "ILE",
+          "min_ligand_distance": 11.98570022323411,
+          "attribution_score": 0.1018668636679649,
+          "attribution_rank": 3
+        },
+        {
+          "resseq": 64,
+          "ordinal": 95,
+          "resname": "THR",
+          "min_ligand_distance": 20.946162565852987,
+          "attribution_score": 0.0962236461540063,
+          "attribution_rank": 4
+        },
+        {
+          "resseq": 149,
+          "ordinal": 180,
+          "resname": "MET",
+          "min_ligand_distance": 12.979069337812664,
+          "attribution_score": 0.0902324542403221,
+          "attribution_rank": 5
+        },
+        {
+          "resseq": 63,
+          "ordinal": 94,
+          "resname": "THR",
+          "min_ligand_distance": 23.71885503768487,
+          "attribution_score": 0.088733896613121,
+          "attribution_rank": 6
+        },
+        {
+          "resseq": 70,
+          "ordinal": 101,
+          "resname": "TYR",
+          "min_ligand_distance": 13.643863362562543,
+          "attribution_score": 0.0868952094266812,
+          "attribution_rank": 7
+        },
+        {
+          "resseq": 337,
+          "ordinal": 368,
+          "resname": "TYR",
+          "min_ligand_distance": 3.246707368382169,
+          "attribution_score": 0.0863659208019574,
+          "attribution_rank": 8
+        },
+        {
+          "resseq": 37,
+          "ordinal": 68,
+          "resname": "PHE",
+          "min_ligand_distance": 18.75235235404873,
+          "attribution_score": 0.0848476017514864,
+          "attribution_rank": 9
+        },
+        {
+          "resseq": 131,
+          "ordinal": 162,
+          "resname": "ASP",
+          "min_ligand_distance": 11.37925372870335,
+          "attribution_score": 0.0847794264554977,
+          "attribution_rank": 10
+        }
+      ],
+      "canonical_residues": {
+        "catalytic_triad": [
+          {
+            "resseq": 203,
+            "ordinal": 234,
+            "resname": "SER",
+            "rank": 529,
+            "n_scored": 530,
+            "pct_rank": 99.81,
+            "score": -0.093926,
+            "min_dist_A": 3.89
+          },
+          {
+            "resseq": 334,
+            "ordinal": 365,
+            "resname": "GLU",
+            "rank": 202,
+            "n_scored": 530,
+            "pct_rank": 38.11,
+            "score": 0.02084,
+            "min_dist_A": 7.599
+          },
+          {
+            "resseq": 447,
+            "ordinal": 478,
+            "resname": "HIS",
+            "rank": 320,
+            "n_scored": 530,
+            "pct_rank": 60.38,
+            "score": -0.002946,
+            "min_dist_A": 3.656
+          }
+        ],
+        "CAS_aromatic": [
+          {
+            "resseq": 86,
+            "ordinal": 117,
+            "resname": "TRP",
+            "rank": 151,
+            "n_scored": 530,
+            "pct_rank": 28.49,
+            "score": 0.028587,
+            "min_dist_A": 3.414
+          },
+          {
+            "resseq": 133,
+            "ordinal": 164,
+            "resname": "TYR",
+            "rank": 1,
+            "n_scored": 530,
+            "pct_rank": 0.19,
+            "score": 0.111857,
+            "min_dist_A": 4.723
+          },
+          {
+            "resseq": 337,
+            "ordinal": 368,
+            "resname": "TYR",
+            "rank": 8,
+            "n_scored": 530,
+            "pct_rank": 1.51,
+            "score": 0.086366,
+            "min_dist_A": 3.247
+          },
+          {
+            "resseq": 338,
+            "ordinal": 369,
+            "resname": "PHE",
+            "rank": 81,
+            "n_scored": 530,
+            "pct_rank": 15.28,
+            "score": 0.042086,
+            "min_dist_A": 3.543
+          }
+        ],
+        "PAS": [
+          {
+            "resseq": 72,
+            "ordinal": 103,
+            "resname": "TYR",
+            "rank": 106,
+            "n_scored": 530,
+            "pct_rank": 20.0,
+            "score": 0.037473,
+            "min_dist_A": 3.203
+          },
+          {
+            "resseq": 124,
+            "ordinal": 155,
+            "resname": "TYR",
+            "rank": 41,
+            "n_scored": 530,
+            "pct_rank": 7.74,
+            "score": 0.05544,
+            "min_dist_A": 3.286
+          },
+          {
+            "resseq": 286,
+            "ordinal": 317,
+            "resname": "TRP",
+            "rank": 112,
+            "n_scored": 530,
+            "pct_rank": 21.13,
+            "score": 0.036366,
+            "min_dist_A": 3.549
+          },
+          {
+            "resseq": 341,
+            "ordinal": 372,
+            "resname": "TYR",
+            "rank": 89,
+            "n_scored": 530,
+            "pct_rank": 16.79,
+            "score": 0.039422,
+            "min_dist_A": 3.49
+          }
+        ],
+        "oxyanion_acyl": [
+          {
+            "resseq": 121,
+            "ordinal": 152,
+            "resname": "GLY",
+            "rank": 524,
+            "n_scored": 530,
+            "pct_rank": 98.87,
+            "score": -0.074485,
+            "min_dist_A": 3.926
+          },
+          {
+            "resseq": 122,
+            "ordinal": 153,
+            "resname": "GLY",
+            "rank": 449,
+            "n_scored": 530,
+            "pct_rank": 84.72,
+            "score": -0.028002,
+            "min_dist_A": 5.657
+          },
+          {
+            "resseq": 204,
+            "ordinal": 235,
+            "resname": "ALA",
+            "rank": 527,
+            "n_scored": 530,
+            "pct_rank": 99.43,
+            "score": -0.086359,
+            "min_dist_A": 6.495
+          },
+          {
+            "resseq": 295,
+            "ordinal": 326,
+            "resname": "PHE",
+            "rank": 71,
+            "n_scored": 530,
+            "pct_rank": 13.4,
+            "score": 0.046265,
+            "min_dist_A": 2.936
+          },
+          {
+            "resseq": 297,
+            "ordinal": 328,
+            "resname": "PHE",
+            "rank": 54,
+            "n_scored": 530,
+            "pct_rank": 10.19,
+            "score": 0.052191,
+            "min_dist_A": 4.137
+          }
+        ]
+      }
+    },
+    "Donepezil__ACHE__6O4W__E20A604": {
+      "drug": "Donepezil",
+      "target": "ACHE",
+      "pdb_id": "6O4W",
+      "n_scored": 540,
+      "ordinal_minus_resseq_counts": {
+        "31": 540
+      },
+      "top10": [
+        {
+          "resseq": 133,
+          "ordinal": 164,
+          "resname": "TYR",
+          "min_ligand_distance": 4.6462921189765565,
+          "attribution_score": 0.111857384443283,
+          "attribution_rank": 1
+        },
+        {
+          "resseq": 453,
+          "ordinal": 484,
+          "resname": "PHE",
+          "min_ligand_distance": 12.16709436818086,
+          "attribution_score": 0.1109787498911221,
+          "attribution_rank": 2
+        },
+        {
+          "resseq": 454,
+          "ordinal": 485,
+          "resname": "ILE",
+          "min_ligand_distance": 12.088041888656557,
+          "attribution_score": 0.1018668636679649,
+          "attribution_rank": 3
+        },
+        {
+          "resseq": 64,
+          "ordinal": 95,
+          "resname": "THR",
+          "min_ligand_distance": 20.669538092526988,
+          "attribution_score": 0.0962236461540063,
+          "attribution_rank": 4
+        },
+        {
+          "resseq": 149,
+          "ordinal": 180,
+          "resname": "MET",
+          "min_ligand_distance": 12.75723471288094,
+          "attribution_score": 0.0902324542403221,
+          "attribution_rank": 5
+        },
+        {
+          "resseq": 63,
+          "ordinal": 94,
+          "resname": "THR",
+          "min_ligand_distance": 23.386639124930003,
+          "attribution_score": 0.088733896613121,
+          "attribution_rank": 6
+        },
+        {
+          "resseq": 70,
+          "ordinal": 101,
+          "resname": "TYR",
+          "min_ligand_distance": 13.556003001687568,
+          "attribution_score": 0.0868952094266812,
+          "attribution_rank": 7
+        },
+        {
+          "resseq": 337,
+          "ordinal": 368,
+          "resname": "TYR",
+          "min_ligand_distance": 3.432159730605751,
+          "attribution_score": 0.0863659208019574,
+          "attribution_rank": 8
+        },
+        {
+          "resseq": 37,
+          "ordinal": 68,
+          "resname": "PHE",
+          "min_ligand_distance": 18.568218219997224,
+          "attribution_score": 0.0848476017514864,
+          "attribution_rank": 9
+        },
+        {
+          "resseq": 131,
+          "ordinal": 162,
+          "resname": "ASP",
+          "min_ligand_distance": 11.341620878278125,
+          "attribution_score": 0.0847794264554977,
+          "attribution_rank": 10
+        }
+      ],
+      "canonical_residues": {
+        "catalytic_triad": [
+          {
+            "resseq": 203,
+            "ordinal": 234,
+            "resname": "SER",
+            "rank": 539,
+            "n_scored": 540,
+            "pct_rank": 99.81,
+            "score": -0.093926,
+            "min_dist_A": 4.437
+          },
+          {
+            "resseq": 334,
+            "ordinal": 365,
+            "resname": "GLU",
+            "rank": 203,
+            "n_scored": 540,
+            "pct_rank": 37.59,
+            "score": 0.02084,
+            "min_dist_A": 7.649
+          },
+          {
+            "resseq": 447,
+            "ordinal": 478,
+            "resname": "HIS",
+            "rank": 323,
+            "n_scored": 540,
+            "pct_rank": 59.81,
+            "score": -0.002946,
+            "min_dist_A": 3.81
+          }
+        ],
+        "CAS_aromatic": [
+          {
+            "resseq": 86,
+            "ordinal": 117,
+            "resname": "TRP",
+            "rank": 152,
+            "n_scored": 540,
+            "pct_rank": 28.15,
+            "score": 0.028587,
+            "min_dist_A": 3.557
+          },
+          {
+            "resseq": 133,
+            "ordinal": 164,
+            "resname": "TYR",
+            "rank": 1,
+            "n_scored": 540,
+            "pct_rank": 0.19,
+            "score": 0.111857,
+            "min_dist_A": 4.646
+          },
+          {
+            "resseq": 337,
+            "ordinal": 368,
+            "resname": "TYR",
+            "rank": 8,
+            "n_scored": 540,
+            "pct_rank": 1.48,
+            "score": 0.086366,
+            "min_dist_A": 3.432
+          },
+          {
+            "resseq": 338,
+            "ordinal": 369,
+            "resname": "PHE",
+            "rank": 82,
+            "n_scored": 540,
+            "pct_rank": 15.19,
+            "score": 0.042086,
+            "min_dist_A": 3.398
+          }
+        ],
+        "PAS": [
+          {
+            "resseq": 72,
+            "ordinal": 103,
+            "resname": "TYR",
+            "rank": 107,
+            "n_scored": 540,
+            "pct_rank": 19.81,
+            "score": 0.037473,
+            "min_dist_A": 3.243
+          },
+          {
+            "resseq": 124,
+            "ordinal": 155,
+            "resname": "TYR",
+            "rank": 42,
+            "n_scored": 540,
+            "pct_rank": 7.78,
+            "score": 0.05544,
+            "min_dist_A": 3.346
+          },
+          {
+            "resseq": 286,
+            "ordinal": 317,
+            "resname": "TRP",
+            "rank": 113,
+            "n_scored": 540,
+            "pct_rank": 20.93,
+            "score": 0.036366,
+            "min_dist_A": 3.553
+          },
+          {
+            "resseq": 341,
+            "ordinal": 372,
+            "resname": "TYR",
+            "rank": 90,
+            "n_scored": 540,
+            "pct_rank": 16.67,
+            "score": 0.039422,
+            "min_dist_A": 3.433
+          }
+        ],
+        "oxyanion_acyl": [
+          {
+            "resseq": 121,
+            "ordinal": 152,
+            "resname": "GLY",
+            "rank": 534,
+            "n_scored": 540,
+            "pct_rank": 98.89,
+            "score": -0.074485,
+            "min_dist_A": 3.862
+          },
+          {
+            "resseq": 122,
+            "ordinal": 153,
+            "resname": "GLY",
+            "rank": 457,
+            "n_scored": 540,
+            "pct_rank": 84.63,
+            "score": -0.028002,
+            "min_dist_A": 5.67
+          },
+          {
+            "resseq": 204,
+            "ordinal": 235,
+            "resname": "ALA",
+            "rank": 537,
+            "n_scored": 540,
+            "pct_rank": 99.44,
+            "score": -0.086359,
+            "min_dist_A": 6.268
+          },
+          {
+            "resseq": 295,
+            "ordinal": 326,
+            "resname": "PHE",
+            "rank": 72,
+            "n_scored": 540,
+            "pct_rank": 13.33,
+            "score": 0.046265,
+            "min_dist_A": 2.9
+          },
+          {
+            "resseq": 297,
+            "ordinal": 328,
+            "resname": "PHE",
+            "rank": 55,
+            "n_scored": 540,
+            "pct_rank": 10.19,
+            "score": 0.052191,
+            "min_dist_A": 4.229
+          }
+        ]
+      }
+    },
+    "Donepezil__ACHE__7E3H__E20A601": {
+      "drug": "Donepezil",
+      "target": "ACHE",
+      "pdb_id": "7E3H",
+      "n_scored": 527,
+      "ordinal_minus_resseq_counts": {
+        "31": 527
+      },
+      "top10": [
+        {
+          "resseq": 133,
+          "ordinal": 164,
+          "resname": "TYR",
+          "min_ligand_distance": 4.587935330043575,
+          "attribution_score": 0.111857384443283,
+          "attribution_rank": 1
+        },
+        {
+          "resseq": 453,
+          "ordinal": 484,
+          "resname": "PHE",
+          "min_ligand_distance": 12.41913195463954,
+          "attribution_score": 0.1109787498911221,
+          "attribution_rank": 2
+        },
+        {
+          "resseq": 454,
+          "ordinal": 485,
+          "resname": "ILE",
+          "min_ligand_distance": 12.283450449032603,
+          "attribution_score": 0.1018668636679649,
+          "attribution_rank": 3
+        },
+        {
+          "resseq": 64,
+          "ordinal": 95,
+          "resname": "THR",
+          "min_ligand_distance": 20.443808673603016,
+          "attribution_score": 0.0962236461540063,
+          "attribution_rank": 4
+        },
+        {
+          "resseq": 149,
+          "ordinal": 180,
+          "resname": "MET",
+          "min_ligand_distance": 12.850876334235132,
+          "attribution_score": 0.0902324542403221,
+          "attribution_rank": 5
+        },
+        {
+          "resseq": 63,
+          "ordinal": 94,
+          "resname": "THR",
+          "min_ligand_distance": 23.58863777040775,
+          "attribution_score": 0.088733896613121,
+          "attribution_rank": 6
+        },
+        {
+          "resseq": 70,
+          "ordinal": 101,
+          "resname": "TYR",
+          "min_ligand_distance": 13.755913588024155,
+          "attribution_score": 0.0868952094266812,
+          "attribution_rank": 7
+        },
+        {
+          "resseq": 337,
+          "ordinal": 368,
+          "resname": "TYR",
+          "min_ligand_distance": 3.214353910766784,
+          "attribution_score": 0.0863659208019574,
+          "attribution_rank": 8
+        },
+        {
+          "resseq": 37,
+          "ordinal": 68,
+          "resname": "PHE",
+          "min_ligand_distance": 18.74644460170614,
+          "attribution_score": 0.0848476017514864,
+          "attribution_rank": 9
+        },
+        {
+          "resseq": 131,
+          "ordinal": 162,
+          "resname": "ASP",
+          "min_ligand_distance": 11.26223438753035,
+          "attribution_score": 0.0847794264554977,
+          "attribution_rank": 10
+        }
+      ],
+      "canonical_residues": {
+        "catalytic_triad": [
+          {
+            "resseq": 203,
+            "ordinal": 234,
+            "resname": "SER",
+            "rank": 526,
+            "n_scored": 527,
+            "pct_rank": 99.81,
+            "score": -0.093926,
+            "min_dist_A": 4.556
+          },
+          {
+            "resseq": 334,
+            "ordinal": 365,
+            "resname": "GLU",
+            "rank": 202,
+            "n_scored": 527,
+            "pct_rank": 38.33,
+            "score": 0.02084,
+            "min_dist_A": 7.838
+          },
+          {
+            "resseq": 447,
+            "ordinal": 478,
+            "resname": "HIS",
+            "rank": 320,
+            "n_scored": 527,
+            "pct_rank": 60.72,
+            "score": -0.002946,
+            "min_dist_A": 3.578
+          }
+        ],
+        "CAS_aromatic": [
+          {
+            "resseq": 86,
+            "ordinal": 117,
+            "resname": "TRP",
+            "rank": 151,
+            "n_scored": 527,
+            "pct_rank": 28.65,
+            "score": 0.028587,
+            "min_dist_A": 3.379
+          },
+          {
+            "resseq": 133,
+            "ordinal": 164,
+            "resname": "TYR",
+            "rank": 1,
+            "n_scored": 527,
+            "pct_rank": 0.19,
+            "score": 0.111857,
+            "min_dist_A": 4.588
+          },
+          {
+            "resseq": 337,
+            "ordinal": 368,
+            "resname": "TYR",
+            "rank": 8,
+            "n_scored": 527,
+            "pct_rank": 1.52,
+            "score": 0.086366,
+            "min_dist_A": 3.214
+          },
+          {
+            "resseq": 338,
+            "ordinal": 369,
+            "resname": "PHE",
+            "rank": 81,
+            "n_scored": 527,
+            "pct_rank": 15.37,
+            "score": 0.042086,
+            "min_dist_A": 3.554
+          }
+        ],
+        "PAS": [
+          {
+            "resseq": 72,
+            "ordinal": 103,
+            "resname": "TYR",
+            "rank": 106,
+            "n_scored": 527,
+            "pct_rank": 20.11,
+            "score": 0.037473,
+            "min_dist_A": 3.313
+          },
+          {
+            "resseq": 124,
+            "ordinal": 155,
+            "resname": "TYR",
+            "rank": 41,
+            "n_scored": 527,
+            "pct_rank": 7.78,
+            "score": 0.05544,
+            "min_dist_A": 3.233
+          },
+          {
+            "resseq": 286,
+            "ordinal": 317,
+            "resname": "TRP",
+            "rank": 112,
+            "n_scored": 527,
+            "pct_rank": 21.25,
+            "score": 0.036366,
+            "min_dist_A": 3.384
+          },
+          {
+            "resseq": 341,
+            "ordinal": 372,
+            "resname": "TYR",
+            "rank": 89,
+            "n_scored": 527,
+            "pct_rank": 16.89,
+            "score": 0.039422,
+            "min_dist_A": 3.609
+          }
+        ],
+        "oxyanion_acyl": [
+          {
+            "resseq": 121,
+            "ordinal": 152,
+            "resname": "GLY",
+            "rank": 521,
+            "n_scored": 527,
+            "pct_rank": 98.86,
+            "score": -0.074485,
+            "min_dist_A": 3.864
+          },
+          {
+            "resseq": 122,
+            "ordinal": 153,
+            "resname": "GLY",
+            "rank": 448,
+            "n_scored": 527,
+            "pct_rank": 85.01,
+            "score": -0.028002,
+            "min_dist_A": 5.706
+          },
+          {
+            "resseq": 204,
+            "ordinal": 235,
+            "resname": "ALA",
+            "rank": 524,
+            "n_scored": 527,
+            "pct_rank": 99.43,
+            "score": -0.086359,
+            "min_dist_A": 6.433
+          },
+          {
+            "resseq": 295,
+            "ordinal": 326,
+            "resname": "PHE",
+            "rank": 71,
+            "n_scored": 527,
+            "pct_rank": 13.47,
+            "score": 0.046265,
+            "min_dist_A": 2.976
+          },
+          {
+            "resseq": 297,
+            "ordinal": 328,
+            "resname": "PHE",
+            "rank": 54,
+            "n_scored": 527,
+            "pct_rank": 10.25,
+            "score": 0.052191,
+            "min_dist_A": 4.242
+          }
+        ]
+      }
+    },
+    "Galantamine__ACHE__4EY6__GNTA604": {
+      "drug": "Galantamine",
+      "target": "ACHE",
+      "pdb_id": "4EY6",
+      "n_scored": 530,
+      "ordinal_minus_resseq_counts": {
+        "31": 530
+      },
+      "top10": [
+        {
+          "resseq": 337,
+          "ordinal": 368,
+          "resname": "TYR",
+          "min_ligand_distance": 2.8602839403699605,
+          "attribution_score": 0.1217847118775049,
+          "attribution_rank": 1
+        },
+        {
+          "resseq": 124,
+          "ordinal": 155,
+          "resname": "TYR",
+          "min_ligand_distance": 3.463351492102173,
+          "attribution_score": 0.1038002918163935,
+          "attribution_rank": 2
+        },
+        {
+          "resseq": 133,
+          "ordinal": 164,
+          "resname": "TYR",
+          "min_ligand_distance": 4.173493416508605,
+          "attribution_score": 0.1028596609830856,
+          "attribution_rank": 3
+        },
+        {
+          "resseq": 156,
+          "ordinal": 187,
+          "resname": "PHE",
+          "min_ligand_distance": 14.912757113169,
+          "attribution_score": 0.096351729085048,
+          "attribution_rank": 4
+        },
+        {
+          "resseq": 64,
+          "ordinal": 95,
+          "resname": "THR",
+          "min_ligand_distance": 20.221376957187847,
+          "attribution_score": 0.0936034843325614,
+          "attribution_rank": 5
+        },
+        {
+          "resseq": 453,
+          "ordinal": 484,
+          "resname": "PHE",
+          "min_ligand_distance": 12.0731797452431,
+          "attribution_score": 0.0927125799159209,
+          "attribution_rank": 6
+        },
+        {
+          "resseq": 75,
+          "ordinal": 106,
+          "resname": "THR",
+          "min_ligand_distance": 7.31915884439712,
+          "attribution_score": 0.0880357002218564,
+          "attribution_rank": 7
+        },
+        {
+          "resseq": 338,
+          "ordinal": 369,
+          "resname": "PHE",
+          "min_ligand_distance": 3.3227302372669136,
+          "attribution_score": 0.0877907946705818,
+          "attribution_rank": 8
+        },
+        {
+          "resseq": 63,
+          "ordinal": 94,
+          "resname": "THR",
+          "min_ligand_distance": 22.988648148195367,
+          "attribution_score": 0.0875833469132582,
+          "attribution_rank": 9
+        },
+        {
+          "resseq": 79,
+          "ordinal": 110,
+          "resname": "GLY",
+          "min_ligand_distance": 11.95143882267956,
+          "attribution_score": 0.0873041525483131,
+          "attribution_rank": 10
+        }
+      ],
+      "canonical_residues": {
+        "catalytic_triad": [
+          {
+            "resseq": 203,
+            "ordinal": 234,
+            "resname": "SER",
+            "rank": 513,
+            "n_scored": 530,
+            "pct_rank": 96.79,
+            "score": -0.050262,
+            "min_dist_A": 2.908
+          },
+          {
+            "resseq": 334,
+            "ordinal": 365,
+            "resname": "GLU",
+            "rank": 390,
+            "n_scored": 530,
+            "pct_rank": 73.58,
+            "score": -0.003188,
+            "min_dist_A": 7.698
+          },
+          {
+            "resseq": 447,
+            "ordinal": 478,
+            "resname": "HIS",
+            "rank": 444,
+            "n_scored": 530,
+            "pct_rank": 83.77,
+            "score": -0.013949,
+            "min_dist_A": 3.063
+          }
+        ],
+        "CAS_aromatic": [
+          {
+            "resseq": 86,
+            "ordinal": 117,
+            "resname": "TRP",
+            "rank": 70,
+            "n_scored": 530,
+            "pct_rank": 13.21,
+            "score": 0.061502,
+            "min_dist_A": 3.601
+          },
+          {
+            "resseq": 133,
+            "ordinal": 164,
+            "resname": "TYR",
+            "rank": 3,
+            "n_scored": 530,
+            "pct_rank": 0.57,
+            "score": 0.10286,
+            "min_dist_A": 4.173
+          },
+          {
+            "resseq": 337,
+            "ordinal": 368,
+            "resname": "TYR",
+            "rank": 1,
+            "n_scored": 530,
+            "pct_rank": 0.19,
+            "score": 0.121785,
+            "min_dist_A": 2.86
+          },
+          {
+            "resseq": 338,
+            "ordinal": 369,
+            "resname": "PHE",
+            "rank": 8,
+            "n_scored": 530,
+            "pct_rank": 1.51,
+            "score": 0.087791,
+            "min_dist_A": 3.323
+          }
+        ],
+        "PAS": [
+          {
+            "resseq": 72,
+            "ordinal": 103,
+            "resname": "TYR",
+            "rank": 106,
+            "n_scored": 530,
+            "pct_rank": 20.0,
+            "score": 0.05127,
+            "min_dist_A": 6.727
+          },
+          {
+            "resseq": 124,
+            "ordinal": 155,
+            "resname": "TYR",
+            "rank": 2,
+            "n_scored": 530,
+            "pct_rank": 0.38,
+            "score": 0.1038,
+            "min_dist_A": 3.463
+          },
+          {
+            "resseq": 286,
+            "ordinal": 317,
+            "resname": "TRP",
+            "rank": 56,
+            "n_scored": 530,
+            "pct_rank": 10.57,
+            "score": 0.065875,
+            "min_dist_A": 6.427
+          },
+          {
+            "resseq": 341,
+            "ordinal": 372,
+            "resname": "TYR",
+            "rank": 100,
+            "n_scored": 530,
+            "pct_rank": 18.87,
+            "score": 0.053294,
+            "min_dist_A": 4.468
+          }
+        ],
+        "oxyanion_acyl": [
+          {
+            "resseq": 121,
+            "ordinal": 152,
+            "resname": "GLY",
+            "rank": 526,
+            "n_scored": 530,
+            "pct_rank": 99.25,
+            "score": -0.083024,
+            "min_dist_A": 3.419
+          },
+          {
+            "resseq": 122,
+            "ordinal": 153,
+            "resname": "GLY",
+            "rank": 385,
+            "n_scored": 530,
+            "pct_rank": 72.64,
+            "score": -0.002356,
+            "min_dist_A": 3.593
+          },
+          {
+            "resseq": 204,
+            "ordinal": 235,
+            "resname": "ALA",
+            "rank": 529,
+            "n_scored": 530,
+            "pct_rank": 99.81,
+            "score": -0.106202,
+            "min_dist_A": 4.994
+          },
+          {
+            "resseq": 295,
+            "ordinal": 326,
+            "resname": "PHE",
+            "rank": 34,
+            "n_scored": 530,
+            "pct_rank": 6.42,
+            "score": 0.075137,
+            "min_dist_A": 3.426
+          },
+          {
+            "resseq": 297,
+            "ordinal": 328,
+            "resname": "PHE",
+            "rank": 25,
+            "n_scored": 530,
+            "pct_rank": 4.72,
+            "score": 0.078541,
+            "min_dist_A": 3.426
+          }
+        ]
+      }
+    },
+    "Pioglitazone__PPARG__5Y2O__8N6A501": {
+      "drug": "Pioglitazone",
+      "target": "PPARG",
+      "pdb_id": "5Y2O",
+      "n_scored": 262,
+      "ordinal_minus_resseq_counts": {
+        "28": 262
+      },
+      "top10": [
+        {
+          "resseq": 334,
+          "ordinal": 362,
+          "resname": "MET",
+          "min_ligand_distance": 5.965298283276802,
+          "attribution_score": 0.0721869443853696,
+          "attribution_rank": 1
+        },
+        {
+          "resseq": 341,
+          "ordinal": 369,
+          "resname": "ILE",
+          "min_ligand_distance": 3.474504669338513,
+          "attribution_score": 0.0665475179751714,
+          "attribution_rank": 2
+        },
+        {
+          "resseq": 292,
+          "ordinal": 320,
+          "resname": "ALA",
+          "min_ligand_distance": 6.819147486049257,
+          "attribution_score": 0.065056807671984,
+          "attribution_rank": 3
+        },
+        {
+          "resseq": 437,
+          "ordinal": 465,
+          "resname": "GLN",
+          "min_ligand_distance": 19.581608308668105,
+          "attribution_score": 0.0627195872366428,
+          "attribution_rank": 4
+        },
+        {
+          "resseq": 339,
+          "ordinal": 367,
+          "resname": "VAL",
+          "min_ligand_distance": 4.238720723445506,
+          "attribution_score": 0.05986772912244,
+          "attribution_rank": 5
+        },
+        {
+          "resseq": 340,
+          "ordinal": 368,
+          "resname": "LEU",
+          "min_ligand_distance": 4.433909721825541,
+          "attribution_score": 0.055880207568407,
+          "attribution_rank": 6
+        },
+        {
+          "resseq": 317,
+          "ordinal": 345,
+          "resname": "LEU",
+          "min_ligand_distance": 13.697679795052538,
+          "attribution_score": 0.055722483433783,
+          "attribution_rank": 7
+        },
+        {
+          "resseq": 456,
+          "ordinal": 484,
+          "resname": "ILE",
+          "min_ligand_distance": 6.117317780551241,
+          "attribution_score": 0.0546502371629079,
+          "attribution_rank": 8
+        },
+        {
+          "resseq": 348,
+          "ordinal": 376,
+          "resname": "MET",
+          "min_ligand_distance": 4.046987509346184,
+          "attribution_score": 0.0538044422864913,
+          "attribution_rank": 9
+        },
+        {
+          "resseq": 453,
+          "ordinal": 481,
+          "resname": "LEU",
+          "min_ligand_distance": 3.754292366026039,
+          "attribution_score": 0.0537958107888698,
+          "attribution_rank": 10
+        }
+      ],
+      "canonical_residues": {
+        "LBD_H12_contacts": [
+          {
+            "resseq": 285,
+            "ordinal": 313,
+            "resname": "CYS",
+            "rank": 75,
+            "n_scored": 262,
+            "pct_rank": 28.63,
+            "score": 0.035048,
+            "min_dist_A": 3.591
+          },
+          {
+            "resseq": 288,
+            "ordinal": 316,
+            "resname": "ARG",
+            "rank": 139,
+            "n_scored": 262,
+            "pct_rank": 53.05,
+            "score": 0.025925,
+            "min_dist_A": 4.177
+          },
+          {
+            "resseq": 289,
+            "ordinal": 317,
+            "resname": "SER",
+            "rank": 167,
+            "n_scored": 262,
+            "pct_rank": 63.74,
+            "score": 0.021935,
+            "min_dist_A": 2.553
+          },
+          {
+            "resseq": 323,
+            "ordinal": 351,
+            "resname": "HIS",
+            "rank": 230,
+            "n_scored": 262,
+            "pct_rank": 87.79,
+            "score": 0.006627,
+            "min_dist_A": 2.982
+          },
+          {
+            "resseq": 326,
+            "ordinal": 354,
+            "resname": "ILE",
+            "rank": 80,
+            "n_scored": 262,
+            "pct_rank": 30.53,
+            "score": 0.034458,
+            "min_dist_A": 3.936
+          },
+          {
+            "resseq": 364,
+            "ordinal": 392,
+            "resname": "MET",
+            "rank": 12,
+            "n_scored": 262,
+            "pct_rank": 4.58,
+            "score": 0.052523,
+            "min_dist_A": 3.555
+          },
+          {
+            "resseq": 449,
+            "ordinal": 477,
+            "resname": "HIS",
+            "rank": 36,
+            "n_scored": 262,
+            "pct_rank": 13.74,
+            "score": 0.043361,
+            "min_dist_A": 2.913
+          },
+          {
+            "resseq": 473,
+            "ordinal": 501,
+            "resname": "TYR",
+            "rank": 18,
+            "n_scored": 262,
+            "pct_rank": 6.87,
+            "score": 0.049263,
+            "min_dist_A": 2.962
+          }
+        ]
+      }
+    },
+    "Ruxolitinib__JAK2__6VGL__RXTA1201": {
+      "drug": "Ruxolitinib",
+      "target": "JAK2",
+      "pdb_id": "6VGL",
+      "n_scored": 182,
+      "ordinal_minus_resseq_counts": {
+        "0": 182
+      },
+      "top10": [
+        {
+          "resseq": 931,
+          "ordinal": 931,
+          "resname": "TYR",
+          "min_ligand_distance": 3.93721298513922,
+          "attribution_score": 0.017093826085329,
+          "attribution_rank": 1
+        },
+        {
+          "resseq": 974,
+          "ordinal": 974,
+          "resname": "HIS",
+          "min_ligand_distance": 7.735649780098481,
+          "attribution_score": 0.0115024428814649,
+          "attribution_rank": 2
+        },
+        {
+          "resseq": 940,
+          "ordinal": 940,
+          "resname": "TYR",
+          "min_ligand_distance": 11.15015124166953,
+          "attribution_score": 0.0109316933279236,
+          "attribution_rank": 3
+        },
+        {
+          "resseq": 936,
+          "ordinal": 936,
+          "resname": "SER",
+          "min_ligand_distance": 5.78127375323485,
+          "attribution_score": 0.0098730384682615,
+          "attribution_rank": 4
+        },
+        {
+          "resseq": 977,
+          "ordinal": 977,
+          "resname": "LEU",
+          "min_ligand_distance": 9.709037806249812,
+          "attribution_score": 0.0098133088710407,
+          "attribution_rank": 5
+        },
+        {
+          "resseq": 934,
+          "ordinal": 934,
+          "resname": "TYR",
+          "min_ligand_distance": 6.385439963531308,
+          "attribution_score": 0.0097239506430923,
+          "attribution_rank": 6
+        },
+        {
+          "resseq": 952,
+          "ordinal": 952,
+          "resname": "LYS",
+          "min_ligand_distance": 17.747890297446883,
+          "attribution_score": 0.0096303028209755,
+          "attribution_rank": 7
+        },
+        {
+          "resseq": 992,
+          "ordinal": 992,
+          "resname": "ILE",
+          "min_ligand_distance": 5.567112647679883,
+          "attribution_score": 0.0086225955747067,
+          "attribution_rank": 8
+        },
+        {
+          "resseq": 844,
+          "ordinal": 844,
+          "resname": "PHE",
+          "min_ligand_distance": 12.172561858320284,
+          "attribution_score": 0.0085263984898726,
+          "attribution_rank": 9
+        },
+        {
+          "resseq": 840,
+          "ordinal": 840,
+          "resname": "ASP",
+          "min_ligand_distance": 19.333521597916626,
+          "attribution_score": 0.0083994804881513,
+          "attribution_rank": 10
+        }
+      ],
+      "canonical_residues": {
+        "hinge": [
+          {
+            "resseq": 930,
+            "ordinal": 930,
+            "resname": "GLU",
+            "rank": 144,
+            "n_scored": 182,
+            "pct_rank": 79.12,
+            "score": -0.007088,
+            "min_dist_A": 2.71
+          },
+          {
+            "resseq": 931,
+            "ordinal": 931,
+            "resname": "TYR",
+            "rank": 1,
+            "n_scored": 182,
+            "pct_rank": 0.55,
+            "score": 0.017094,
+            "min_dist_A": 3.937
+          },
+          {
+            "resseq": 932,
+            "ordinal": 932,
+            "resname": "LEU",
+            "rank": 66,
+            "n_scored": 182,
+            "pct_rank": 36.26,
+            "score": 0.000108,
+            "min_dist_A": 3.199
+          }
+        ],
+        "catalytic_and_gatekeeper": [
+          {
+            "resseq": 882,
+            "ordinal": 882,
+            "resname": "LYS",
+            "rank": 88,
+            "n_scored": 182,
+            "pct_rank": 48.35,
+            "score": -0.00168,
+            "min_dist_A": 3.968
+          },
+          {
+            "resseq": 929,
+            "ordinal": 929,
+            "resname": "MET",
+            "rank": 134,
+            "n_scored": 182,
+            "pct_rank": 73.63,
+            "score": -0.005586,
+            "min_dist_A": 3.433
+          }
+        ],
+        "DFG_motif": [
+          {
+            "resseq": 994,
+            "ordinal": 994,
+            "resname": "ASP",
+            "rank": 18,
+            "n_scored": 182,
+            "pct_rank": 9.89,
+            "score": 0.007282,
+            "min_dist_A": 3.754
+          },
+          {
+            "resseq": 995,
+            "ordinal": 995,
+            "resname": "PHE",
+            "rank": 98,
+            "n_scored": 182,
+            "pct_rank": 53.85,
+            "score": -0.002371,
+            "min_dist_A": 6.765
+          },
+          {
+            "resseq": 996,
+            "ordinal": 996,
+            "resname": "GLY",
+            "rank": 85,
+            "n_scored": 182,
+            "pct_rank": 46.7,
+            "score": -0.001354,
+            "min_dist_A": 7.231
+          }
+        ],
+        "G_loop_and_floor": [
+          {
+            "resseq": 855,
+            "ordinal": 855,
+            "resname": "LEU",
+            "rank": 91,
+            "n_scored": 182,
+            "pct_rank": 50.0,
+            "score": -0.00192,
+            "min_dist_A": 3.757
+          },
+          {
+            "resseq": 863,
+            "ordinal": 863,
+            "resname": "VAL",
+            "rank": 171,
+            "n_scored": 182,
+            "pct_rank": 93.96,
+            "score": -0.010408,
+            "min_dist_A": 3.668
+          },
+          {
+            "resseq": 983,
+            "ordinal": 983,
+            "resname": "LEU",
+            "rank": 83,
+            "n_scored": 182,
+            "pct_rank": 45.6,
+            "score": -0.001192,
+            "min_dist_A": 3.319
+          }
+        ]
+      }
+    },
+    "Ruxolitinib__JAK2__6VNK__RXTA1201": {
+      "drug": "Ruxolitinib",
+      "target": "JAK2",
+      "pdb_id": "6VNK",
+      "n_scored": 181,
+      "ordinal_minus_resseq_counts": {
+        "0": 181
+      },
+      "top10": [
+        {
+          "resseq": 931,
+          "ordinal": 931,
+          "resname": "TYR",
+          "min_ligand_distance": 3.905660626887815,
+          "attribution_score": 0.017093826085329,
+          "attribution_rank": 1
+        },
+        {
+          "resseq": 974,
+          "ordinal": 974,
+          "resname": "HIS",
+          "min_ligand_distance": 7.780675749174809,
+          "attribution_score": 0.0115024428814649,
+          "attribution_rank": 2
+        },
+        {
+          "resseq": 940,
+          "ordinal": 940,
+          "resname": "TYR",
+          "min_ligand_distance": 11.104471123632509,
+          "attribution_score": 0.0109316933279236,
+          "attribution_rank": 3
+        },
+        {
+          "resseq": 936,
+          "ordinal": 936,
+          "resname": "SER",
+          "min_ligand_distance": 5.568630877259551,
+          "attribution_score": 0.0098730384682615,
+          "attribution_rank": 4
+        },
+        {
+          "resseq": 977,
+          "ordinal": 977,
+          "resname": "LEU",
+          "min_ligand_distance": 9.505020454615194,
+          "attribution_score": 0.0098133088710407,
+          "attribution_rank": 5
+        },
+        {
+          "resseq": 934,
+          "ordinal": 934,
+          "resname": "TYR",
+          "min_ligand_distance": 6.410223581519846,
+          "attribution_score": 0.0097239506430923,
+          "attribution_rank": 6
+        },
+        {
+          "resseq": 952,
+          "ordinal": 952,
+          "resname": "LYS",
+          "min_ligand_distance": 17.636285359392566,
+          "attribution_score": 0.0096303028209755,
+          "attribution_rank": 7
+        },
+        {
+          "resseq": 992,
+          "ordinal": 992,
+          "resname": "ILE",
+          "min_ligand_distance": 5.8358932689387695,
+          "attribution_score": 0.0086225955747067,
+          "attribution_rank": 8
+        },
+        {
+          "resseq": 844,
+          "ordinal": 844,
+          "resname": "PHE",
+          "min_ligand_distance": 12.18282870627024,
+          "attribution_score": 0.0085263984898726,
+          "attribution_rank": 9
+        },
+        {
+          "resseq": 840,
+          "ordinal": 840,
+          "resname": "ASP",
+          "min_ligand_distance": 20.17900735160908,
+          "attribution_score": 0.0083994804881513,
+          "attribution_rank": 10
+        }
+      ],
+      "canonical_residues": {
+        "hinge": [
+          {
+            "resseq": 930,
+            "ordinal": 930,
+            "resname": "GLU",
+            "rank": 143,
+            "n_scored": 181,
+            "pct_rank": 79.01,
+            "score": -0.007088,
+            "min_dist_A": 2.745
+          },
+          {
+            "resseq": 931,
+            "ordinal": 931,
+            "resname": "TYR",
+            "rank": 1,
+            "n_scored": 181,
+            "pct_rank": 0.55,
+            "score": 0.017094,
+            "min_dist_A": 3.906
+          },
+          {
+            "resseq": 932,
+            "ordinal": 932,
+            "resname": "LEU",
+            "rank": 66,
+            "n_scored": 181,
+            "pct_rank": 36.46,
+            "score": 0.000108,
+            "min_dist_A": 3.141
+          }
+        ],
+        "catalytic_and_gatekeeper": [
+          {
+            "resseq": 882,
+            "ordinal": 882,
+            "resname": "LYS",
+            "rank": 88,
+            "n_scored": 181,
+            "pct_rank": 48.62,
+            "score": -0.00168,
+            "min_dist_A": 4.826
+          },
+          {
+            "resseq": 929,
+            "ordinal": 929,
+            "resname": "MET",
+            "rank": 134,
+            "n_scored": 181,
+            "pct_rank": 74.03,
+            "score": -0.005586,
+            "min_dist_A": 3.63
+          }
+        ],
+        "DFG_motif": [
+          {
+            "resseq": 994,
+            "ordinal": 994,
+            "resname": "ASP",
+            "rank": 18,
+            "n_scored": 181,
+            "pct_rank": 9.94,
+            "score": 0.007282,
+            "min_dist_A": 3.458
+          },
+          {
+            "resseq": 995,
+            "ordinal": 995,
+            "resname": "PHE",
+            "rank": 98,
+            "n_scored": 181,
+            "pct_rank": 54.14,
+            "score": -0.002371,
+            "min_dist_A": 6.965
+          },
+          {
+            "resseq": 996,
+            "ordinal": 996,
+            "resname": "GLY",
+            "rank": 85,
+            "n_scored": 181,
+            "pct_rank": 46.96,
+            "score": -0.001354,
+            "min_dist_A": 7.421
+          }
+        ],
+        "G_loop_and_floor": [
+          {
+            "resseq": 855,
+            "ordinal": 855,
+            "resname": "LEU",
+            "rank": 91,
+            "n_scored": 181,
+            "pct_rank": 50.28,
+            "score": -0.00192,
+            "min_dist_A": 3.449
+          },
+          {
+            "resseq": 863,
+            "ordinal": 863,
+            "resname": "VAL",
+            "rank": 170,
+            "n_scored": 181,
+            "pct_rank": 93.92,
+            "score": -0.010408,
+            "min_dist_A": 3.597
+          },
+          {
+            "resseq": 983,
+            "ordinal": 983,
+            "resname": "LEU",
+            "rank": 83,
+            "n_scored": 181,
+            "pct_rank": 45.86,
+            "score": -0.001192,
+            "min_dist_A": 3.339
+          }
+        ]
+      }
+    },
+    "Ruxolitinib__JAK2__6WTN__RXTA1204": {
+      "drug": "Ruxolitinib",
+      "target": "JAK2",
+      "pdb_id": "6WTN",
+      "n_scored": 170,
+      "ordinal_minus_resseq_counts": {
+        "0": 168,
+        "6": 2
+      },
+      "top10": [
+        {
+          "resseq": 931,
+          "ordinal": 931,
+          "resname": "TYR",
+          "min_ligand_distance": 3.7958629476851873,
+          "attribution_score": 0.017093826085329,
+          "attribution_rank": 1
+        },
+        {
+          "resseq": 974,
+          "ordinal": 974,
+          "resname": "HIS",
+          "min_ligand_distance": 7.6728044786404626,
+          "attribution_score": 0.0115024428814649,
+          "attribution_rank": 2
+        },
+        {
+          "resseq": 940,
+          "ordinal": 940,
+          "resname": "TYR",
+          "min_ligand_distance": 10.847539983605689,
+          "attribution_score": 0.0109316933279236,
+          "attribution_rank": 3
+        },
+        {
+          "resseq": 936,
+          "ordinal": 936,
+          "resname": "SER",
+          "min_ligand_distance": 5.528359263127939,
+          "attribution_score": 0.0098730384682615,
+          "attribution_rank": 4
+        },
+        {
+          "resseq": 977,
+          "ordinal": 977,
+          "resname": "LEU",
+          "min_ligand_distance": 9.830227603604758,
+          "attribution_score": 0.0098133088710407,
+          "attribution_rank": 5
+        },
+        {
+          "resseq": 934,
+          "ordinal": 934,
+          "resname": "TYR",
+          "min_ligand_distance": 6.521039101885853,
+          "attribution_score": 0.0097239506430923,
+          "attribution_rank": 6
+        },
+        {
+          "resseq": 952,
+          "ordinal": 952,
+          "resname": "LYS",
+          "min_ligand_distance": 17.41471402633653,
+          "attribution_score": 0.0096303028209755,
+          "attribution_rank": 7
+        },
+        {
+          "resseq": 992,
+          "ordinal": 992,
+          "resname": "ILE",
+          "min_ligand_distance": 5.523110540124751,
+          "attribution_score": 0.0086225955747067,
+          "attribution_rank": 8
+        },
+        {
+          "resseq": 844,
+          "ordinal": 844,
+          "resname": "PHE",
+          "min_ligand_distance": 12.140521320294615,
+          "attribution_score": 0.0085263984898726,
+          "attribution_rank": 9
+        },
+        {
+          "resseq": 993,
+          "ordinal": 993,
+          "resname": "GLY",
+          "min_ligand_distance": 3.4369680298048726,
+          "attribution_score": 0.0083870055774847,
+          "attribution_rank": 10
+        }
+      ],
+      "canonical_residues": {
+        "hinge": [
+          {
+            "resseq": 930,
+            "ordinal": 930,
+            "resname": "GLU",
+            "rank": 135,
+            "n_scored": 170,
+            "pct_rank": 79.41,
+            "score": -0.007088,
+            "min_dist_A": 2.781
+          },
+          {
+            "resseq": 931,
+            "ordinal": 931,
+            "resname": "TYR",
+            "rank": 1,
+            "n_scored": 170,
+            "pct_rank": 0.59,
+            "score": 0.017094,
+            "min_dist_A": 3.796
+          },
+          {
+            "resseq": 932,
+            "ordinal": 932,
+            "resname": "LEU",
+            "rank": 61,
+            "n_scored": 170,
+            "pct_rank": 35.88,
+            "score": 0.000108,
+            "min_dist_A": 3.1
+          }
+        ],
+        "catalytic_and_gatekeeper": [
+          {
+            "resseq": 882,
+            "ordinal": 882,
+            "resname": "LYS",
+            "rank": 81,
+            "n_scored": 170,
+            "pct_rank": 47.65,
+            "score": -0.00168,
+            "min_dist_A": 4.224
+          },
+          {
+            "resseq": 929,
+            "ordinal": 929,
+            "resname": "MET",
+            "rank": 126,
+            "n_scored": 170,
+            "pct_rank": 74.12,
+            "score": -0.005586,
+            "min_dist_A": 3.571
+          }
+        ],
+        "DFG_motif": [
+          {
+            "resseq": 994,
+            "ordinal": 994,
+            "resname": "ASP",
+            "rank": 17,
+            "n_scored": 170,
+            "pct_rank": 10.0,
+            "score": 0.007282,
+            "min_dist_A": 3.682
+          },
+          {
+            "resseq": 995,
+            "ordinal": 995,
+            "resname": "PHE",
+            "rank": 91,
+            "n_scored": 170,
+            "pct_rank": 53.53,
+            "score": -0.002371,
+            "min_dist_A": 6.8
+          },
+          {
+            "resseq": 996,
+            "ordinal": 996,
+            "resname": "GLY",
+            "rank": 79,
+            "n_scored": 170,
+            "pct_rank": 46.47,
+            "score": -0.001354,
+            "min_dist_A": 6.851
+          }
+        ],
+        "G_loop_and_floor": [
+          {
+            "resseq": 855,
+            "ordinal": 855,
+            "resname": "LEU",
+            "rank": 84,
+            "n_scored": 170,
+            "pct_rank": 49.41,
+            "score": -0.00192,
+            "min_dist_A": 3.711
+          },
+          {
+            "resseq": 863,
+            "ordinal": 863,
+            "resname": "VAL",
+            "rank": 160,
+            "n_scored": 170,
+            "pct_rank": 94.12,
+            "score": -0.010408,
+            "min_dist_A": 3.768
+          },
+          {
+            "resseq": 983,
+            "ordinal": 983,
+            "resname": "LEU",
+            "rank": 77,
+            "n_scored": 170,
+            "pct_rank": 45.29,
+            "score": -0.001192,
+            "min_dist_A": 3.385
+          }
+        ]
+      }
+    }
+  },
+  "hetionet_stage3_and_split_valid": {
+    "drug_coldstart_stage3_params": {
+      "n_folds": 10,
+      "w_additive_mean": 0.28704520915248344,
+      "w_additive_sd": 0.23359025229506863,
+      "w_additive_min": -0.16823725427731404,
+      "w_additive_max": 0.5586591106861977,
+      "c_additive_mean": -0.1925197761722578,
+      "c_additive_min": -0.4127325489633738,
+      "c_additive_max": 0.06325322382451365,
+      "absr_p99_mean": 0.9947389893846184,
+      "absr_max_mean": 1.628664501400435,
+      "base_logit_std_mean": 1.6248409217895805,
+      "residual_std_mean": 0.31876076222145294,
+      "residual_to_base_std_ratio_mean": 0.2029889538940451,
+      "folds": [
+        {
+          "fold": 0,
+          "w_additive": 0.3409711427960997,
+          "c_additive": -0.2301312056462771,
+          "absr_p99_additive": 1.0896767855501557,
+          "absr_max_additive": 1.541480474910549,
+          "base_logit_std": 1.8308433988792883,
+          "residual_std": 0.3489032726748438,
+          "residual_to_base_std_ratio": 0.19056969748937427,
+          "ap_B": 0.6288408525213791,
+          "ap_additive": 0.639747143905077,
+          "ap_bounded": 0.6384174427819427
+        },
+        {
+          "fold": 1,
+          "w_additive": 0.31130102134986243,
+          "c_additive": -0.20436837889075155,
+          "absr_p99_additive": 0.8937704690919639,
+          "absr_max_additive": 1.5149113243917527,
+          "base_logit_std": 1.7937519422614956,
+          "residual_std": 0.31097014345999835,
+          "residual_to_base_std_ratio": 0.17336295846344216,
+          "ap_B": 0.6105908132842586,
+          "ap_additive": 0.6202648156296927,
+          "ap_bounded": 0.6197785780646448
+        },
+        {
+          "fold": 2,
+          "w_additive": 0.224006455008744,
+          "c_additive": -0.15135018605500167,
+          "absr_p99_additive": 0.7524654187581987,
+          "absr_max_additive": 1.3595224929408136,
+          "base_logit_std": 1.5481152652630659,
+          "residual_std": 0.2214657223404118,
+          "residual_to_base_std_ratio": 0.1430550601171024,
+          "ap_B": 0.6715416952284003,
+          "ap_additive": 0.6767801360712931,
+          "ap_bounded": 0.6765619555603991
+        },
+        {
+          "fold": 3,
+          "w_additive": 0.48780466662063915,
+          "c_additive": -0.3502362393756823,
+          "absr_p99_additive": 1.638614250750236,
+          "absr_max_additive": 2.3907649196136083,
+          "base_logit_std": 1.6575516680340752,
+          "residual_std": 0.48438207001587336,
+          "residual_to_base_std_ratio": 0.29222743360414855,
+          "ap_B": 0.5783841137192482,
+          "ap_additive": 0.5925947114285057,
+          "ap_bounded": 0.5910274183905041
+        },
+        {
+          "fold": 4,
+          "w_additive": -0.004518068085190768,
+          "c_additive": 0.001689442091669052,
+          "absr_p99_additive": 0.012962284665999226,
+          "absr_max_additive": 0.02152925690830599,
+          "base_logit_std": 1.778286476536934,
+          "residual_std": 0.004796806675178532,
+          "residual_to_base_std_ratio": 0.0026974319033904576,
+          "ap_B": 0.6284760404003681,
+          "ap_additive": 0.6284111273338748,
+          "ap_bounded": 0.6284110081706011
+        },
+        {
+          "fold": 5,
+          "w_additive": 0.37314880689218743,
+          "c_additive": -0.23068528201785163,
+          "absr_p99_additive": 1.0341066213073986,
+          "absr_max_additive": 1.7653809264486668,
+          "base_logit_std": 1.4830048008895078,
+          "residual_std": 0.33812799902678925,
+          "residual_to_base_std_ratio": 0.22800195847240665,
+          "ap_B": 0.6576978562532002,
+          "ap_additive": 0.6578383079796627,
+          "ap_bounded": 0.6580125585697819
+        },
+        {
+          "fold": 6,
+          "w_additive": 0.20809502976854283,
+          "c_additive": -0.09328212602089694,
+          "absr_p99_additive": 0.5571880788347356,
+          "absr_max_additive": 1.0856769444268886,
+          "base_logit_std": 1.4143410480139964,
+          "residual_std": 0.20215828137098507,
+          "residual_to_base_std_ratio": 0.14293460665293828,
+          "ap_B": 0.6165188705818453,
+          "ap_additive": 0.6217536589142678,
+          "ap_bounded": 0.6222064123758134
+        },
+        {
+          "fold": 7,
+          "w_additive": 0.5586591106861977,
+          "c_additive": -0.3173544606689257,
+          "absr_p99_additive": 1.8175510176168146,
+          "absr_max_additive": 3.0131078298266787,
+          "base_logit_std": 1.280319574432565,
+          "residual_std": 0.5762659600396928,
+          "residual_to_base_std_ratio": 0.4500954070745131,
+          "ap_B": 0.5708730009311037,
+          "ap_additive": 0.5879294143908924,
+          "ap_bounded": 0.587715265832024
+        },
+        {
+          "fold": 8,
+          "w_additive": 0.5392211807650656,
+          "c_additive": -0.4127325489633738,
+          "absr_p99_additive": 1.7033634682813596,
+          "absr_max_additive": 2.8266457286040563,
+          "base_logit_std": 1.7135722488860632,
+          "residual_std": 0.5405080351551746,
+          "residual_to_base_std_ratio": 0.31542763108269356,
+          "ap_B": 0.5735987007749773,
+          "ap_additive": 0.5885142431759967,
+          "ap_bounded": 0.5866273685338279
+        },
+        {
+          "fold": 9,
+          "w_additive": -0.16823725427731404,
+          "c_additive": 0.06325322382451365,
+          "absr_p99_additive": 0.4476914989893214,
+          "absr_max_additive": 0.7676251159330278,
+          "base_logit_std": 1.7486227946988158,
+          "residual_std": 0.16002933145558199,
+          "residual_to_base_std_ratio": 0.0915173540804411,
+          "ap_B": 0.5875406616635932,
+          "ap_additive": 0.5802291119428211,
+          "ap_bounded": 0.57863926304798
+        }
+      ]
+    },
+    "warm_start_split_valid": {
+      "n_folds": 10,
+      "refit_full_auprc_mean": 0.8417957259034061,
+      "refit_half_auprc_mean": 0.8416160608659036,
+      "delta_auprc_mean": -0.00017966503750268536,
+      "refit_full_brier_mean": 0.030706738758830905,
+      "refit_half_brier_mean": 0.03073580966922651,
+      "refit_full_ece_mean": 0.004596648623312787,
+      "refit_half_ece_mean": 0.004825800732588313,
+      "saved_full_brier_mean": 0.03075515027745601,
+      "saved_half_brier_mean": 0.030757234090109616,
+      "saved_full_ece_mean": 0.004704278487572969,
+      "saved_half_ece_mean": 0.004767257123875156,
+      "folds": [
+        {
+          "fold": 0,
+          "saved_full_auprc": 0.8436524344271055,
+          "saved_full_brier": 0.03152749157639382,
+          "saved_full_ece": 0.005883323847002576,
+          "saved_half_brier": 0.03154351201704738,
+          "saved_half_ece": 0.005721684902218326,
+          "refit_full_auprc": 0.8439791532555322,
+          "refit_half_auprc": 0.8436310783485289,
+          "refit_full_auroc": 0.9780553939963411,
+          "refit_half_auroc": 0.9780402906714987,
+          "refit_full_brier": 0.03146586321206736,
+          "refit_half_brier": 0.0315051144017068,
+          "refit_full_ece": 0.005715303680635438,
+          "refit_half_ece": 0.005867014313747222,
+          "T_full": 0.9987670298342136,
+          "T_half": 0.9834148537201011
+        },
+        {
+          "fold": 1,
+          "saved_full_auprc": 0.8484478975991612,
+          "saved_full_brier": 0.02961497284566405,
+          "saved_full_ece": 0.004725983973828614,
+          "saved_half_brier": 0.02962888724532425,
+          "saved_half_ece": 0.004541267053934212,
+          "refit_full_auprc": 0.8491080525713465,
+          "refit_half_auprc": 0.8488390008019395,
+          "refit_full_auroc": 0.9790170409842631,
+          "refit_half_auroc": 0.9789366878174798,
+          "refit_full_brier": 0.02956478284577585,
+          "refit_half_brier": 0.029597851781606534,
+          "refit_full_ece": 0.004422866140710748,
+          "refit_half_ece": 0.004361685999893691,
+          "T_full": 0.9987336933227755,
+          "T_half": 0.9757922308034616
+        },
+        {
+          "fold": 2,
+          "saved_full_auprc": 0.8360267579486682,
+          "saved_full_brier": 0.03104796819390215,
+          "saved_full_ece": 0.003758638032006733,
+          "saved_half_brier": 0.031040855510614338,
+          "saved_half_ece": 0.003945296875063091,
+          "refit_full_auprc": 0.8363500945554583,
+          "refit_half_auprc": 0.8363688863060731,
+          "refit_full_auroc": 0.9768496444203904,
+          "refit_half_auroc": 0.9768483166881446,
+          "refit_full_brier": 0.03100767303777075,
+          "refit_half_brier": 0.031004742299314998,
+          "refit_full_ece": 0.004131609888353897,
+          "refit_half_ece": 0.0041271260130703235,
+          "T_full": 0.9989310302390761,
+          "T_half": 1.0102757933182924
+        },
+        {
+          "fold": 3,
+          "saved_full_auprc": 0.8397971840913163,
+          "saved_full_brier": 0.030632781601498002,
+          "saved_full_ece": 0.005061050494060423,
+          "saved_half_brier": 0.03064442641141917,
+          "saved_half_ece": 0.00509956277517482,
+          "refit_full_auprc": 0.8401831828043338,
+          "refit_half_auprc": 0.8400329721986187,
+          "refit_full_auroc": 0.977052265069385,
+          "refit_half_auroc": 0.9769936114473247,
+          "refit_full_brier": 0.030567795389186195,
+          "refit_half_brier": 0.03062317322998025,
+          "refit_full_ece": 0.004783742637691469,
+          "refit_half_ece": 0.004997018304571583,
+          "T_full": 0.9990102268435817,
+          "T_half": 0.9792664268517983
+        },
+        {
+          "fold": 4,
+          "saved_full_auprc": 0.845204213601076,
+          "saved_full_brier": 0.030568516316416716,
+          "saved_full_ece": 0.0032141659717095806,
+          "saved_half_brier": 0.030559699969823113,
+          "saved_half_ece": 0.0032363111694762928,
+          "refit_full_auprc": 0.8455825508525273,
+          "refit_half_auprc": 0.8452832703431765,
+          "refit_full_auroc": 0.97787480994448,
+          "refit_half_auroc": 0.9778341819524842,
+          "refit_full_brier": 0.03054101170466696,
+          "refit_half_brier": 0.030561005897009483,
+          "refit_full_ece": 0.0037333453142716303,
+          "refit_half_ece": 0.003712877838138301,
+          "T_full": 0.9985022864810249,
+          "T_half": 1.0146650624109672
+        },
+        {
+          "fold": 5,
+          "saved_full_auprc": 0.8417207769166603,
+          "saved_full_brier": 0.030861520650353694,
+          "saved_full_ece": 0.005626893436975294,
+          "saved_half_brier": 0.03086668692056757,
+          "saved_half_ece": 0.005630494129516073,
+          "refit_full_auprc": 0.8424726238173739,
+          "refit_half_auprc": 0.8418408839069209,
+          "refit_full_auroc": 0.9776670065494872,
+          "refit_half_auroc": 0.9775655651052546,
+          "refit_full_brier": 0.030798288467893828,
+          "refit_half_brier": 0.030844676028264722,
+          "refit_full_ece": 0.005408381545590952,
+          "refit_half_ece": 0.005352127885160393,
+          "T_full": 0.998920732938436,
+          "T_half": 0.9927529520178812
+        },
+        {
+          "fold": 6,
+          "saved_full_auprc": 0.8368518084559519,
+          "saved_full_brier": 0.031172894508652193,
+          "saved_full_ece": 0.006384265382102031,
+          "saved_half_brier": 0.031171346051703682,
+          "saved_half_ece": 0.006374818896264316,
+          "refit_full_auprc": 0.8374911855648093,
+          "refit_half_auprc": 0.8373854116896386,
+          "refit_full_auroc": 0.9771780410389765,
+          "refit_half_auroc": 0.9771922251524574,
+          "refit_full_brier": 0.031094084286125808,
+          "refit_half_brier": 0.031111812115309324,
+          "refit_full_ece": 0.006017078578780108,
+          "refit_half_ece": 0.006351957150505937,
+          "T_full": 0.9987164773875308,
+          "T_half": 1.0000741238749415
+        },
+        {
+          "fold": 7,
+          "saved_full_auprc": 0.83280296948223,
+          "saved_full_brier": 0.031216848886835704,
+          "saved_full_ece": 0.003979747240676696,
+          "saved_half_brier": 0.031225757165308277,
+          "saved_half_ece": 0.004428320731693857,
+          "refit_full_auprc": 0.8329887830157593,
+          "refit_half_auprc": 0.8329088829039164,
+          "refit_full_auroc": 0.9754915865947287,
+          "refit_half_auroc": 0.9754707924358513,
+          "refit_full_brier": 0.031175530310377533,
+          "refit_half_brier": 0.031215810737890246,
+          "refit_full_ece": 0.0037717116030061316,
+          "refit_half_ece": 0.004586877500213238,
+          "T_full": 0.9984363129996052,
+          "T_half": 0.9822540467325744
+        },
+        {
+          "fold": 8,
+          "saved_full_auprc": 0.8498825913917055,
+          "saved_full_brier": 0.03011058598469371,
+          "saved_full_ece": 0.0039298495192762435,
+          "saved_half_brier": 0.030110092720328725,
+          "saved_half_ece": 0.003944815201901968,
+          "refit_full_auprc": 0.8498403398835499,
+          "refit_half_auprc": 0.849947422473141,
+          "refit_full_auroc": 0.9782005962390755,
+          "refit_half_auroc": 0.9781960965873475,
+          "refit_full_brier": 0.030102422247569104,
+          "refit_half_brier": 0.030093518070835035,
+          "refit_full_ece": 0.0035821452411321933,
+          "refit_half_ece": 0.0033275093934556073,
+          "T_full": 0.9987183125382607,
+          "T_half": 0.9995010021004989
+        },
+        {
+          "fold": 9,
+          "saved_full_auprc": 0.8399732492449845,
+          "saved_full_brier": 0.0307979222101501,
+          "saved_full_ece": 0.0044788669780915025,
+          "saved_half_brier": 0.030781076888959646,
+          "saved_half_ece": 0.004749999503508606,
+          "refit_full_auprc": 0.8399612927133724,
+          "refit_half_auprc": 0.8399227996870822,
+          "refit_full_auroc": 0.9774935307006107,
+          "refit_half_auroc": 0.9774451546916856,
+          "refit_full_brier": 0.03074993608687564,
+          "refit_half_brier": 0.030800392130347666,
+          "refit_full_ece": 0.0044003016029553,
+          "refit_half_ece": 0.005573812927126829,
+          "T_full": 0.9987278602183952,
+          "T_half": 1.0314818298640023
+        }
+      ]
+    }
+  },
+  "tanimoto_floor_activation_drug_cold": {
+    "tau_0.0": {
+      "comb_all_mean": 0.8112738847580341,
+      "pair_only_all_mean": 0.7507431775778208,
+      "comb_low_sim_mean": 0.6825160304817087,
+      "pair_only_low_sim_mean": 0.608647393936246,
+      "eta_only_all_mean": 0.7608462533838433,
+      "folds": [
+        {
+          "fold": 0,
+          "pair_only_all": 0.7832039613367199,
+          "comb_all": 0.8265851297395157,
+          "eta_only_all": 0.7454710035516244,
+          "n_low_sim": 1915,
+          "pair_only_low_sim": 0.6803785416478437,
+          "comb_low_sim": 0.7283026485697524
+        },
+        {
+          "fold": 1,
+          "pair_only_all": 0.7297703953176874,
+          "comb_all": 0.7915639701244412,
+          "eta_only_all": 0.7503357748176265,
+          "n_low_sim": 1826,
+          "pair_only_low_sim": 0.557556243126743,
+          "comb_low_sim": 0.6284155964659339
+        },
+        {
+          "fold": 2,
+          "pair_only_all": 0.7716916903304734,
+          "comb_all": 0.8331407320757647,
+          "eta_only_all": 0.7925845175573224,
+          "n_low_sim": 1983,
+          "pair_only_low_sim": 0.5973948847224021,
+          "comb_low_sim": 0.6897461366250496
+        },
+        {
+          "fold": 3,
+          "pair_only_all": 0.7314763871548345,
+          "comb_all": 0.7988487508866776,
+          "eta_only_all": 0.7609618039460393,
+          "n_low_sim": 2173,
+          "pair_only_low_sim": 0.6262176905714597,
+          "comb_low_sim": 0.6896905772839006
+        },
+        {
+          "fold": 4,
+          "pair_only_all": 0.7375734537493891,
+          "comb_all": 0.8062308409637712,
+          "eta_only_all": 0.7548781670466036,
+          "n_low_sim": 2015,
+          "pair_only_low_sim": 0.581689609612782,
+          "comb_low_sim": 0.676425193463907
+        }
+      ]
+    },
+    "tau_0.2": {
+      "comb_all_mean": 0.8120287107676966,
+      "pair_only_all_mean": 0.7507431775778208,
+      "comb_low_sim_mean": 0.6829928595092609,
+      "pair_only_low_sim_mean": 0.608647393936246,
+      "eta_only_all_mean": 0.7523347558718809,
+      "folds": [
+        {
+          "fold": 0,
+          "pair_only_all": 0.7832039613367199,
+          "comb_all": 0.8260288049145114,
+          "eta_only_all": 0.7259101719075759,
+          "n_low_sim": 1915,
+          "pair_only_low_sim": 0.6803785416478437,
+          "comb_low_sim": 0.7181340628373437
+        },
+        {
+          "fold": 1,
+          "pair_only_all": 0.7297703953176874,
+          "comb_all": 0.7974110453096647,
+          "eta_only_all": 0.7485434903407624,
+          "n_low_sim": 1826,
+          "pair_only_low_sim": 0.557556243126743,
+          "comb_low_sim": 0.651319921711
+        },
+        {
+          "fold": 2,
+          "pair_only_all": 0.7716916903304734,
+          "comb_all": 0.8331356016859015,
+          "eta_only_all": 0.7836378674131491,
+          "n_low_sim": 1983,
+          "pair_only_low_sim": 0.5973948847224021,
+          "comb_low_sim": 0.6889815490083226
+        },
+        {
+          "fold": 3,
+          "pair_only_all": 0.7314763871548345,
+          "comb_all": 0.7998162638287549,
+          "eta_only_all": 0.7635019257510565,
+          "n_low_sim": 2173,
+          "pair_only_low_sim": 0.6262176905714597,
+          "comb_low_sim": 0.688301553632417
+        },
+        {
+          "fold": 4,
+          "pair_only_all": 0.7375734537493891,
+          "comb_all": 0.8037518380996502,
+          "eta_only_all": 0.7400803239468609,
+          "n_low_sim": 2015,
+          "pair_only_low_sim": 0.581689609612782,
+          "comb_low_sim": 0.6682272103572211
+        }
+      ]
+    },
+    "tau_0.3": {
+      "comb_all_mean": 0.8171135589492948,
+      "pair_only_all_mean": 0.7507431775778208,
+      "comb_low_sim_mean": 0.6798584705155266,
+      "pair_only_low_sim_mean": 0.608647393936246,
+      "eta_only_all_mean": 0.7391224559997132,
+      "folds": [
+        {
+          "fold": 0,
+          "pair_only_all": 0.7832039613367199,
+          "comb_all": 0.8387075202550113,
+          "eta_only_all": 0.7632816049794641,
+          "n_low_sim": 1915,
+          "pair_only_low_sim": 0.6803785416478437,
+          "comb_low_sim": 0.7514593806221113
+        },
+        {
+          "fold": 1,
+          "pair_only_all": 0.7297703953176874,
+          "comb_all": 0.7911404752639243,
+          "eta_only_all": 0.7058853520857287,
+          "n_low_sim": 1826,
+          "pair_only_low_sim": 0.557556243126743,
+          "comb_low_sim": 0.6113775082831674
+        },
+        {
+          "fold": 2,
+          "pair_only_all": 0.7716916903304734,
+          "comb_all": 0.839236480934705,
+          "eta_only_all": 0.7857633026448978,
+          "n_low_sim": 1983,
+          "pair_only_low_sim": 0.5973948847224021,
+          "comb_low_sim": 0.6819207225426812
+        },
+        {
+          "fold": 3,
+          "pair_only_all": 0.7314763871548345,
+          "comb_all": 0.7989129582016368,
+          "eta_only_all": 0.7309864118313343,
+          "n_low_sim": 2173,
+          "pair_only_low_sim": 0.6262176905714597,
+          "comb_low_sim": 0.6876231895600311
+        },
+        {
+          "fold": 4,
+          "pair_only_all": 0.7375734537493891,
+          "comb_all": 0.8175703600911964,
+          "eta_only_all": 0.709695608457141,
+          "n_low_sim": 2015,
+          "pair_only_low_sim": 0.581689609612782,
+          "comb_low_sim": 0.666911551569642
+        }
+      ]
+    }
+  }
+}

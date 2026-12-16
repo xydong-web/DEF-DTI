@@ -14,6 +14,7 @@ The manuscript uses OptimusKG V3.2 for its graph evidence.
 | Train and test a pair model | [Download data](#download-the-benchmark-data) and [train on Davis](#train-and-test-on-davis) | Binary pair labels, compound SMILES, protein sequences, and partition assignments |
 | Fit or score the revised Hetionet decision | [Run the Hetionet decision stage](#run-the-hetionet-decision-stage) | Fold-specific HCA, neighborhood, and KGE inputs |
 | Check the Table 5 numbers | [Recompute Table 5](#recompute-table-5) | The 30 fold metrics included here |
+| Replay manuscript tables, figures & audits | [Manuscript Reproducibility & Release v1.0](#manuscript-reproducibility-analysis-rules-and-audit-artifacts) | `analysis_rules/`, `audit_scripts/`, `reproducibility/`, and Release `v1.0` scores |
 
 Benchmark data, pretrained encoder weights, and trained DEF-DTI checkpoints
 are obtained separately. The synthetic example and Table 5 summary need none
@@ -262,11 +263,34 @@ python scripts/verify_hetionet.py data/revision
 ```
 
 See the [results notes](results/README.md) for provenance and the source
-checksum. End-to-end manuscript replay additionally requires the original
-folds, checkpoint and feature stores (including the archived MoLFormer
-features), graph inputs, and upstream preparation scripts. The included
-metrics, decision code, and historical pair-model templates do not by
-themselves reproduce the other tables or manuscript figures.
+checksum. Exact replay of the pair-level predictor inputs from raw sequences
+additionally requires the archived MoLFormer embedding store and its checksum.
+
+## Manuscript Reproducibility, Analysis Rules, and Audit Artifacts
+
+All analysis rules, zero-retraining diagnostic audits, table/figure regeneration
+scripts, and saved prediction score files supporting the *Advanced Science*
+manuscript (*DEF-DTI: Decision-Level Evidence Factorization for Drug-Target
+Interaction Prediction Across Data Regimes*) are organized as follows:
+
+- [`analysis_rules/`](analysis_rules/): Preregistered analysis rule specifications
+  (`*_rule.json`, `*_erratum_1.json`), SHA-256 checksums (`*.sha256`), and
+  hash-bound chain files (`*_chain.txt`).
+- [`audit_scripts/`](audit_scripts/) and [`audit_results/`](audit_results/):
+  Zero-retraining diagnostic scripts and verified JSON summaries (with
+  `SHA256SUMS.txt`) for Supporting Table S2 Panel B and Supporting Tables S27–S32
+  (including Stage 1 head decomposition, Stage 2 Tanimoto-floor and Stage 3
+  split-validation audits, OpenBabel pH 7.4 protonation sensitivity with
+  monoprotonated metformin `+1`, continuous potency/activity-cliff stratification,
+  1,022-residue truncation, and Figure 7 unrelated-ligand IG negative controls).
+- [`reproducibility/`](reproducibility/): Curated table and figure regeneration
+  scripts (`reproducibility/scripts/`), registered source data CSVs
+  (`reproducibility/source_data/`), and a complete item-by-item map in
+  [`reproducibility/REPRODUCE_TABLES_FIGURES.md`](reproducibility/REPRODUCE_TABLES_FIGURES.md).
+- **Prediction score files (GitHub Release [`v1.0`](https://github.com/xydong-web/DEF-DTI/releases/tag/v1.0))**:
+  All 63 saved validation/test prediction score tables (`scores/*.parquet`,
+  123.77 MB) together with `SCORES_SHA256SUMS.txt` are hosted in
+  `DEF-DTI_Prediction_Scores_Release_v1.0.zip`.
 
 ## Further documentation
 

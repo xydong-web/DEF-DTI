@@ -1,0 +1,12 @@
+registered_utc=2026-11-04T13:41:07Z
+note=Addendum to eh2g_screen_chain.txt: loader correction for the three official-split benchmarks (drugbank, davis, kiba). No TEST file is opened. Features, head, hyper-parameters, gate, scoring and the screen rule (eh2g_screen_rule.json) are unchanged.
+reason_1=Job 670799 (drugbank) failed after 6 s: the registered script reads data/processed/<ds>/molecules.parquet, which does not exist for drugbank (FileNotFoundError).
+reason_2=Audit of the first-pass davis / kiba cells (tag screen1): (a) the entity tables came from data/processed/<ds> and not from the TRAIN+VALID split files that the frozen pipeline uses (wave2_eval.load); ids and sequences are identical, SMILES strings differ (canonical-equal for 63/68 davis and 2040/2065 kiba molecules); (b) z was the first of the five seed runs (n_z_models = 1) whereas the registered final system uses the five-seed mean logit (AP of raw z on VALID: davis 0.8555 -> 0.8809, kiba 0.8474 -> 0.8707 with the five-seed mean, drugbank 0.9419 -> 0.9553).
+state_at_registration=analyze (the formal rule) has not been run and no screen decision exists; the VALID APs of the 20 first-pass cells (tag screen1) had been read before this addendum. These 20 cells are retained unchanged and are reported (sensitivity analysis); no cell is dropped.
+procedure=scripts/scrdti_20261104_eh2g_screen_six.py imports the registered screen script unchanged and replaces only load_dataset and load_z_valid for drugbank / davis / kiba (tables from the split files exactly as wave2_eval.load; z = mean logit of the five seed runs). Cells are run with tag screen1_six.
+primary_analysis=the 18 yamanishi_08 / activation / inhibition cells of tag screen1 plus the 3 official-split cells of tag screen1_six (directory screen1_final); the registered rule is applied unchanged.
+sensitivity_analysis=the same 18 cells plus the first-pass davis / kiba cells of tag screen1 plus the drugbank cell of tag screen1_six (directory screen1_asrun).
+458851a008baeeaaa7c386cacce148cde292f8add08f71d31493c7bdef496483  scripts/scrdti_20261104_eh2g_screen_six.py
+b62130ab7a69af23c4587d1e2e7742d44e8c6b5d789e24a3f68aedac747d1f86  scripts/scrdti_20261104_eh2g_screen.py
+7bccfe68a2112b98810fa87b6043bbb84851f64595416318218f98662a165762  scripts/scrdti_20261101_wave2_eval.py
+7c7a34e73e50d1498f65b0441cb58d10b65d583ac01400ec8b7eb697fdaf17fa  outputs/reports/scrdti_revision_20261104/preregistration/eh2g_screen_rule.json

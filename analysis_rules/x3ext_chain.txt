@@ -1,0 +1,8 @@
+registered_utc=2026-11-04T14:09:28Z
+note=X3 extension (conventional fusion control on the six non-Hetionet benchmarks) registered before its first final run; no TEST file has been opened by this script (dry smoke + VALID-only selftest only).
+7d9660b939e6389f733f34829ea00826a8ecc5ddb0fdb51411dc9800429ca1b3  scripts/scrdti_20261104_fusion_ext.py
+b6ca8b04cb310e48994744207043f19e6ccf8275ebea534a0921af87274605cd  scripts/scrdti_20261103_fusion_control.py
+b62130ab7a69af23c4587d1e2e7742d44e8c6b5d789e24a3f68aedac747d1f86  scripts/scrdti_20261104_eh2g_screen.py
+458851a008baeeaaa7c386cacce148cde292f8add08f71d31493c7bdef496483  scripts/scrdti_20261104_eh2g_screen_six.py
+7bccfe68a2112b98810fa87b6043bbb84851f64595416318218f98662a165762  scripts/scrdti_20261101_wave2_eval.py
+75c1cf2225242713d1c2a238f93a219b5b24df404ca2923c0f6d0a2ca550522d  outputs/reports/scrdti_revision_20261104/preregistration/x3ext_rule.json

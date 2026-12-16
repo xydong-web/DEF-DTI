@@ -1,0 +1,96 @@
+{
+ "rule_id": "scrdti_x3ext_fusion_control_six_20261104",
+ "status": "REGISTERED",
+ "registered_utc": "2026-11-04T14:09:28Z",
+ "registered_before": "any TEST label was read by THIS evaluation. Exposure, disclosed: the TEST sets of the six benchmarks (Yamanishi 08, Activation, Inhibition, DrugBank, Davis, KIBA) have been read by earlier evaluations of the registered final system (stage 2-4 evaluations, X4 / X4b, X7 and the X10 replay), so this is a further look at the same TEST sets; this control reads the TEST set of each task (dataset, regime, fold) once. The recipe (strategies, architectures, training budget, seeds, the rule for choosing the best conventional strategy) is the registered Hetionet recipe (stage5_fusion_rule.json, sha256 ae6ba5b75a11136c...) with the evidence input e replaced by the seven EH2-G features, was fixed before any final run of this script, and was smoke-tested on VALIDATION only (FUSION_SMOKE: 1 epoch, 1 seed, TRAIN subsample of at most 20000 pairs; dry mode and the mode-final selftest, in which VALID stands in for TEST and only the VALID rows of the X10 dump are read, refuse to open any TEST file, TEST label or TEST score; the selftest covered Activation, Inhibition, Yamanishi 08 and DrugBank, the dry smoke Davis and KIBA).",
+ "purpose": "Reviewer comment R4-1 (conventional fusion control) on the six benchmarks other than Hetionet: does the asymmetric, decision-level SCR-DTI system (pair-level logit z, validation-fitted relational evidence, bounded confidence-gated KG-view residual) beat the best conventional fusion of the SAME three input sources under identical training conditions?",
+ "inputs": {
+  "x": "frozen pair-level embeddings from the store the dataset's SCR-DTI pair checkpoints read (outputs/precomputed_public_v16b for Yamanishi 08, Activation, Inhibition, Davis, KIBA; outputs/precomputed_evidti/drugbank_v16r for DrugBank): SMILES 768 + text 768 for the molecule, ESM-2 1280 for the protein",
+  "e": "seven relational-evidence features of the EH2-G screen (rule eh2g_screen_rule.json): C1..C3 of w2.propagation (compound vote, protein vote, two-sided vote; k = 30), log1p partner degree of both sides, maximum kernel similarity of both sides; TRAIN rows: held-out evidence (cold regimes: 10 inner entity groups; warm start and pairwise-random: 10 inner pair folds); VALID / TEST rows: evidence from all TRAIN labels",
+  "k": "[fd, fp, fd*fp] from the DTI-free KGE-v2 entity embeddings (variant A_all_nonDTI); entities without a knowledge-graph node get zeros (after standardising on covered TRAIN entities)"
+ },
+ "strategies": {
+  "pair": "MLP(x) (control without relational inputs; also the compact pair backbone of dec_c)",
+  "early": "early (feature-level) fusion: MLP([x; e; k])",
+  "gated": "symmetric gated fusion: branch encoders for x, e, k (256-d), softmax gate over the concatenated branch states, head on the gated sum",
+  "jointsum": "joint decision-level additive fusion: z = f_x(x) + f_e(e) + f_k(k) trained end-to-end on the summed logit (unbounded, symmetric)",
+  "EHonly": "HistGradientBoosting evidence head on e (no pair-level input)",
+  "dec_c": "asymmetric decision level on the COMPACT backbone: LR stacker on [pair-MLP logit, EH logit] fitted on VALID",
+  "Z": "registered SCR-DTI stage 1 (real pair backbone, pair_only checkpoints), read from the replayed X10 score dump",
+  "R": "registered stage 1 + relational evidence (stage 2), read from the X10 dump",
+  "Final": "registered final system (bounded, confidence-gated KG-view residual), read from the X10 dump"
+ },
+ "training": {
+  "optimizer": "AdamW lr 1e-3 weight decay 1e-4",
+  "batch": 4096,
+  "max_epochs": 12,
+  "early_stopping": "VALID AUPRC, patience 2, best state restored",
+  "dropout": 0.3,
+  "hidden": 512,
+  "branch_out": 256,
+  "seeds": [0, 1, 2],
+  "aggregation": "mean logit over the 3 seeds",
+  "input_standardisation": "per-feature on TRAIN entities / TRAIN pairs",
+  "loss": "BCE on TRAIN pairs (no re-weighting)",
+  "device": "CPU (same code as the GPU recipe)"
+ },
+ "datasets": {
+  "yamanishi_08": {"regimes": ["drug_coldstart", "protein_coldstart", "warm_start"], "folds": "0-9", "confirmation_folds": "1-9"},
+  "activation": {"regimes": ["drug_coldstart", "protein_coldstart", "warm_start"], "folds": "0-4", "confirmation_folds": "1-4"},
+  "inhibition": {"regimes": ["drug_coldstart", "protein_coldstart", "warm_start"], "folds": "0-4", "confirmation_folds": "1-4"},
+  "drugbank": {"regimes": ["official random 8:1:1"], "folds": "0", "confirmation_folds": "0 (single split)"},
+  "davis": {"regimes": ["official random 8:1:1"], "folds": "0", "confirmation_folds": "0 (single split)"},
+  "kiba": {"regimes": ["official random 8:1:1"], "folds": "0", "confirmation_folds": "0 (single split)"}
+ },
+ "development_fold": "0 for the multi-fold datasets (reported, not used for the decision)",
+ "best_conventional_rule": "among early / gated / jointsum, the strategy with the highest mean VALID AUPRC (seed-mean of the best epoch) over the confirmation folds of that dataset and regime - never by TEST",
+ "primary_hypothesis": "H15x (per dataset and regime): the registered system Final has higher TEST AUPRC than the best conventional fusion strategy: mean paired dAUPRC (Final - best conventional) > 0 AND the lower bound of its 95% interval > 0. Multi-fold datasets: t-interval over the confirmation-fold paired deltas. DrugBank / Davis / KIBA (one split): 2.5% quantile of 1000 paired pair-bootstrap replicates of the TEST pairs (seed 20261104).",
+ "criteria": {
+  "direction": "Final - best_conventional",
+  "min_mean_delta_ap": 0.0,
+  "ci": "95%, lower bound > 0"
+ },
+ "decision": {
+  "per_cell": "ASYMMETRIC_DECISION_LEVEL_SUPERIOR if H15x holds in that dataset and regime; otherwise NOT_SUPERIOR (the paper then states that the decision-level system is not better than the best conventional fusion under identical inputs there)",
+  "secondary_non_inferiority": "lower bound of the 95% interval of (Final - best conventional) > -0.01 AUPRC, reported per cell",
+  "no_multiplicity_adjustment": "all cells are reported; the text states in how many of the cells H15x holds"
+ },
+ "secondary_reported_regardless": [
+  "all strategies' TEST AUPRC / AUROC per fold, dataset and regime (Z, R, Final, pair, early, gated, jointsum, EHonly, dec_c)",
+  "paired comparison of R (stage 1 + evidence, without the KG-view residual) versus the best conventional strategy",
+  "VALID AUPRC of every neural strategy",
+  "development fold 0"
+ ],
+ "interpretation_rules": [
+  "a conventional strategy that matches or beats the decision-level system is reported as such, and the claim of superiority is withdrawn for that dataset and regime",
+  "dec_c isolates the fusion strategy from the backbone (compact MLP backbone); Final uses the real SCR-DTI pair backbone; both are reported"
+ ],
+ "known_limitations": [
+  "Final is the registered system, whose pair backbone (HCA pair-level model, 3-5 seeds) is larger than the compact MLP backbone of the conventional arms; the comparison therefore mixes fusion strategy and backbone, and dec_c is reported to separate them",
+  "Z, R and Final are read from the X10 replay dump, which reproduced the registered metrics within 5e-4 in 76 of 93 cell-folds (maximum |dAUPRC| 0.0029, deviations only in the KG-view arms); these replayed values are the registered arm values of this control",
+  "the conventional arms receive the seven EH2-G evidence features, which are richer than the three channels of the registered stage-2 head; this favours the conventional arms",
+  "DrugBank, Davis and KIBA are single official splits: the interval reflects sampling of the TEST pairs only, not training variability",
+  "Activation and Inhibition have 5 folds (4 confirmation folds): the t-interval has 3 degrees of freedom and is wide, so a non-significant delta there is weak evidence of equivalence",
+  "the TEST sets were exposed before (see registered_before)"
+ ],
+ "forbidden": [
+  "changing strategies, architectures, hyper-parameters, seeds, epochs, early stopping or the best-conventional rule after any TEST metric of this rule exists",
+  "dropping folds, regimes or datasets",
+  "fitting any model on TEST",
+  "re-running the final evaluation with modified code (the scripts and the imported modules are hash-bound; a task that failed for infrastructure reasons is re-run once with the identical code and reported as such)"
+ ],
+ "run": {
+  "script": "scripts/scrdti_20261104_fusion_ext.py --mode final --tag x3ext_final",
+  "analysis": "scripts/scrdti_20261104_fusion_ext.py --mode analyze --tag x3ext_final",
+  "jobs": "small CPU jobs on partition egroup (slurm/scrdti_20261104_cpu_small.sbatch), one per dataset and regime (Inhibition: one per fold group)",
+  "outputs": "outputs/reports/scrdti_revision_20261104/x3ext/x3ext_final/"
+ },
+ "scripts": [
+  "scripts/scrdti_20261104_fusion_ext.py",
+  "scripts/scrdti_20261103_fusion_control.py",
+  "scripts/scrdti_20261104_eh2g_screen.py",
+  "scripts/scrdti_20261104_eh2g_screen_six.py",
+  "scripts/scrdti_20261101_wave2_eval.py"
+ ],
+ "artifact_sha256": "see x3ext_rule.sha256 (hash of this file) and x3ext_chain.txt (hashes of the scripts)"
+}

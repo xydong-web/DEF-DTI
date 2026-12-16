@@ -1,0 +1,524 @@
+{
+ "schema": "scrdti_eh2g_test_flags_v1",
+ "threshold": 0.005,
+ "head": "EH7 (arm B7 of the screen): HGB on TRAIN-row held-out evidence, stacked with z on VALID (VALID-only; no TEST file opened)",
+ "script": "scripts/scrdti_20261104_eh2g_test.py --mode flags (merged from the per-regime jobs listed in sources)",
+ "sources": {
+  "flags_fl_activation_drug_coldstart.json": "0edb94b8584add9c25c8fbcc67a9f0d9b26832cfc9ad95fe7036dad34c8bcfbf",
+  "flags_fl_activation_protein_coldstart.json": "09f33567b43bc2ef6bd26e5c4a52eb41cc7344a423381252908245778e982ddb",
+  "flags_fl_activation_warm_start.json": "057da1a25f11c40989f0e68969b49db24ce27c75c90a0739cc478d32e3fe0d34",
+  "flags_fl_inhibition_drug_coldstart.json": "bbbfd92ff75a49a6f811b8b3171e41d26ece692b0765ad178f174fc061f92072",
+  "flags_fl_inhibition_protein_coldstart.json": "97a9374ab6794a36726b4efd4f59e4364f7d873dbb4d00bf55701fad6fd28778",
+  "flags_fl_inhibition_warm_start.json": "1ef8b4b62f9b42eda5948acb363db4f4e7c42c378de636f329e9d58539c5726f",
+  "flags_fl_six.json": "b7ee44d9756bd630f2ae968f8806265d2589cefdbee43235980d3d1bfe511a06",
+  "flags_fl_yamanishi_08_drug_coldstart.json": "225908bd48fffe424ea421e7cde59b5c264b96b572628749a60f82eec98d55a7",
+  "flags_fl_yamanishi_08_protein_coldstart.json": "0e734e3a068ae201bc686b5ef3e375a0a3c8a0780febd8163116728b00e684b0",
+  "flags_fl_yamanishi_08_warm_start.json": "7416fbce66dfa4bca73e259973011275f4fc6365639b17871314b15a0be6ee50"
+ },
+ "cells": {
+  "activation|drug_coldstart|0": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.7645149571926028,
+   "valid_oof_ap_zeh": 0.8256577251021586,
+   "delta": 0.06114276790955586,
+   "n_valid": 1713,
+   "pos_rate": 0.09048453006421482
+  },
+  "activation|drug_coldstart|1": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.7854340561213129,
+   "valid_oof_ap_zeh": 0.8380173125220279,
+   "delta": 0.05258325640071504,
+   "n_valid": 1689,
+   "pos_rate": 0.09532267613972766
+  },
+  "activation|drug_coldstart|2": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.7861291393634571,
+   "valid_oof_ap_zeh": 0.8140117920536216,
+   "delta": 0.027882652690164544,
+   "n_valid": 1702,
+   "pos_rate": 0.0863689776733255
+  },
+  "activation|drug_coldstart|3": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8182015817228169,
+   "valid_oof_ap_zeh": 0.8474331228297516,
+   "delta": 0.02923154110693471,
+   "n_valid": 1686,
+   "pos_rate": 0.09905100830367734
+  },
+  "activation|drug_coldstart|4": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.7596330317930255,
+   "valid_oof_ap_zeh": 0.7991225459790696,
+   "delta": 0.03948951418604407,
+   "n_valid": 1776,
+   "pos_rate": 0.0884009009009009
+  },
+  "activation|protein_coldstart|0": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.5486449780220686,
+   "valid_oof_ap_zeh": 0.6129148703870886,
+   "delta": 0.06426989236502001,
+   "n_valid": 1621,
+   "pos_rate": 0.10610734114743985
+  },
+  "activation|protein_coldstart|1": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.6101201139610862,
+   "valid_oof_ap_zeh": 0.7301047115416502,
+   "delta": 0.11998459758056401,
+   "n_valid": 1587,
+   "pos_rate": 0.10649023314429741
+  },
+  "activation|protein_coldstart|2": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.4914797654413794,
+   "valid_oof_ap_zeh": 0.6274008006184326,
+   "delta": 0.13592103517705323,
+   "n_valid": 1754,
+   "pos_rate": 0.11174458380843785
+  },
+  "activation|protein_coldstart|3": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.46798006478818555,
+   "valid_oof_ap_zeh": 0.5784750288861132,
+   "delta": 0.1104949640979277,
+   "n_valid": 1647,
+   "pos_rate": 0.07407407407407407
+  },
+  "activation|protein_coldstart|4": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.5386250319781238,
+   "valid_oof_ap_zeh": 0.6536549333535552,
+   "delta": 0.11502990137543134,
+   "n_valid": 1694,
+   "pos_rate": 0.10743801652892562
+  },
+  "activation|warm_start|0": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.7989874963497282,
+   "valid_oof_ap_zeh": 0.8938211901948327,
+   "delta": 0.09483369384510454,
+   "n_valid": 1683,
+   "pos_rate": 0.0885323826500297
+  },
+  "activation|warm_start|1": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.804942355201749,
+   "valid_oof_ap_zeh": 0.8999968946429926,
+   "delta": 0.09505453944124365,
+   "n_valid": 1683,
+   "pos_rate": 0.08496732026143791
+  },
+  "activation|warm_start|2": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.7335464941585054,
+   "valid_oof_ap_zeh": 0.870073562918286,
+   "delta": 0.1365270687597806,
+   "n_valid": 1683,
+   "pos_rate": 0.0843731431966726
+  },
+  "activation|warm_start|3": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.7674469921367721,
+   "valid_oof_ap_zeh": 0.8926431900691534,
+   "delta": 0.12519619793238124,
+   "n_valid": 1684,
+   "pos_rate": 0.09085510688836104
+  },
+  "activation|warm_start|4": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.7755053021178636,
+   "valid_oof_ap_zeh": 0.9037514321624813,
+   "delta": 0.1282461300446177,
+   "n_valid": 1684,
+   "pos_rate": 0.08966745843230403
+  },
+  "davis|official|0": {
+   "enabled": false,
+   "valid_oof_ap_z": 0.8789907303929974,
+   "valid_oof_ap_zeh": 0.879165286939808,
+   "delta": 0.0001745565468106447,
+   "n_valid": 2577,
+   "pos_rate": 0.27939464493597205
+  },
+  "drugbank|official|0": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.9550024604063142,
+   "valid_oof_ap_zeh": 0.9746872580509603,
+   "delta": 0.019684797644646146,
+   "n_valid": 3283,
+   "pos_rate": 0.4907097167225099
+  },
+  "inhibition|drug_coldstart|0": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8727334160125627,
+   "valid_oof_ap_zeh": 0.9218170185057851,
+   "delta": 0.04908360249322241,
+   "n_valid": 18299,
+   "pos_rate": 0.09464998087327177
+  },
+  "inhibition|drug_coldstart|1": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8630627977670333,
+   "valid_oof_ap_zeh": 0.9033435526064115,
+   "delta": 0.04028075483937821,
+   "n_valid": 18553,
+   "pos_rate": 0.09087479113889937
+  },
+  "inhibition|drug_coldstart|2": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8857128734245614,
+   "valid_oof_ap_zeh": 0.9254250700051141,
+   "delta": 0.039712196580552694,
+   "n_valid": 18501,
+   "pos_rate": 0.09313010107561753
+  },
+  "inhibition|drug_coldstart|3": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8720570680282679,
+   "valid_oof_ap_zeh": 0.9144515474730769,
+   "delta": 0.04239447944480901,
+   "n_valid": 18547,
+   "pos_rate": 0.0871299940691217
+  },
+  "inhibition|drug_coldstart|4": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8763018269030548,
+   "valid_oof_ap_zeh": 0.9149347941640288,
+   "delta": 0.03863296726097398,
+   "n_valid": 18467,
+   "pos_rate": 0.09303081171820003
+  },
+  "inhibition|protein_coldstart|0": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.6568329598797653,
+   "valid_oof_ap_zeh": 0.7486717005862144,
+   "delta": 0.09183874070644904,
+   "n_valid": 18393,
+   "pos_rate": 0.08269450334366335
+  },
+  "inhibition|protein_coldstart|1": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.6123304627115922,
+   "valid_oof_ap_zeh": 0.6710819670068502,
+   "delta": 0.058751504295257995,
+   "n_valid": 18815,
+   "pos_rate": 0.1029497741163965
+  },
+  "inhibition|protein_coldstart|2": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.7686342016322449,
+   "valid_oof_ap_zeh": 0.8252186438826988,
+   "delta": 0.05658444225045389,
+   "n_valid": 19035,
+   "pos_rate": 0.12004202784344628
+  },
+  "inhibition|protein_coldstart|3": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.6625511835970779,
+   "valid_oof_ap_zeh": 0.7301338153302758,
+   "delta": 0.0675826317331979,
+   "n_valid": 19034,
+   "pos_rate": 0.10365661447935273
+  },
+  "inhibition|protein_coldstart|4": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8005084918725885,
+   "valid_oof_ap_zeh": 0.865630832085287,
+   "delta": 0.06512234021269847,
+   "n_valid": 18556,
+   "pos_rate": 0.10902134080620823
+  },
+  "inhibition|warm_start|0": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8941597825645441,
+   "valid_oof_ap_zeh": 0.954715166529599,
+   "delta": 0.06055538396505489,
+   "n_valid": 18528,
+   "pos_rate": 0.08981001727115717
+  },
+  "inhibition|warm_start|1": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.9000635751267584,
+   "valid_oof_ap_zeh": 0.9497716007067052,
+   "delta": 0.0497080255799468,
+   "n_valid": 18528,
+   "pos_rate": 0.09132124352331607
+  },
+  "inhibition|warm_start|2": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8884184169644976,
+   "valid_oof_ap_zeh": 0.9439610693084203,
+   "delta": 0.05554265234392264,
+   "n_valid": 18528,
+   "pos_rate": 0.09132124352331607
+  },
+  "inhibition|warm_start|3": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8879745164458843,
+   "valid_oof_ap_zeh": 0.9484220693717157,
+   "delta": 0.06044755292583137,
+   "n_valid": 18528,
+   "pos_rate": 0.08711139896373057
+  },
+  "inhibition|warm_start|4": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.9020844201842622,
+   "valid_oof_ap_zeh": 0.9492463888125267,
+   "delta": 0.047161968628264495,
+   "n_valid": 18528,
+   "pos_rate": 0.09061960276338514
+  },
+  "kiba|official|0": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8705615238873374,
+   "valid_oof_ap_zeh": 0.8773704022237847,
+   "delta": 0.006808878336447277,
+   "n_valid": 11634,
+   "pos_rate": 0.1945160735774454
+  },
+  "yamanishi_08|drug_coldstart|0": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.5842481474100282,
+   "valid_oof_ap_zeh": 0.6303822198309427,
+   "delta": 0.046134072420914496,
+   "n_valid": 5046,
+   "pos_rate": 0.08680142687277051
+  },
+  "yamanishi_08|drug_coldstart|1": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.6643235705362913,
+   "valid_oof_ap_zeh": 0.6942164239515981,
+   "delta": 0.029892853415306786,
+   "n_valid": 5041,
+   "pos_rate": 0.08510216226939099
+  },
+  "yamanishi_08|drug_coldstart|2": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.6636513104248221,
+   "valid_oof_ap_zeh": 0.6717171505364201,
+   "delta": 0.008065840111598055,
+   "n_valid": 5003,
+   "pos_rate": 0.09434339396362183
+  },
+  "yamanishi_08|drug_coldstart|3": {
+   "enabled": false,
+   "valid_oof_ap_z": 0.5739834792915148,
+   "valid_oof_ap_zeh": 0.5771979268270719,
+   "delta": 0.003214447535557108,
+   "n_valid": 5140,
+   "pos_rate": 0.1132295719844358
+  },
+  "yamanishi_08|drug_coldstart|4": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.7218072067383665,
+   "valid_oof_ap_zeh": 0.7343584652967812,
+   "delta": 0.012551258558414657,
+   "n_valid": 5081,
+   "pos_rate": 0.09446959259988191
+  },
+  "yamanishi_08|drug_coldstart|5": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.4727755444488476,
+   "valid_oof_ap_zeh": 0.515215939270108,
+   "delta": 0.042440394821260385,
+   "n_valid": 5013,
+   "pos_rate": 0.08098942748852982
+  },
+  "yamanishi_08|drug_coldstart|6": {
+   "enabled": false,
+   "valid_oof_ap_z": 0.5727332093607747,
+   "valid_oof_ap_zeh": 0.5507544030170963,
+   "delta": -0.021978806343678325,
+   "n_valid": 4923,
+   "pos_rate": 0.06439163111923624
+  },
+  "yamanishi_08|drug_coldstart|7": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.6641605292479268,
+   "valid_oof_ap_zeh": 0.6708372077528808,
+   "delta": 0.0066766785049540145,
+   "n_valid": 5336,
+   "pos_rate": 0.12443778110944528
+  },
+  "yamanishi_08|drug_coldstart|8": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.5360240713785359,
+   "valid_oof_ap_zeh": 0.5652734853087943,
+   "delta": 0.029249413930258372,
+   "n_valid": 5135,
+   "pos_rate": 0.09892891918208374
+  },
+  "yamanishi_08|drug_coldstart|9": {
+   "enabled": false,
+   "valid_oof_ap_z": 0.7625786260491053,
+   "valid_oof_ap_zeh": 0.7637147168838564,
+   "delta": 0.00113609083475108,
+   "n_valid": 5073,
+   "pos_rate": 0.09363295880149813
+  },
+  "yamanishi_08|protein_coldstart|0": {
+   "enabled": false,
+   "valid_oof_ap_z": 0.9108793095167007,
+   "valid_oof_ap_zeh": 0.9129312572489022,
+   "delta": 0.00205194773220152,
+   "n_valid": 5054,
+   "pos_rate": 0.09081915314602296
+  },
+  "yamanishi_08|protein_coldstart|1": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8912832731834467,
+   "valid_oof_ap_zeh": 0.9152413383861546,
+   "delta": 0.023958065202707934,
+   "n_valid": 4967,
+   "pos_rate": 0.07912220656331789
+  },
+  "yamanishi_08|protein_coldstart|2": {
+   "enabled": false,
+   "valid_oof_ap_z": 0.9126869425659726,
+   "valid_oof_ap_zeh": 0.9140700286261293,
+   "delta": 0.0013830860601566908,
+   "n_valid": 5052,
+   "pos_rate": 0.09699129057798891
+  },
+  "yamanishi_08|protein_coldstart|3": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8855031314500962,
+   "valid_oof_ap_zeh": 0.8982742441635417,
+   "delta": 0.012771112713445554,
+   "n_valid": 4996,
+   "pos_rate": 0.09067253803042434
+  },
+  "yamanishi_08|protein_coldstart|4": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.9149188974363146,
+   "valid_oof_ap_zeh": 0.921748000291335,
+   "delta": 0.006829102855020364,
+   "n_valid": 5088,
+   "pos_rate": 0.08235062893081761
+  },
+  "yamanishi_08|protein_coldstart|5": {
+   "enabled": false,
+   "valid_oof_ap_z": 0.8942411997386311,
+   "valid_oof_ap_zeh": 0.8977580560023141,
+   "delta": 0.0035168562636829215,
+   "n_valid": 4947,
+   "pos_rate": 0.08732565191024863
+  },
+  "yamanishi_08|protein_coldstart|6": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.9223591951604181,
+   "valid_oof_ap_zeh": 0.9281108328249376,
+   "delta": 0.005751637664519471,
+   "n_valid": 5053,
+   "pos_rate": 0.0860874727884425
+  },
+  "yamanishi_08|protein_coldstart|7": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8887865209309629,
+   "valid_oof_ap_zeh": 0.8941501016419793,
+   "delta": 0.005363580711016391,
+   "n_valid": 5044,
+   "pos_rate": 0.08683584456780333
+  },
+  "yamanishi_08|protein_coldstart|8": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.8041765587341241,
+   "valid_oof_ap_zeh": 0.8148101014928684,
+   "delta": 0.010633542758744285,
+   "n_valid": 5111,
+   "pos_rate": 0.10311093719428684
+  },
+  "yamanishi_08|protein_coldstart|9": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.853734584876065,
+   "valid_oof_ap_zeh": 0.8642273259605782,
+   "delta": 0.010492741084513146,
+   "n_valid": 5026,
+   "pos_rate": 0.08296856346995622
+  },
+  "yamanishi_08|warm_start|0": {
+   "enabled": false,
+   "valid_oof_ap_z": 0.9430520817896574,
+   "valid_oof_ap_zeh": 0.9474495503150121,
+   "delta": 0.00439746852535472,
+   "n_valid": 5076,
+   "pos_rate": 0.09062253743104808
+  },
+  "yamanishi_08|warm_start|1": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.9547596225468155,
+   "valid_oof_ap_zeh": 0.9608300424258327,
+   "delta": 0.0060704198790172414,
+   "n_valid": 5076,
+   "pos_rate": 0.09278959810874704
+  },
+  "yamanishi_08|warm_start|2": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.9201983600277758,
+   "valid_oof_ap_zeh": 0.9360973110674486,
+   "delta": 0.01589895103967287,
+   "n_valid": 5076,
+   "pos_rate": 0.08983451536643026
+  },
+  "yamanishi_08|warm_start|3": {
+   "enabled": false,
+   "valid_oof_ap_z": 0.944772698567636,
+   "valid_oof_ap_zeh": 0.9487619337615676,
+   "delta": 0.003989235193931573,
+   "n_valid": 5076,
+   "pos_rate": 0.08431836091410559
+  },
+  "yamanishi_08|warm_start|4": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.9370119308602216,
+   "valid_oof_ap_zeh": 0.9426610487369479,
+   "delta": 0.005649117876726284,
+   "n_valid": 5076,
+   "pos_rate": 0.08924349881796691
+  },
+  "yamanishi_08|warm_start|5": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.9581573897022294,
+   "valid_oof_ap_zeh": 0.9661321612656164,
+   "delta": 0.007974771563386995,
+   "n_valid": 5076,
+   "pos_rate": 0.08963750985027581
+  },
+  "yamanishi_08|warm_start|6": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.9445463678836776,
+   "valid_oof_ap_zeh": 0.9500752881052682,
+   "delta": 0.005528920221590572,
+   "n_valid": 5076,
+   "pos_rate": 0.1008668242710796
+  },
+  "yamanishi_08|warm_start|7": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.948016001819035,
+   "valid_oof_ap_zeh": 0.9570142780434497,
+   "delta": 0.008998276224414736,
+   "n_valid": 5076,
+   "pos_rate": 0.09475965327029157
+  },
+  "yamanishi_08|warm_start|8": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.9394369614084919,
+   "valid_oof_ap_zeh": 0.9468844890878412,
+   "delta": 0.007447527679349308,
+   "n_valid": 5076,
+   "pos_rate": 0.08904649330181245
+  },
+  "yamanishi_08|warm_start|9": {
+   "enabled": true,
+   "valid_oof_ap_z": 0.9511671888842519,
+   "valid_oof_ap_zeh": 0.9595122743463474,
+   "delta": 0.008345085462095558,
+   "n_valid": 5076,
+   "pos_rate": 0.097123719464145
+  }
+ }
+}
