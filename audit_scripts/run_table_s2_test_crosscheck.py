@@ -3,7 +3,7 @@
 """Zero-retraining held-out TEST-split confirmation cross-check for Table S2 (Panel B).
 
 Reuses the exact frozen Stage 1 pair logits (eh2g_test/pass_B/scores/) and the exact
-7-feature label-neighborhood constructor (scrdti_20261104_eh2g_screen.py) to evaluate
+7-feature label-neighborhood constructor (DEF-DTI EH2-G screen helper) to evaluate
 feature-group ablations and 5-seed train-label permutation placebos on the held-out
 TEST split of all confirmation folds (Yamanishi 08 folds 1-9; Activation/Inhibition
 folds 1-4). Zero neural retraining; read-only access to all upstream artifacts.
@@ -13,6 +13,8 @@ from __future__ import annotations
 import json
 import sys
 import time
+import os
+import importlib
 from pathlib import Path
 
 import numpy as np
@@ -24,12 +26,14 @@ from sklearn.metrics import average_precision_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-FUSED = Path("/nfs/home/fragenmgr/code/SMHDTI/fused_s3_project")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+FUSED = Path(os.environ.get("DEFDTI_WORK_ROOT", "."))
 sys.path.insert(0, str(FUSED / "scripts"))
-import scrdti_20261104_eh2g_screen as g  # noqa: E402
+_HELPER_MOD = os.environ.get("DEFDTI_EH2G_MODULE", "defdti_eh2g_screen")
+g = importlib.import_module(_HELPER_MOD) if (FUSED / "scripts" / f"{_HELPER_MOD}.py").exists() else None
 
-SCORES_DIR = FUSED / "outputs/reports/scrdti_revision_20261104/eh2g_test/pass_B/scores"
-OUT_DIR = Path("/nfs/home/fragenmgr/code/SMHDTI/runs/defdti_minor_rev_20261215/audit_results")
+SCORES_DIR = Path(os.environ.get("DEFDTI_SCORES_DIR", str(REPO_ROOT / "results/scores")))
+OUT_DIR = Path(os.environ.get("DEFDTI_AUDIT_OUT", str(REPO_ROOT / "audit_results")))
 
 PERM_SEEDS = (3001, 3002, 3003, 3004, 3005)
 ARMS = {

@@ -6,7 +6,14 @@ from pathlib import Path
 
 import pandas as pd
 
-from smhdti.reporting import classify_metric_delta
+def classify_metric_delta(metric_name: str, delta: float, tolerance: float = 0.01) -> str:
+    """Classify reproduced-minus-published metric delta against a symmetric tolerance."""
+    _ = metric_name
+    if delta >= tolerance:
+        return "above_published"
+    if delta <= -tolerance:
+        return "below_published"
+    return "within_tolerance"
 
 PathLike = str | Path
 

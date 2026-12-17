@@ -2,11 +2,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping
+from typing import TYPE_CHECKING, Any, Mapping
 
 import torch
 
-from defdti.model import DEFDTI
+if TYPE_CHECKING:
+    from defdti.model import DEFDTI
 
 
 @dataclass(frozen=True)

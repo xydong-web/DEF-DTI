@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E2 expansion aggregator (2026-11-06; VALIDATION only): fold-level and cell-level contrasts of the seven-feature EH2-G mechanism study.
 
-Reads outputs/reports/scrdti_revision_20261106/e2_expansion/{ablation,permutation}/*; for every (dataset, regime, fold):
+Reads outputs/reports/defdti_e2_expansion/{ablation,permutation}/*; for every (dataset, regime, fold):
   AUPRC of the eight ablation arms (VALID entity-grouped OOF), mean over the null seeds of the two placebo arms (TRAIN labels permuted before the vote features are built);
   contrasts  full7 - z_only | full7 - degree2 | votes_plus_degree5 - degree2 | degree2 - z_only | votes3 - z_only | full7 - full7_placebo | votes_plus_degree5 - votes_degree_placebo5
 Cell level: mean over the confirmation folds (fold >= 1) with a 95% t interval over folds, the number of positive folds; fold 0 (development fold) reported separately.
@@ -13,15 +13,16 @@ import glob
 import json
 import sys
 import time
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy import stats
 
-ROOT = Path(__file__).resolve().parents[1]
-E2 = ROOT / "outputs/reports/scrdti_revision_20261106/e2_expansion"
-OLD = ROOT / "outputs/reports/scrdti_revision_20261105"
+ROOT = Path(os.environ.get("DEFDTI_WORK_ROOT", str(Path(__file__).resolve().parents[2])))
+E2 = Path(os.environ.get("DEFDTI_E2_DIR", str(ROOT / "outputs/reports/defdti_e2_expansion")))
+OLD = Path(os.environ.get("DEFDTI_E2_BASELINE_DIR", str(ROOT / "outputs/reports/defdti_e2_baseline")))
 OUT = E2 / "analysis"
 CONTRASTS = {
     "full7_minus_z": ("full7", "z_only"),
@@ -71,7 +72,7 @@ def main():
         rows.append(r)
     cell = pd.DataFrame(rows)
     cell.to_csv(OUT / "e2_cell_summary.csv", index=False)
-    summ = {"n_cells": int(len(cell)), "n_fold_rows": int(len(fold)), "script": "scripts/scrdti_20261106_e2_aggregate.py", "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    summ = {"n_cells": int(len(cell)), "n_fold_rows": int(len(fold)), "script": "reproducibility/scripts/defdti_20261106_e2_aggregate.py", "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     for c in cols:
         summ[f"cells_with_interval_above_zero__{c}"] = int((cell[c + "_lo"] > 0).sum())
         summ[f"cells_with_interval_below_zero__{c}"] = int((cell[c + "_hi"] < 0).sum())

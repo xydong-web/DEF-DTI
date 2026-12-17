@@ -10,12 +10,15 @@ on (A) the organic AD panel drugs x 12 targets and
 """
 from __future__ import annotations
 import gc, json, os, sys
+import os
+import shutil
 from pathlib import Path
 
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
-ROOT = Path("/nfs/home/fragenmgr/code/SMHDTI/fused_s3_project")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("DEFDTI_WORK_ROOT", "."))
 sys.path.insert(0, str(ROOT / "src"))
 sys.modules.setdefault("numexpr", None)
 sys.modules.setdefault("bottleneck", None)
@@ -38,7 +41,7 @@ from smhdti.cli.predict_multitask import adapt_init_state_for_multitask_model
 from smhdti.models.task_conditioned_moe import TaskConditionedMoEPairModel
 from smhdti.utils import load_yaml
 
-OUT = Path("/nfs/home/fragenmgr/code/SMHDTI/runs/defdti_minor_rev_20261215/audit_results/tier2_c_protonation_sens.json")
+OUT = Path(os.environ.get("DEFDTI_AUDIT_OUT", str(REPO_ROOT / "audit_results"))) / "tier2_c_protonation_sens.json"
 SEEDS = (42, 43, 44)
 
 
@@ -71,7 +74,7 @@ def protonate_ph74(smi: str) -> tuple[str, int]:
     neu = canonical_neutral(smi)
     clean_env = {k: v for k, v in os.environ.items() if k != "LD_LIBRARY_PATH"}
     r = subprocess.run(
-        ["/nfs/home/fragenmgr/miniconda3/bin/obabel", "-ismi", "-ocan", "-p", "7.4"],
+        [os.environ.get("OBABEL_BIN") or shutil.which("obabel") or "obabel", "-ismi", "-ocan", "-p", "7.4"],
         input=neu + "\n",
         capture_output=True,
         text=True,
@@ -113,8 +116,8 @@ def score_pairs_with_custom_embeddings(
     mids = frame["molecule_id"].astype(str).tolist()
     for seed in SEEDS:
         name = f"hetionet_drug_coldstart_fold{fold}_pair_only_trainseed{seed}"
-        cfgp = ROOT / f"configs/generated/scrdti_revision_20261101/{name}.yaml"
-        ckpt = ROOT / f"outputs/reports/scrdti_revision_20261101/models/{name}/multitask_best.pt"
+        cfgp = ROOT / f"configs/generated/defdti_checkpoint_20261101/{name}.yaml"
+        ckpt = ROOT / f"outputs/reports/defdti_checkpoint_20261101/models/{name}/multitask_best.pt"
         cfg = load_yaml(cfgp)
         ds = PrecomputedMultimodalDataset(
             manifest_path=None,
@@ -182,7 +185,7 @@ def main():
     stored_smiles = parse_embedding_store_payload(torch.load(ROOT / "outputs/precomputed_public_v16b/smiles.pt", map_location="cpu", weights_only=False))[0]
     stored_text = parse_embedding_store_payload(torch.load(ROOT / "outputs/precomputed_public_v16b/text.pt", map_location="cpu", weights_only=False))[0]
 
-    ad_scores = pd.read_csv(ROOT / "outputs/reports/scrdti_revision_20261103/ad_panel/ad_panel_scores.csv")
+    ad_scores = pd.read_csv(ROOT / "outputs/reports/defdti_checkpoint_20261103/ad_panel/ad_panel_scores.csv")
     ad_manifest = pd.read_parquet(ROOT / "outputs/reports/manuscript_provenance_recovery_v1/ad_case/ad_panel_candidate_manifest.parquet")
     drug_folds = ad_scores.dropna(subset=["fold"]).groupby("molecule_id")["fold"].first().to_dict()
     drug_names = ad_manifest.groupby("molecule_id")["drug"].first().to_dict()

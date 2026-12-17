@@ -110,5 +110,5 @@ The command validates ten folds per regime and computes the mean and sample
 standard deviation. See [the results notes](../results/README.md) for
 provenance and the printed Table 5 values. The three pairwise-random
 benchmarks and the remaining entity-aware benchmarks use separate split and
-support recipes. The legacy `configs/paper/` templates do not reproduce those
+support recipes. The legacy `configs/legacy_pair_model/` templates do not reproduce those
 revised results.

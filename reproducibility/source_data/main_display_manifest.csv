@@ -1,9 +1,0 @@
-display_id,kind,title,status,claim_ids,reason
-figure1,main_figure,SCR-DTI architecture and evidence flow,BLOCKED_MODEL_FREEZE,C01,v16r config/checkpoint mismatch blocks the definitive architecture panel
-table1,main_table,Pairwise-random benchmark comparison,BLOCKED_PROVENANCE,C02;C03;C04;C07,v16r claims and row-level baseline joins are unresolved
-table2,main_table,Warm-start and cold-start global comparison,BLOCKED_PROVENANCE,C07;C08,mixed historical protocols lack one frozen row-level artifact chain
-figure2,main_figure,Global AUPR effect summary,BLOCKED_PROVENANCE,C02;C03;C04;C07,effect sizes require frozen Table 1/Table 2 baseline definitions
-figure3,main_figure,Component contribution and confidence-margin behaviour,BLOCKED_PROVENANCE,C08;C09,ablation and mechanism rows lack unique config/checkpoint/prediction joins
-table3,main_table,Strict Hetionet robustness and calibration,READY,C05;C06,five-fold edge-removal and calibration chains are hash-bound and frozen
-figure4,main_figure,Direct-edge-removed prediction and independent calibration,READY,C05;C06,five-fold edge-removal and calibration chains are hash-bound and frozen
-figure5,main_figure,Illustrative disease-centred candidate prioritization,BLOCKED_PROVENANCE,C11,AD candidate score lineage and external evidence mapping remain unresolved

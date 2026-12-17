@@ -5,9 +5,11 @@ matches outputs.binary_logits within < 1e-4 on every batch. Zero retraining.
 """
 from __future__ import annotations
 import gc, hashlib, json, sys
+import os
 from pathlib import Path
 
-ROOT = Path("/nfs/home/fragenmgr/code/SMHDTI/fused_s3_project")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("DEFDTI_WORK_ROOT", "."))
 sys.path.insert(0, str(ROOT / "src"))
 sys.modules.setdefault("numexpr", None)
 sys.modules.setdefault("bottleneck", None)
@@ -23,7 +25,7 @@ from smhdti.cli.predict_multitask import adapt_init_state_for_multitask_model
 from smhdti.models.task_conditioned_moe import TaskConditionedMoEPairModel
 from smhdti.utils import load_yaml
 
-OUT = Path("/nfs/home/fragenmgr/code/SMHDTI/runs/defdti_minor_rev_20261215/audit_results/tier2_a_head_decomp.json")
+OUT = Path(os.environ.get("DEFDTI_AUDIT_OUT", str(REPO_ROOT / "audit_results"))) / "tier2_a_head_decomp.json"
 
 
 def sha256_file(p: Path) -> str:
@@ -184,10 +186,10 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("Tier 2-A device:", device, flush=True)
     regimes = [
-        ("Hetionet_warm_fold0", "scrdti_revision_20261102", "hetionet_warm_start_fold0_pair_only"),
-        ("Hetionet_compound_disjoint_fold0", "scrdti_revision_20261101", "hetionet_drug_coldstart_fold0_pair_only"),
-        ("Activation_compound_disjoint_fold0", "scrdti_revision_20261102", "activation_drug_coldstart_fold0_pair_only"),
-        ("Inhibition_target_disjoint_fold0", "scrdti_revision_20261102", "inhibition_protein_coldstart_fold0_pair_only"),
+        ("Hetionet_warm_fold0", "defdti_checkpoint_20261102", "hetionet_warm_start_fold0_pair_only"),
+        ("Hetionet_compound_disjoint_fold0", "defdti_checkpoint_20261101", "hetionet_drug_coldstart_fold0_pair_only"),
+        ("Activation_compound_disjoint_fold0", "defdti_checkpoint_20261102", "activation_drug_coldstart_fold0_pair_only"),
+        ("Inhibition_target_disjoint_fold0", "defdti_checkpoint_20261102", "inhibition_protein_coldstart_fold0_pair_only"),
     ]
     out = {"device": str(device), "regimes": []}
     for label, rev, pref in regimes:

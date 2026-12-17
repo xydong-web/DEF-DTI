@@ -1,43 +1,48 @@
-# Historical pair-model architecture
+# DEF-DTI Architecture
 
-This document describes the architecture used by the historical pair-model
-checkpoints. For the revised DEF-DTI decision stage, see [the Hetionet
-workflow](DEF_DTI.md).
+**DEF-DTI** (*Decision-Level Evidence Factorization for Drug–Target Interaction
+Prediction Across Data Regimes*) separates heterogeneous biomedical evidence
+into three explicit decision stages rather than mixing them into one joint
+feature bottleneck:
 
-## 1. Pair-semantic evidence
+## Stage 1 — Pair-Level Semantic Evidence (`src/defdti/model.py`, `src/defdti/defdti_pair.py`)
 
-Offline MoLFormer, MolT5, and ESM-2 pooled vectors are projected into a common
-space and L2-normalized. HCA first conditions the two molecular views on the
-protein representation and then forms a pair token over the active modality
-tokens. The pair logit is the sum of a direct molecule-protein head and an HCA
-pair-token head.
+- Offline pooled embeddings from **MoLFormer**, **MolT5**, and **ESM-2** are
+  projected into a shared normalized space (`_projection_mlp`, L2-normalized).
+- `HierarchicalCrossAttention` (HCA) conditions the molecular views on the
+  protein representation and forms a fused pair token over active modality
+  tokens (manuscript Eqs. 6–8).
+- The frozen pair-level logit sums the direct molecule–protein head
+  (`PairSemanticHead`, `f_main`) and the HCA pair-token head (`hca_logit_head`,
+  `f_pair`, Eq. 9). Across folds, `z` is averaged over training seeds 42, 43,
+  and 44 via `load_pair_predictor` (`use_graph_context=False`,
+  `use_kge_refinement=False`).
 
-The release keeps the historical projector and HCA topology required for paper
-checkpoint compatibility, but exposes it as the paper-facing `DEFDTI` API.
+## Stage 2 — Training-Label Neighborhood Support (`src/defdti/defdti.py`)
 
-## 2. Independent graph-context support
+- Complementary relational support is derived strictly from training-split
+  labels without leaking validation or test edges:
+  - Across the six non-Hetionet benchmarks: a 7-feature label-neighborhood
+    histogram gradient-boosting head (`EH2-G`) combined with `z`.
+  - On Hetionet: a 16-channel relational support vector (`g0..g15`, warm-start)
+    or `eh` tree logit (compound-/target-disjoint), combined with `z` via a
+    validation-fitted `C=0.5` standardized logistic combiner (`fit_base`).
 
-When graph context is available, a dedicated linear support head maps the graph
-feature vector to a logit `z_ctx`. The base decision is
+## Stage 3 — Coverage-Masked Additive Linear KGE Residual & Calibration (`src/defdti/defdti.py`, `src/defdti/calibration.py`)
 
-`z_base = z_pair + z_ctx`.
+- For pairs whose compound and protein endpoints both map to the direct-edge-removed
+  knowledge graph (OptimusKG V3.2, excluding direct and inverse compound–protein
+  edges), a validation-fitted linear residual `r = m_kge * (w * s_std + b)` is
+  added to the fixed Stage 2 base logit (`fit_hetionet_residual`, `predict`;
+  disabled in Hetionet target-disjoint mode per pre-registered coverage gating).
+- Post-hoc temperature scaling (`fit_temperature`, `apply_temperature`) fits a
+  single scalar temperature `T_cal` on the validation split to calibrate final
+  probabilities without altering ranking order.
 
-Availability masks force `z_ctx = 0` when graph input is missing. Historical
-development code also contained graph adapters and graph-expert branches; those
-are not part of this clean release path.
+## Historical Checkpoint Compatibility (`src/defdti/compat/`)
 
-## 3. Confidence-margin KGE refinement
-
-The KGE score is standardized with training-partition statistics. A learned
-adapter and calibration network form a candidate residual. Its influence is
-scaled by
-
-`g = mask * sigmoid(b - |z_base| / T)`
-
-and then bounded:
-
-`r = L * tanh(shrink * g * candidate / L)`.
-
-The final logit is `z = z_base + r`. The gate is a deterministic confidence
-proxy based on the base-logit margin, not an epistemic-uncertainty estimate.
-
+For reproducibility with earlier development checkpoints, optional Round-1
+neural heads (`GraphContextSupport`, `ConfidenceMarginKGERefinement`) and the
+legacy key-mapping loader (`load_legacy_checkpoint`) are isolated under
+`src/defdti/compat/` (`legacy.py`, `legacy_heads.py`) and disabled in the
+published DEF-DTI Stage 1–3 pipeline.

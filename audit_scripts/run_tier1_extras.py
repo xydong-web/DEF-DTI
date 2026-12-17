@@ -7,9 +7,11 @@
 """
 from __future__ import annotations
 import json, sys
+import os
 from pathlib import Path
 
-ROOT = Path("/nfs/home/fragenmgr/code/SMHDTI/fused_s3_project")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("DEFDTI_WORK_ROOT", "."))
 sys.path.insert(0, str(ROOT / "src"))
 sys.modules.setdefault("numexpr", None)
 sys.modules.setdefault("bottleneck", None)
@@ -26,7 +28,7 @@ from rdkit import Chem, DataStructs
 from rdkit.Chem import AllChem
 from smhdti.encoders.precomputed import parse_embedding_store_payload
 
-OUT = Path("/nfs/home/fragenmgr/code/SMHDTI/runs/defdti_minor_rev_20261215/audit_results/tier1_extras.json")
+OUT = Path(os.environ.get("DEFDTI_AUDIT_OUT", str(REPO_ROOT / "audit_results"))) / "tier1_extras.json"
 
 
 def ece_score(y, p, n_bins=15):
@@ -116,7 +118,7 @@ def audit_figure7_canonical_residues():
 
 
 def audit_hetionet_stage3_and_split_valid():
-    cold_dir = ROOT / "outputs/reports/scrdti_revision_20261103/stage5_kgview/final_final1"
+    cold_dir = Path(os.environ.get("DEFDTI_HET_COLD_DIR", str(ROOT / "outputs/reports/defdti_archive/stage5_kgview/final_final1")))
     cold_folds = []
     for f in range(10):
         tj = cold_dir / f"task_drug_coldstart_fold{f}.json"
@@ -156,7 +158,7 @@ def audit_hetionet_stage3_and_split_valid():
         "folds": cold_folds,
     }
 
-    warm_dir = ROOT / "outputs/reports/scrdti_revision_20261103/x10/scores"
+    warm_dir = Path(os.environ.get("DEFDTI_HET_WARM_DIR", str(ROOT / "outputs/reports/defdti_archive/x10/scores")))
     warm_rows = []
     rng = np.random.default_rng(20261215)
     for f in range(10):
@@ -353,7 +355,7 @@ def audit_tanimoto_floor_activation():
             tr = pd.read_parquet(sp_dir / f"train_fold_{f}.parquet")
             va = pd.read_parquet(sp_dir / f"valid_fold_{f}.parquet")
             te = pd.read_parquet(sp_dir / f"test_fold_{f}.parquet")
-            sc = pd.read_parquet(ROOT / f"outputs/reports/scrdti_revision_20261104/eh2g_test/pass_B/scores/activation__drug_coldstart__fold{f}.parquet")
+            sc = pd.read_parquet(Path(os.environ.get("DEFDTI_SCORES_DIR", str(REPO_ROOT / "results/scores"))) / f"activation__drug_coldstart__fold{f}.parquet")
             sc_va = sc[sc["split"] == "valid"].merge(va[["molecule_id", "protein_id", "label"]], on=["molecule_id", "protein_id", "label"])
             sc_te = sc[sc["split"] == "test"].merge(te[["molecule_id", "protein_id", "label"]], on=["molecule_id", "protein_id", "label"])
             z_col = "z_ens" if "z_ens" in sc.columns else ("z_pair" if "z_pair" in sc.columns else "Z")

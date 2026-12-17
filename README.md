@@ -179,9 +179,9 @@ For exact replay, use the archived feature store and encoder revisions.
 ### 3. Train, predict, and evaluate
 
 ```bash
-defdti train --config configs/paper/davis.yaml \
+defdti train --config configs/legacy_pair_model/davis.yaml \
   --data data/prepared/davis_pairs.npz --output runs/davis/checkpoint.pt --device cuda
-defdti predict-pairs --config configs/paper/davis.yaml \
+defdti predict-pairs --config configs/legacy_pair_model/davis.yaml \
   --data data/prepared/davis_pairs.npz --checkpoint runs/davis/checkpoint.pt \
   --output runs/davis/test_predictions.csv --split 2 --device cuda
 defdti evaluate --predictions runs/davis/test_predictions.csv
@@ -196,7 +196,7 @@ AUROC, thresholded metrics at 0.5, and probability calibration metrics.
 Retain the configuration, random seed, feature revisions, checkpoint, and
 predictions with each run.
 
-The [historical pair-model templates](configs/paper/README.md) show the
+The [historical pair-model templates](configs/legacy_pair_model/README.md) show the
 configuration layout for all seven datasets. The intramodel graph branch
 in those templates is separate from the revised decision stage below.
 
@@ -283,10 +283,13 @@ Interaction Prediction Across Data Regimes*) are organized as follows:
   split-validation audits, OpenBabel pH 7.4 protonation sensitivity with
   monoprotonated metformin `+1`, continuous potency/activity-cliff stratification,
   1,022-residue truncation, and Figure 7 unrelated-ligand IG negative controls).
-- [`reproducibility/`](reproducibility/): Curated table and figure regeneration
-  scripts (`reproducibility/scripts/`), registered source data CSVs
-  (`reproducibility/source_data/`), and a complete item-by-item map in
+- [`reproducibility/`](reproducibility/): Standalone table builders
+  (`reproducibility/scripts/`), Figure 3 / Supporting Fig. S4 registered source
+  data CSVs (`reproducibility/source_data/`), and a complete item-by-item map in
   [`reproducibility/REPRODUCE_TABLES_FIGURES.md`](reproducibility/REPRODUCE_TABLES_FIGURES.md).
+- **Clear separation of current vs. legacy compatibility modules**:
+  - *Published DEF-DTI core*: `src/defdti/model.py` (Stage 1 HCA), `src/defdti/defdti_pair.py`, `src/defdti/defdti.py` (Stages 2-3), `src/defdti/calibration.py`, `src/defdti/graph_control.py`, `audit_scripts/`, `audit_results/`, `analysis_rules/`, and Release `v1.0`.
+  - *Historical checkpoint compatibility*: `src/defdti/compat/` (`legacy.py`, `legacy_heads.py`) and `configs/legacy_pair_model/` (retained solely for backward-compatible checkpoint loading and unit tests).
 - **Prediction score files (GitHub Release [`v1.0`](https://github.com/xydong-web/DEF-DTI/releases/tag/v1.0))**:
   All 63 saved validation/test prediction score tables (`scores/*.parquet`,
   123.77 MB) together with `SCORES_SHA256SUMS.txt` are hosted in

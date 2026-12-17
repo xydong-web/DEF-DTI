@@ -1,3 +1,19 @@
+"""Stage 1 DEF-DTI Pair-Level Semantic Predictor (Hierarchical Cross-Attention).
+
+This module defines the Stage 1 neural pair-level architecture described in
+Section 4 (Eqs. 5-9) of the published DEF-DTI manuscript:
+  - Modality projectors (``_projection_mlp``) for pooled MoLFormer, MolT5, and ESM-2 embeddings,
+  - ``HierarchicalCrossAttention`` (HCA) conditioned pair token construction,
+  - ``PairSemanticHead`` (direct molecule-protein MLP) + ``hca_logit_head`` (pair-token MLP),
+  - ``DEFDTI`` public PyTorch module (used in pair-only mode via :mod:`defdti.defdti_pair`).
+
+Published Stage 2 (training-label neighborhood combiner) and Stage 3
+(coverage-masked additive linear KGE residual + validation temperature scaling)
+are implemented in :mod:`defdti.defdti` and :mod:`defdti.calibration`.
+Optional historical neural heads retained solely for Round-1 checkpoint
+compatibility live in :mod:`defdti.compat.legacy_heads`.
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -6,6 +22,13 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
+from defdti.compat.legacy_heads import (
+    AuxiliaryScoreAdapter,
+    ConfidenceMarginKGERefinement,
+    FusionCalibrationHead,
+    GraphContextSupport,
+    build_pair_features,
+)
 from defdti.config import ModelConfig
 
 
@@ -16,7 +39,7 @@ def _projection_mlp(
     mid_dim: int,
     dropout: float,
 ) -> nn.Sequential:
-    """Projector topology used by the paper-facing DEF-DTI representation path."""
+    """Projector topology used by the Stage 1 DEF-DTI representation path."""
 
     return nn.Sequential(
         nn.Linear(input_dim, hidden_dim),
@@ -30,23 +53,8 @@ def _projection_mlp(
     )
 
 
-def build_pair_features(
-    molecule_features: torch.Tensor,
-    protein_features: torch.Tensor,
-) -> torch.Tensor:
-    return torch.cat(
-        [
-            molecule_features,
-            protein_features,
-            torch.abs(molecule_features - protein_features),
-            molecule_features * protein_features,
-        ],
-        dim=-1,
-    )
-
-
 class HierarchicalCrossAttention(nn.Module):
-    """Hierarchical pooled-token molecular-protein interaction module."""
+    """Hierarchical pooled-token molecular-protein interaction module (Eqs. 6-8)."""
 
     def __init__(
         self,
@@ -131,6 +139,8 @@ class HierarchicalCrossAttention(nn.Module):
 
 
 class PairSemanticHead(nn.Module):
+    """Direct molecule-protein pair-logit head f_main (Eq. 9)."""
+
     def __init__(
         self,
         dim: int,
@@ -157,193 +167,6 @@ class PairSemanticHead(nn.Module):
         return self.net(torch.cat([molecule_features, protein_features], dim=-1)).squeeze(-1)
 
 
-class GraphContextSupport(nn.Module):
-    """Independent additive support logit from graph-context features."""
-
-    def __init__(self, graph_dim: int) -> None:
-        super().__init__()
-        self.logit_head = nn.Linear(graph_dim, 1, bias=False)
-        nn.init.xavier_uniform_(self.logit_head.weight)
-
-    def forward(
-        self,
-        graph_context: torch.Tensor | None,
-        available: torch.Tensor,
-        *,
-        reference: torch.Tensor,
-    ) -> torch.Tensor:
-        if graph_context is None:
-            return torch.zeros_like(reference)
-        graph_context = graph_context.to(device=reference.device, dtype=reference.dtype)
-        return self.logit_head(graph_context).squeeze(-1) * available
-
-
-def _zero_init_last_linear(module: nn.Module) -> None:
-    for layer in reversed(list(module.modules())):
-        if isinstance(layer, nn.Linear):
-            nn.init.zeros_(layer.weight)
-            if layer.bias is not None:
-                nn.init.zeros_(layer.bias)
-            return
-
-
-class AuxiliaryScoreAdapter(nn.Module):
-    def __init__(
-        self,
-        pair_feature_dim: int,
-        hidden_dim: int,
-        initial_scale: float,
-        dropout: float,
-        gate_bias: float,
-    ) -> None:
-        super().__init__()
-        input_dim = pair_feature_dim + 2
-        self.base_scale = nn.Parameter(torch.tensor(float(initial_scale), dtype=torch.float32))
-        self.residual = nn.Sequential(
-            nn.Linear(input_dim, hidden_dim),
-            nn.GELU(),
-            nn.LayerNorm(hidden_dim),
-            nn.Dropout(dropout),
-            nn.Linear(hidden_dim, hidden_dim // 2),
-            nn.GELU(),
-            nn.LayerNorm(hidden_dim // 2),
-            nn.Dropout(dropout),
-            nn.Linear(hidden_dim // 2, 1),
-        )
-        self.gate = nn.Sequential(
-            nn.Linear(input_dim, hidden_dim),
-            nn.GELU(),
-            nn.LayerNorm(hidden_dim),
-            nn.Dropout(dropout),
-            nn.Linear(hidden_dim, hidden_dim // 2),
-            nn.GELU(),
-            nn.LayerNorm(hidden_dim // 2),
-            nn.Dropout(dropout),
-            nn.Linear(hidden_dim // 2, 1),
-        )
-        _zero_init_last_linear(self.residual)
-        _zero_init_last_linear(self.gate)
-        last = self.gate[-1]
-        assert isinstance(last, nn.Linear)
-        nn.init.constant_(last.bias, gate_bias)
-
-    def forward(
-        self,
-        pair_features: torch.Tensor,
-        score: torch.Tensor,
-        mask: torch.Tensor,
-    ) -> tuple[torch.Tensor, torch.Tensor]:
-        inputs = torch.cat(
-            [pair_features, score.unsqueeze(-1), mask.unsqueeze(-1)], dim=-1
-        )
-        gate = torch.sigmoid(self.gate(inputs).squeeze(-1)) * mask
-        residual = self.residual(inputs).squeeze(-1)
-        return gate * (self.base_scale * score + residual), gate
-
-
-class FusionCalibrationHead(nn.Module):
-    def __init__(self, pair_feature_dim: int, hidden_dim: int, dropout: float) -> None:
-        super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(pair_feature_dim + 7, hidden_dim),
-            nn.GELU(),
-            nn.LayerNorm(hidden_dim),
-            nn.Dropout(dropout),
-            nn.Linear(hidden_dim, hidden_dim // 2),
-            nn.GELU(),
-            nn.LayerNorm(hidden_dim // 2),
-            nn.Dropout(dropout),
-            nn.Linear(hidden_dim // 2, 1),
-        )
-        _zero_init_last_linear(self.net)
-
-    def forward(
-        self,
-        pair_features: torch.Tensor,
-        base_logits: torch.Tensor,
-        kge_component: torch.Tensor,
-        kge_gate: torch.Tensor,
-        normalized_kge: torch.Tensor,
-    ) -> torch.Tensor:
-        zero = torch.zeros_like(base_logits)
-        inputs = torch.cat(
-            [
-                pair_features,
-                base_logits.unsqueeze(-1),
-                zero.unsqueeze(-1),
-                kge_component.unsqueeze(-1),
-                zero.unsqueeze(-1),
-                kge_gate.unsqueeze(-1),
-                zero.unsqueeze(-1),
-                normalized_kge.unsqueeze(-1),
-            ],
-            dim=-1,
-        )
-        return self.net(inputs).squeeze(-1)
-
-
-class ConfidenceMarginKGERefinement(nn.Module):
-    def __init__(self, config: ModelConfig) -> None:
-        super().__init__()
-        pair_dim = int(config.projection_dim) * 4
-        self.adapter = AuxiliaryScoreAdapter(
-            pair_feature_dim=pair_dim,
-            hidden_dim=config.kge_hidden_dim,
-            initial_scale=config.kge_initial_scale,
-            dropout=config.kge_dropout,
-            gate_bias=config.kge_adapter_gate_bias,
-        )
-        self.calibration = FusionCalibrationHead(
-            pair_feature_dim=pair_dim,
-            hidden_dim=config.kge_hidden_dim,
-            dropout=config.kge_dropout,
-        )
-        self.register_buffer("norm_mean", torch.tensor(float(config.kge_norm_mean)))
-        self.register_buffer("norm_std", torch.tensor(float(config.kge_norm_std)))
-        self.norm_min_std = float(config.kge_norm_min_std)
-        self.residual_shrink = float(config.kge_residual_shrink)
-        self.residual_bound = float(config.kge_residual_bound)
-        self.margin_bias = float(config.confidence_margin_bias)
-        self.margin_temperature = max(float(config.confidence_margin_temperature), 1e-6)
-
-    def confidence_gate(
-        self,
-        base_logits: torch.Tensor,
-        available: torch.Tensor,
-    ) -> torch.Tensor:
-        logits = self.margin_bias - base_logits.abs() / self.margin_temperature
-        return torch.sigmoid(logits) * available
-
-    def bound_residual(self, residual: torch.Tensor) -> torch.Tensor:
-        bound = max(self.residual_bound, 1e-8)
-        return bound * torch.tanh(residual / bound)
-
-    def forward(
-        self,
-        base_logits: torch.Tensor,
-        molecule_features: torch.Tensor,
-        protein_features: torch.Tensor,
-        kge_score: torch.Tensor | None,
-        available: torch.Tensor,
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        if kge_score is None:
-            zero = torch.zeros_like(base_logits)
-            return base_logits, zero, zero
-        kge_score = kge_score.to(device=base_logits.device, dtype=base_logits.dtype).view(-1)
-        std = self.norm_std.to(base_logits).clamp_min(self.norm_min_std)
-        normalized = (kge_score - self.norm_mean.to(base_logits)) / std
-        pair_features = build_pair_features(molecule_features, protein_features)
-        component, adapter_gate = self.adapter(pair_features, normalized, available)
-        calibration = self.calibration(
-            pair_features, base_logits, component, adapter_gate, normalized
-        )
-        candidate = (component + calibration) * available
-        confidence_gate = self.confidence_gate(base_logits, available)
-        post_gate = candidate * confidence_gate * self.residual_shrink
-        bounded = self.bound_residual(post_gate)
-        return base_logits + bounded, bounded, confidence_gate
-
-
 @dataclass
 class DEFDTIOutput:
     logits: torch.Tensor
@@ -358,10 +181,13 @@ class DEFDTIOutput:
 
 
 class DEFDTI(nn.Module):
-    """Paper-facing DEF-DTI predictor.
+    """Stage 1 DEF-DTI neural pair-level predictor.
 
-    Inputs are offline pooled molecular/text/protein embeddings. Optional graph
-    context and KGE scores enter only through their explicitly separated paths.
+    Inputs are offline pooled MoLFormer (``smiles_emb``), MolT5 (``text_emb``),
+    and ESM-2 (``protein_emb``) representations. For the published DEF-DTI
+    pipeline, run in pair-only mode (``use_graph_context=False``,
+    ``use_kge_refinement=False``, see :func:`defdti.defdti_pair.load_pair_predictor`)
+    and pass the frozen ``pair_logit`` to Stage 2-3 in :mod:`defdti.defdti`.
     """
 
     def __init__(self, config: ModelConfig | None = None) -> None:
@@ -416,6 +242,7 @@ class DEFDTI(nn.Module):
             if cfg.use_hca
             else None
         )
+        # Optional Round-1 checkpoint-compatibility heads (disabled in Stage 1 DEF-DTI)
         self.graph_context = (
             GraphContextSupport(cfg.graph_context_dim) if cfg.use_graph_context else None
         )
@@ -502,3 +329,15 @@ class DEFDTI(nn.Module):
             pair_repr=F.normalize(pair_repr, dim=-1),
         )
 
+
+__all__ = [
+    "AuxiliaryScoreAdapter",
+    "ConfidenceMarginKGERefinement",
+    "DEFDTI",
+    "DEFDTIOutput",
+    "FusionCalibrationHead",
+    "GraphContextSupport",
+    "HierarchicalCrossAttention",
+    "PairSemanticHead",
+    "build_pair_features",
+]

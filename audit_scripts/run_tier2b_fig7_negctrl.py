@@ -10,9 +10,11 @@ contact enrichment@10 / precision@10 / AUROC for true vs unrelated vs differenti
 """
 from __future__ import annotations
 import gc, json, sys
+import os
 from pathlib import Path
 
-ROOT = Path("/nfs/home/fragenmgr/code/SMHDTI/fused_s3_project")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("DEFDTI_WORK_ROOT", "."))
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 sys.modules.setdefault("numexpr", None)
 sys.modules.setdefault("bottleneck", None)
@@ -30,7 +32,7 @@ from smhdti.utils import load_yaml
 from export_residue_attribution_from_model import _binary_logit_tensor_for_batch
 
 F7 = ROOT / "outputs/reports/residue_attribution/figure7_current_model_20261114"
-OUT = Path("/nfs/home/fragenmgr/code/SMHDTI/runs/defdti_minor_rev_20261215/audit_results/tier2_b_fig7_negctrl.json")
+OUT = Path(os.environ.get("DEFDTI_AUDIT_OUT", str(REPO_ROOT / "audit_results"))) / "tier2_b_fig7_negctrl.json"
 SEEDS = (42, 43, 44)
 
 
@@ -94,8 +96,8 @@ def compute_ig_for_pairs(target_pid: str, fold: int, mol_rows: pd.DataFrame, tok
 
     for seed in SEEDS:
         name = f"hetionet_drug_coldstart_fold{fold}_pair_only_trainseed{seed}"
-        cfgp = ROOT / f"configs/generated/scrdti_revision_20261101/{name}.yaml"
-        ckpt = ROOT / f"outputs/reports/scrdti_revision_20261101/models/{name}/multitask_best.pt"
+        cfgp = ROOT / f"configs/generated/defdti_checkpoint_20261101/{name}.yaml"
+        ckpt = ROOT / f"outputs/reports/defdti_checkpoint_20261101/models/{name}/multitask_best.pt"
         cfg = load_yaml(cfgp)
         ds = PrecomputedMultimodalDataset(
             manifest_path=None,

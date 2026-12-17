@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import glob
 import json
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -10,9 +11,10 @@ from sklearn.metrics import average_precision_score, roc_auc_score, brier_score_
 from rdkit import Chem, DataStructs
 from rdkit.Chem import AllChem
 
-ROOT = Path("/nfs/home/fragenmgr/code/SMHDTI/fused_s3_project")
-OUT = Path("/nfs/home/fragenmgr/code/SMHDTI/runs/defdti_minor_rev_20261215/audit_results/tier1_results.json")
-score_dir = ROOT / "outputs/reports/scrdti_revision_20261104/eh2g_test/pass_B/scores"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("DEFDTI_WORK_ROOT", "."))
+OUT = Path(os.environ.get("DEFDTI_AUDIT_OUT", str(REPO_ROOT / "audit_results"))) / "tier1_results.json"
+score_dir = Path(os.environ.get("DEFDTI_SCORES_DIR", str(REPO_ROOT / "results/scores")))
 
 def sigmoid(x):
     x = np.asarray(x, dtype=float)

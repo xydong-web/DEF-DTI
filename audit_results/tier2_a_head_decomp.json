@@ -25,7 +25,7 @@
       "seeds": [
         {
           "seed": 42,
-          "checkpoint": "outputs/reports/scrdti_revision_20261102/models/hetionet_warm_start_fold0_pair_only_trainseed42/multitask_best.pt",
+          "checkpoint": "outputs/reports/defdti_checkpoint_20261102/models/hetionet_warm_start_fold0_pair_only_trainseed42/multitask_best.pt",
           "checkpoint_sha256": "66b478b31a728fbc",
           "n_test": 54937,
           "n_pos": 5124,
@@ -48,7 +48,7 @@
         },
         {
           "seed": 43,
-          "checkpoint": "outputs/reports/scrdti_revision_20261102/models/hetionet_warm_start_fold0_pair_only_trainseed43/multitask_best.pt",
+          "checkpoint": "outputs/reports/defdti_checkpoint_20261102/models/hetionet_warm_start_fold0_pair_only_trainseed43/multitask_best.pt",
           "checkpoint_sha256": "ccc2907ec2b59133",
           "n_test": 54937,
           "n_pos": 5124,
@@ -71,7 +71,7 @@
         },
         {
           "seed": 44,
-          "checkpoint": "outputs/reports/scrdti_revision_20261102/models/hetionet_warm_start_fold0_pair_only_trainseed44/multitask_best.pt",
+          "checkpoint": "outputs/reports/defdti_checkpoint_20261102/models/hetionet_warm_start_fold0_pair_only_trainseed44/multitask_best.pt",
           "checkpoint_sha256": "d492469536a7f4e3",
           "n_test": 54937,
           "n_pos": 5124,
@@ -118,7 +118,7 @@
       "seeds": [
         {
           "seed": 42,
-          "checkpoint": "outputs/reports/scrdti_revision_20261101/models/hetionet_drug_coldstart_fold0_pair_only_trainseed42/multitask_best.pt",
+          "checkpoint": "outputs/reports/defdti_checkpoint_20261101/models/hetionet_drug_coldstart_fold0_pair_only_trainseed42/multitask_best.pt",
           "checkpoint_sha256": "0980cddab871162b",
           "n_test": 54699,
           "n_pos": 4494,
@@ -141,7 +141,7 @@
         },
         {
           "seed": 43,
-          "checkpoint": "outputs/reports/scrdti_revision_20261101/models/hetionet_drug_coldstart_fold0_pair_only_trainseed43/multitask_best.pt",
+          "checkpoint": "outputs/reports/defdti_checkpoint_20261101/models/hetionet_drug_coldstart_fold0_pair_only_trainseed43/multitask_best.pt",
           "checkpoint_sha256": "1d6926fb4779128e",
           "n_test": 54699,
           "n_pos": 4494,
@@ -164,7 +164,7 @@
         },
         {
           "seed": 44,
-          "checkpoint": "outputs/reports/scrdti_revision_20261101/models/hetionet_drug_coldstart_fold0_pair_only_trainseed44/multitask_best.pt",
+          "checkpoint": "outputs/reports/defdti_checkpoint_20261101/models/hetionet_drug_coldstart_fold0_pair_only_trainseed44/multitask_best.pt",
           "checkpoint_sha256": "24ccf9666765dc0c",
           "n_test": 54699,
           "n_pos": 4494,
@@ -211,7 +211,7 @@
       "seeds": [
         {
           "seed": 42,
-          "checkpoint": "outputs/reports/scrdti_revision_20261102/models/activation_drug_coldstart_fold0_pair_only_trainseed42/multitask_best.pt",
+          "checkpoint": "outputs/reports/defdti_checkpoint_20261102/models/activation_drug_coldstart_fold0_pair_only_trainseed42/multitask_best.pt",
           "checkpoint_sha256": "7c3676298fb26eff",
           "n_test": 4151,
           "n_pos": 363,
@@ -234,7 +234,7 @@
         },
         {
           "seed": 43,
-          "checkpoint": "outputs/reports/scrdti_revision_20261102/models/activation_drug_coldstart_fold0_pair_only_trainseed43/multitask_best.pt",
+          "checkpoint": "outputs/reports/defdti_checkpoint_20261102/models/activation_drug_coldstart_fold0_pair_only_trainseed43/multitask_best.pt",
           "checkpoint_sha256": "feee77377920e1c4",
           "n_test": 4151,
           "n_pos": 363,
@@ -257,7 +257,7 @@
         },
         {
           "seed": 44,
-          "checkpoint": "outputs/reports/scrdti_revision_20261102/models/activation_drug_coldstart_fold0_pair_only_trainseed44/multitask_best.pt",
+          "checkpoint": "outputs/reports/defdti_checkpoint_20261102/models/activation_drug_coldstart_fold0_pair_only_trainseed44/multitask_best.pt",
           "checkpoint_sha256": "5d6413bae71995a8",
           "n_test": 4151,
           "n_pos": 363,
@@ -304,7 +304,7 @@
       "seeds": [
         {
           "seed": 42,
-          "checkpoint": "outputs/reports/scrdti_revision_20261102/models/inhibition_protein_coldstart_fold0_pair_only_trainseed42/multitask_best.pt",
+          "checkpoint": "outputs/reports/defdti_checkpoint_20261102/models/inhibition_protein_coldstart_fold0_pair_only_trainseed42/multitask_best.pt",
           "checkpoint_sha256": "26fc98be9160fe8d",
           "n_test": 46835,
           "n_pos": 4344,
@@ -327,7 +327,7 @@
         },
         {
           "seed": 43,
-          "checkpoint": "outputs/reports/scrdti_revision_20261102/models/inhibition_protein_coldstart_fold0_pair_only_trainseed43/multitask_best.pt",
+          "checkpoint": "outputs/reports/defdti_checkpoint_20261102/models/inhibition_protein_coldstart_fold0_pair_only_trainseed43/multitask_best.pt",
           "checkpoint_sha256": "2fb57d6d92ec4943",
           "n_test": 46835,
           "n_pos": 4344,
@@ -350,7 +350,7 @@
         },
         {
           "seed": 44,
-          "checkpoint": "outputs/reports/scrdti_revision_20261102/models/inhibition_protein_coldstart_fold0_pair_only_trainseed44/multitask_best.pt",
+          "checkpoint": "outputs/reports/defdti_checkpoint_20261102/models/inhibition_protein_coldstart_fold0_pair_only_trainseed44/multitask_best.pt",
           "checkpoint_sha256": "31e85827bc295c0f",
           "n_test": 46835,
           "n_pos": 4344,

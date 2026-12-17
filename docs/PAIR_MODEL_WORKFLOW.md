@@ -1,3 +1,9 @@
+> **Note (Legacy Pair-Model CLI Reference):** This page documents the optional
+> end-to-end neural CLI (`defdti train` / `configs/legacy_pair_model/`) retained
+> for checkpoint backward compatibility. For the published DEF-DTI three-stage
+> decision factorization, see [docs/ARCHITECTURE.md](ARCHITECTURE.md) and
+> [docs/DEF_DTI.md](DEF_DTI.md).
+
 # Pair models and feature workflows
 
 This guide covers feature extraction, the historical pair-model training
@@ -103,7 +109,7 @@ feature extraction and verify that the held-out compounds or targets do not
 occur in the training partition. The release does not infer entity-disjoint
 splits from an arbitrary CSV.
 
-The YAML files under `configs/paper/` configure the training run; they do not
+The YAML files under `configs/legacy_pair_model/` configure the training run; they do not
 generate or include split assignments. Match the YAML to the dataset and
 regime, and retain the split manifest alongside the CSV.
 
@@ -144,13 +150,13 @@ Choose the configuration matching the benchmark and split regime:
 ```bash
 # Example: Davis pairwise-random
 defdti train \
-  --config configs/paper/davis.yaml \
+  --config configs/legacy_pair_model/davis.yaml \
   --data data/davis_features.npz \
   --output runs/davis/checkpoint.pt \
   --device cuda
 
 defdti predict-pairs \
-  --config configs/paper/davis.yaml \
+  --config configs/legacy_pair_model/davis.yaml \
   --data data/davis_features.npz \
   --checkpoint runs/davis/checkpoint.pt \
   --output runs/davis/test_predictions.csv \
@@ -174,16 +180,16 @@ defdti calibrate \
   --output runs/davis/test_calibrated.csv
 ```
 
-Repeat the same sequence with the relevant files under `configs/paper/`:
+Repeat the same sequence with the relevant files under `configs/legacy_pair_model/`:
 
 ```text
-configs/paper/drugbank.yaml
-configs/paper/davis.yaml
-configs/paper/kiba.yaml
-configs/paper/yamanishi08/{warm_start,compound_disjoint,target_disjoint}.yaml
-configs/paper/hetionet/{warm_start,strict_direct_edge_removed,compound_disjoint,target_disjoint}.yaml
-configs/paper/activation/{warm_start,compound_disjoint,target_disjoint}.yaml
-configs/paper/inhibition/{warm_start,compound_disjoint,target_disjoint}.yaml
+configs/legacy_pair_model/drugbank.yaml
+configs/legacy_pair_model/davis.yaml
+configs/legacy_pair_model/kiba.yaml
+configs/legacy_pair_model/yamanishi08/{warm_start,compound_disjoint,target_disjoint}.yaml
+configs/legacy_pair_model/hetionet/{warm_start,strict_direct_edge_removed,compound_disjoint,target_disjoint}.yaml
+configs/legacy_pair_model/activation/{warm_start,compound_disjoint,target_disjoint}.yaml
+configs/legacy_pair_model/inhibition/{warm_start,compound_disjoint,target_disjoint}.yaml
 ```
 
 Hetionet runs require additional fold-specific graph-context and KGE arrays.
@@ -213,7 +219,7 @@ defdti evaluate --predictions /tmp/defdti_predictions.csv
 
 ## Paper configurations
 
-`configs/paper/` documents the seven benchmark families used by the manuscript:
+`configs/legacy_pair_model/` documents the seven benchmark families used by the manuscript:
 DrugBank, Davis, KIBA, Yamanishi 08, Hetionet, Activation, and Inhibition. The
 entity-aware configs record warm-start, compound-disjoint, and target-disjoint
 regimes. They are release templates: paths must be supplied by the user because
@@ -299,9 +305,9 @@ Create one pair-level CSV with `smiles`, `protein_sequence`, `label`, and
 defdti precompute --input data/pairs.csv --output data/pairs.npz \
   --smiles-column smiles --protein-column protein_sequence \
   --label-column label --split-column split --batch-size 8
-defdti train --config configs/paper/drugbank.yaml \
+defdti train --config configs/legacy_pair_model/drugbank.yaml \
   --data data/pairs.npz --output runs/drugbank.pt --device cuda
-defdti predict-pairs --config configs/paper/drugbank.yaml \
+defdti predict-pairs --config configs/legacy_pair_model/drugbank.yaml \
   --data data/pairs.npz --checkpoint runs/drugbank.pt \
   --output runs/drugbank_test.csv --split 2 --device cuda
 defdti evaluate --predictions runs/drugbank_test.csv
